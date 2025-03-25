@@ -1,0 +1,214 @@
+"use client";
+
+import { useLogin } from "@/context/LoginContext";
+import { UserIcon, XMarkIcon } from "@heroicons/react/16/solid";
+import { PhoneIcon } from "@heroicons/react/24/outline";
+import axios from "axios";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import React, { useEffect, useState } from "react";
+
+interface userType {
+  name: string;
+  email: string;
+  phone: string;
+  userType: string;
+  photo: string;
+}
+
+const Navbar = () => {
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+  const { setIsLoginOpen } = useLogin();
+  const [user, setUser] = useState<userType | null>(null);
+
+  const getUser = async () => {
+    try {
+      const { data } = await axios.get(`${process.env.NEXT_PUBLIC_BASE_URL}/user/get-user-info`,{withCredentials: true});
+      setUser(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    getUser();
+  }, []);
+
+  const links = [
+    { href: "/", label: "Home" },
+    { href: "/properties", label: "Properties" },
+    { href: "/about", label: "About" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/contact", label: "Contact" },
+  ];
+
+  return (
+    <div className="flex items-center justify-between px-2 lg:px-5 py-3 fixed z-50 w-screen bg-white shadow-lg rounded">
+      {/* Sidebar */}
+      <div
+        className={`fixed h-screen w-screen bg-black/50 left-0 top-0 z-40 transition-opacity duration-300 ${
+          isOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Close Button */}
+        <XMarkIcon
+          className="absolute top-5 right-4 w-8 cursor-pointer text-white"
+          onClick={() => setIsOpen(false)}
+        />
+
+        {/* Sidebar Content */}
+        <div
+          className={`bg-white h-full w-[85%] flex flex-col transition-transform duration-500 ease-in-out ${
+            isOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          {/* Logo */}
+          <div className="flex items-center shadow p-2 rounded">
+            <Image alt="logo" src={"/assets/logo.png"} width={60} height={60} />
+            <h1 className="font-semibold text-lg">GharPadharo</h1>
+          </div>
+
+          {/* User Info / Login */}
+          <div className="p-5">
+            {user ? (
+              <div className="flex items-center space-x-3">
+                <Image
+                  src={user.photo}
+                  alt={user.name}
+                  width={40}
+                  height={40}
+                  className="rounded-full border border-gray-300"
+                />
+                <div>
+                  <p className="text-sm font-medium text-gray-700">
+                    {user.name}
+                  </p>
+                  <p className="text-xs font-medium text-gray-500">
+                    {user.userType.charAt(0).toUpperCase() +
+                      user.userType.slice(1)}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <button
+                onClick={() => setIsLoginOpen(true)}
+                className="text-black rounded-md text-sm font-semibold flex items-center space-x-1 w-fit"
+              >
+                <UserIcon className="w-5" /> <span>Login</span>
+              </button>
+            )}
+          </div>
+
+          <hr className="text-gray-200 mx-5" />
+
+          {/* Links */}
+          <ul className="flex flex-col space-y-5 font-medium p-5">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`hover:text-secondary transition ${
+                  pathname === link.href
+                    ? "text-secondary font-semibold"
+                    : "text-gray-700"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </ul>
+
+          <hr className="text-gray-200 mx-5" />
+
+          {/* Contact Us */}
+          <div className="p-5 flex flex-col space-y-5">
+            <h2 className="text-lg font-semibold">Contact Us</h2>
+            <div className="flex items-center space-x-2">
+              <PhoneIcon className="w-10 text-gray-300" />
+              <div>
+                <p className="text-xs text-gray-500">Call us:</p>
+                <p className="font-medium">+91 9471847578</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Navbar */}
+      <div className="flex items-center">
+        <Image alt="logo" src={"/assets/logo.png"} width={60} height={60} />
+        <h1 className="font-semibold text-lg  md:inline">GharPadharo</h1>
+      </div>
+
+      {/* Desktop Links */}
+      <ul className="hidden lg:flex space-x-5 font-medium">
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={`hover:text-secondary transition ${
+              pathname === link.href
+                ? "text-secondary font-semibold"
+                : "text-gray-700"
+            }`}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </ul>
+
+      {/* User Profile / Login Button */}
+      <div className="flex items-center space-x-5">
+        {user ? (
+          <div className=" md:flex items-center md:space-x-3 hidden">
+            <Image
+              src={user.photo}
+              alt={user.name}
+              width={40}
+              height={40}
+              className="rounded-full border border-gray-300"
+            />
+            <div className="">
+              <p className="text-sm font-medium text-gray-700">{user.name}</p>
+              <p className="text-xs font-medium text-gray-500">
+                {user.userType.charAt(0).toUpperCase() + user.userType.slice(1)}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <button
+            onClick={() => setIsLoginOpen(true)}
+            className="bg-secondary text-white py-2 px-4 rounded-md text-sm font-semibold flex items-center space-x-1"
+          >
+            <UserIcon className="w-5" /> <span>Login</span>
+            <span className="hidden md:inline">/Register</span>
+          </button>
+        )}
+
+        {/* Hamburger Menu */}
+        <div onClick={() => setIsOpen(true)} className="lg:hidden" id="ham">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={1.5}
+            stroke="currentColor"
+            className="w-7 h-7 text-secondary"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Navbar;
