@@ -1,0 +1,160 @@
+import React from "react";
+import Image from "next/image";
+import PropertySearch from "@/components/Search";
+import { ArrowRightIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
+import PropertiesPage from "@/components/Section/FeaturedProperties";
+import Testimonials from "@/components/Section/Testimonials";
+const Page = () => {
+  const chooseUs = [
+    {
+      label: "Easy Search",
+      icon: <ArrowRightIcon className="w-5 h-5 text-primary" />,
+      text: "Find your ideal room with our user-friendly search tools.",
+    },
+    {
+      label: "Affordable Prices",
+      icon: <ArrowRightIcon className="w-5 h-5 text-primary" />,
+      text: "Get the best deals without compromising on quality.",
+    },
+    {
+      label: "Verified Listings",
+      icon: <ArrowRightIcon className="w-5 h-5 text-primary" />,
+      text: "All rooms and properties are thoroughly verified for safety.",
+    },
+    {
+      label: "24/7 Support",
+      icon: <ArrowRightIcon className="w-5 h-5 text-primary" />,
+      text: "Our team is always here to assist you, anytime, anywhere.",
+    },
+  ];
+  return (
+    <div className="flex flex-col items-center justify-center w-screen min-h-full py-14">
+      {/* Hero Section */}
+      <div className="flex justify-center items-center w-full h-screen space-x-40 relative ">
+        <Image
+          src={"/assets/illustraion/layered-waves-haikei.svg"}
+          alt="Background"
+          layout="fill"
+          objectFit="cover"
+          className="absolute"
+        />
+        {/* <div className="bg-black/50 absolute top-0 left-0 w-full h-full"></div> */}
+
+        <div className="w-fit h-screen z-50 flex flex-col justify-center   space-y-5 text-netural relative">
+          <Image
+            alt="home-search"
+            width={100}
+            height={100}
+            src={"/assets/illustraion/home-search.svg"}
+          />
+
+          <div className="text-7xl">
+            <h1 className="font-bold ">Find Your </h1>
+            <h1 className="font-bold ">
+              <span className="text-primary">Perfect</span> Room{" "}
+            </h1>
+          </div>
+          <p className="text-sm">
+            Find a variety of propeties that suits you very easily, forget all
+            <br />
+            difficulties in finding a place for you
+          </p>
+          <button className="bg-buttons w-fit py-3 px-6 font-medium rounded-lg text-white flex space-x-1 cursor-pointer">
+            <span>View Rooms</span>
+            <ArrowRightIcon className="w-5" />
+          </button>
+        </div>
+        <div className="w-fit h-screen flex justify-center items-center relative">
+          <PropertySearch />
+        </div>
+      </div>
+
+      {/* Discover Properties */}
+      <PropertiesPage />
+
+      {/* Why to choose US */}
+
+      <div className=" flex items-center justify-center w-screen p-20 px-36 pt-0 space-y-5 h-screen">
+        <div className="w-1/2 h-full relative">
+          <div className="h-full w-3/4 rounded-t-full relative shadow">
+            <Image
+              className="rounded-t-full"
+              layout="fill"
+              objectFit="cover"
+              src="/assets/illustraion/sky.png"
+              alt="Sky"
+            />
+            <Image
+              className="absolute left-0 max-w-[120%] !w-[120%] bottom-0 "
+              width={2000}
+              height={2000}
+              src="/assets/illustraion/building-cutout.png"
+              alt="building"
+            />
+          </div>
+        </div>
+
+        <div className="w-1/2 flex flex-col gap-3">
+          <h2 className="text-5xl font-bold">Why Choose Us</h2>
+          <p className="text-netural">
+            It&apos;s our job to make sure that you get the best possible deal
+            on the property.
+          </p>
+          <div className="grid grid-cols-1 gap-3">
+            {chooseUs.map((item, index) => (
+              <div
+                key={index}
+                className="flex items-center space-x-2 text-netural"
+              >
+                <span className="text-primary">{item.icon}</span>
+                <div className="flex flex-col">
+                  <h3 className="text-2xl font-bold">{item.label}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Testimonials */}
+
+      <Testimonials />
+
+      {/* List Your Property */}
+
+      <div className="w-full px-30">
+        <div className="flex flex-col md:flex-row items-center justify-between bg-[#f3f6fd] rounded-3xl shadow-2xl  w-full h-80 relative">
+          {/* Text Section */}
+          <div className="max-w-lg p-8 md:p-12">
+            <p className="text-sm font-semibold text-blue-600 uppercase">
+              Become Partners
+            </p>
+            <h2 className="text-3xl font-bold text-black mt-2">
+              List your Properties on{" "}
+              <span className="text-primary font-bold">GharPadharo</span>, join
+              Us Now!
+            </h2>
+            <button className="mt-6 px-6 py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-full  font-medium flex items-center  transition">
+              <span>Add your property</span>
+              <ChevronRightIcon className="w-6 mt-1" />
+            </button>
+          </div>
+
+          {/* Image Section */}
+          <div className="w-1/2 relative h-full">
+            <Image
+              width={2000}
+              height={2000}
+              src="/assets/illustraion/home-cutout.png"
+              alt="Property"
+              className="w-full h-[120%]   absolute right-0 bottom-0"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Page;
