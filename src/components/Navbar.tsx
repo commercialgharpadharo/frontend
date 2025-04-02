@@ -45,7 +45,7 @@ const Navbar = () => {
   ];
 
   return (
-    <div className="flex items-center justify-between px-2 lg:px-5 py-3 fixed z-50 w-screen bg-white shadow-lg rounded">
+    <div className="flex items-center justify-between px-2 lg:px-5 py-3 fixed z-[999] w-screen bg-white shadow-lg rounded">
       {/* Sidebar */}
       <div
         className={`fixed h-screen w-screen bg-black/50 left-0 top-0 z-40 transition-opacity duration-300 ${
@@ -88,8 +88,8 @@ const Navbar = () => {
                     {user.name}
                   </p>
                   <p className="text-xs font-medium text-gray-500">
-                    {user.userType.charAt(0).toUpperCase() +
-                      user.userType.slice(1)}
+                    {user?.userType && user?.userType?.charAt(0).toUpperCase() +
+                      user?.userType?.slice(1)}
                   </p>
                 </div>
               </div>
@@ -175,7 +175,7 @@ const Navbar = () => {
             <div className="">
               <p className="text-sm font-medium text-gray-700">{user.name}</p>
               <p className="text-xs font-medium text-gray-500">
-                {user.userType.charAt(0).toUpperCase() + user.userType.slice(1)}
+                {user?.userType && user?.userType?.charAt(0).toUpperCase() + user?.userType?.slice(1)}
               </p>
             </div>
           </div>

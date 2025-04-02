@@ -1,16 +1,17 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_BASE_URL || process.env.BASE_URL, // Use NEXT_PUBLIC_BASE_URL if available, otherwise use BASE_URL from env.local
-    withCredentials: true, // Ensures cookies (including auth tokens) are sent with requests
+    baseURL: process.env.NEXT_PUBLIC_BASE_URL || process.env.BASE_URL,
+    withCredentials: true,
 });
 
 api.interceptors.response.use(
-    (response) => response, // If response is successful, return it
+    (response) => response,
     (error) => {
         if (error.response?.status === 401) {
             if (typeof window !== "undefined") {
-                window.location.href = "/login"; // Redirect to login page if unauthorized
+                const currentUrl = window.location.href;
+                window.location.href = `/login?redirect=${encodeURIComponent(currentUrl)}`;
             }
         }
         return Promise.reject(error);

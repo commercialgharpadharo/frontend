@@ -16,7 +16,7 @@ const LoginCard = () => {
     window.open("http://127.0.0.1:8000/api/auth/google", "_self");
   };
   return (
-    <div className="w-screen h-screen flex justify-center items-center bg-black/50 fixed top-0">
+    <div className="w-screen h-screen flex justify-center items-center bg-black/50 fixed top-0 z-50">
       <div className="flex bg-white shadow-lg p-6 rounded-xl w-full max-w-4xl h-[500px] relative">
         <XMarkIcon
           onClick={() => setIsLoginOpen(false)}
