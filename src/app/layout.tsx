@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { LoginProvider } from "../context/LoginContext"; // Import LoginProvider
 import LoginCard from "@/components/LoginCard";
-import Navbar from "@/components/Navbar";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const poppins = Poppins({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+const manrope = Manrope({
+  weight: ["200", "300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
 });
 
@@ -24,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={poppins.className}>
+      <body className={`bg-background ${manrope.className}`}>
         <ToastContainer
           position="top-right"
           autoClose={5000}
@@ -38,7 +37,6 @@ export default function RootLayout({
           theme="light"
         />
         <LoginProvider>
-          <Navbar /> {/* Wrap children with LoginProvider */}
           {children}
           <LoginCard /> {/* Global Login Component */}
         </LoginProvider>
@@ -46,3 +44,4 @@ export default function RootLayout({
     </html>
   );
 }
+
