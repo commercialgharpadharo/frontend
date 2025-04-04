@@ -2,31 +2,7 @@ import amenities from "@/utils/amenities";
 import { BookmarkIcon, MapPinIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 
-interface Owner {
-  _id: string;
-  name: string;
-  photo: string;
-}
 
-interface Property {
-  _id: string;
-  name: string;
-  accommodationType: string;
-  primeLocation: string;
-  googleMapsLocation: string;
-  independent: boolean;
-  type: string;
-  rent: number;
-  facilities: string[];
-  owner?: Owner;
-  images: string[];
-  description: string;
-  availability: boolean;
-  admin_permission: boolean;
-  featured: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
 
 interface MatchedAmenity {
   id: string;
