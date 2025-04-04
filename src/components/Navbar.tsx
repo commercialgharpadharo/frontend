@@ -22,6 +22,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { setIsLoginOpen } = useLogin();
   const [user, setUser] = useState<userType | null>(null);
+  console.log(user)
 
   const getUser = async () => {
     try {
@@ -96,7 +97,7 @@ const Navbar = () => {
             ) : (
               <button
                 onClick={() => setIsLoginOpen(true)}
-                className="text-black rounded-md text-sm font-semibold flex items-center space-x-1 w-fit"
+                className="text-black rounded-md text-sm font-semibold flex items-center space-x-1 w-fit z-10"
               >
                 <UserIcon className="w-5" /> <span>Login</span>
               </button>
@@ -182,7 +183,7 @@ const Navbar = () => {
         ) : (
           <button
             onClick={() => setIsLoginOpen(true)}
-            className="bg-secondary text-white py-2 px-4 rounded-md text-sm font-semibold flex items-center space-x-1"
+            className="bg-buttons text-white py-2 px-4 rounded-md text-sm font-semibold flex items-center space-x-1"
           >
             <UserIcon className="w-5" /> <span>Login</span>
             <span className="hidden md:inline">/Register</span>
