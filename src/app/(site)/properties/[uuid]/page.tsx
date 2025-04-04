@@ -1,14 +1,15 @@
 import PropertyCard from "@/components/Property/PropertyCard";
 import PropertyCardSkeleton from "@/components/Property/PropertyCardSkeleton";
-import PropertiesPage from "@/components/Section/FeaturedProperties";
+import PaymentPage from "@/components/SeekerPaymentButton";
 import amenities from "@/utils/amenities";
-import { getFeaturedRooms } from "@/utils/room";
+import { getFeaturedRooms, getRoomDetails } from "@/utils/room";
+import { getUser } from "@/utils/user";
 import {
-  CreditCardIcon,
   EnvelopeIcon,
   HeartIcon,
   MapPinIcon,
   PhoneIcon,
+  ReceiptRefundIcon,
   ShareIcon,
 } from "@heroicons/react/20/solid";
 import Image from "next/image";
@@ -19,44 +20,12 @@ interface MatchedAmenity {
   name: string;
   icon: string;
 }
-const page = async () => {
-  const data = {
-    _id: { $oid: "67e915fd6c588df661009c87" },
-    name: "New 1BHK Builder Floor",
-    accommodationType: "PG",
-    primeLocation: "Mohabbewala",
-    googleMapsLocation:
-      "https://www.google.com/maps?q=30.267107430526544,77.98878199923492",
-    independent: true,
-    type: "1BHK",
-    rent: "4000",
-    facilities: ["PARKING", "AC", "WIFI", "BED", "SECURITY"],
-    owner: {
-      _id: "67e2422595ff2111d7029e59",
-      name: "Saurav Paintola",
-      photo:
-        "https://lh3.googleusercontent.com/a/ACg8ocKR9pGM2KeBKNtTmw5lioduqio8XzSmuljl6JLZdwWt3VO0oQ=s96-c",
-    },
-    images: [
-      "https://res.cloudinary.com/dbl1mrl3k/image/upload/v1743328764/bzcsdvtprg90mqku4klb.jpg",
-      "https://res.cloudinary.com/dbl1mrl3k/image/upload/v1743328767/f9fjqh8ovhfrfkc2rbue.png",
-      "https://res.cloudinary.com/dbl1mrl3k/image/upload/v1743328768/zlgk0krkyrdwbthi8ccy.jpg",
-    ],
-    description:
-      "Find your ideal living space that blends comfort, convenience, and modern amenities. Whether you're searching for a PG, hostel, flat, or shared accommodation, this property is designed to cater to all your needs. Located in a prime area, it offers easy access to public transportation, shopping centers, educational institutions, hospitals, and entertainment hubs, making daily life hassle-free. Each unit is well-maintained and thoughtfully designed to provide a peaceful and secure environment, perfect for students, working professionals, and families alike. The property boasts essential facilities such as high-speed internet, 24/7 security, housekeeping, and power backup to ensure a smooth and comfortable stay. Additional perks may include furnished rooms, a common lounge, laundry services, parking space, and recreational areas. With a strong focus on safety and convenience, this living space offers everything you need to feel at home. Whether you're looking for an independent lifestyle or a vibrant community, this property provides the perfect balance of privacy and social engagement. Don't miss out on a place where comfort meets affordability—your next home is waiting for you!",
-    isAvaliableFor: "MALE",
-    availability: true,
-    admin_permission: false,
-    featured: false,
-    slug: "477805fc-65f8-45b5-82c7-99eec514420c",
-    numberOfRooms: { $numberInt: "74" },
-    createdAt: { $date: { $numberLong: "1743328765440" } },
-    updatedAt: { $date: { $numberLong: "1743328765440" } },
-    __v: { $numberInt: "0" },
-  };
+const page = async ({ params }: { params: { uuid: string } }) => {
+  const data = (await getRoomDetails(params)) ?? null;
+  const user = (await getUser()) ?? null;
+  console.log(data);
 
   const featuredRooms = await getFeaturedRooms("ALL");
-  console.log('featuredRooms', featuredRooms);
   return (
     <div className="w-screen min-h-screen pt-30 pb-10 px-30 flex flex-col space-y-10">
       {/* Images */}
@@ -80,7 +49,7 @@ const page = async () => {
             data?.images.length > 4 ? "grid-cols-2" : "grid-cols-1"
           } gap-4`}
         >
-          {data?.images.slice(1).map((img, index) => (
+          {data?.images.slice(1).map((img: string, index: number) => (
             <div
               key={index}
               className="relative w-full h-full rounded-xl overflow-hidden"
@@ -135,7 +104,7 @@ const page = async () => {
           <div className="w-full bg-white shadow-md p-5 rounded-xl flex flex-col ">
             <h2 className="text-lg font-semibold">Amenities and features</h2>
             <div className="flex flex-wrap gap-10 mt-3 h-16">
-              {data?.facilities?.map((facility) => {
+              {data?.facilities?.map((facility: string) => {
                 const matchedAmenity: MatchedAmenity | undefined =
                   amenities.find(
                     (amenity) => amenity.id === facility.toUpperCase()
@@ -180,7 +149,7 @@ const page = async () => {
         {/* Owner Card */}
         <div className="relative w-96">
           <div className="bg-white rounded-2xl shadow-md p-5 flex flex-col gap-5  top-0">
-            <h2 className="text-lg font-medium">Owner Details</h2>
+            <h2 className="text-lg font-medium">Property Owner Details</h2>
             <div className="flex items-center gap-2">
               <Image
                 src={data?.owner?.photo}
@@ -195,24 +164,46 @@ const page = async () => {
               </div>
             </div>
             <div id="details" className=" flex flex-col gap-5">
-              <div className="flex items-center gap-2 rounded-full w-full p-4 border border-gray-400 text-gray-800 text-sm">
+              <div
+                className={`flex items-center gap-2 rounded-full w-full p-4 border border-gray-400 text-gray-800 text-sm `}
+              >
                 <PhoneIcon className="w-5 h-5 text-gray-500" />
-                {data?.phoneNumber || "+91 9411121219"}
+                <span className={`${data.owner.phoneNumber ? "" : "blur-sm"}`}>
+                  {data?.owner?.phoneNumber || "+91 9411121219"}
+                </span>
               </div>
-              <div className="flex items-center gap-2 rounded-full w-full p-4 border border-gray-400 text-gray-800 text-sm">
+              <div
+                className={`flex items-center gap-2 rounded-full w-full p-4 border border-gray-400 text-gray-800 text-sm `}
+              >
                 <EnvelopeIcon className="w-5 h-5 text-gray-500" />
-                {data?.email || "contact@gharpadharo.com"}
+                <span className={`${data.owner.phoneNumber ? "" : "blur-sm"}`}>
+                  {data?.owner?.email || "contact@gharpadharo.com"}
+                </span>
               </div>
-              <div className="flex items-center gap-2 rounded-full w-full p-4 border border-gray-400 text-gray-800 text-sm ">
+              <div
+                className={`flex items-center gap-2 rounded-full w-full p-4 border border-gray-400 text-gray-800 text-sm  `}
+              >
                 <MapPinIcon className="w-5 h-5 text-gray-500" />
-                <span className=" line-clamp-1 overflow-ellipsis w-3/4">
+                <span
+                  className={` line-clamp-1 overflow-ellipsis w-3/4 ${
+                    data.owner.phoneNumber ? "" : "blur-sm"
+                  }`}
+                >
                   {data?.googleMapsLocation || "https://maps.google.com"}
                 </span>
               </div>
-              <button className="flex justify-center items-center rounded-full w-full p-4 border bg-[#1563df]  text-white text-center font-medium cursor-pointer ">
-                <CreditCardIcon className="w-5 h-5 mr-2" />
-                Get Owner Details
-              </button>
+              {!data.owner.phoneNumber ? (
+                <PaymentPage
+                  roomId={params?.uuid}
+                  seekerInfo={user}
+                  propertyName={data?.name}
+                />
+              ) : (
+                <button className="flex justify-center items-center rounded-full w-full p-4 border bg-[#1563df]  text-white text-center font-medium cursor-pointer ">
+                  <ReceiptRefundIcon className="w-5 h-5 mr-2" />
+                  Request a refund
+                </button>
+              )}
               <button className="flex justify-center items-center rounded-full w-full p-4  bg-buttons  text-white text-center font-medium cursor-pointer ">
                 <PhoneIcon className="w-5 h-5 mr-2" />
                 Having Any Trouble? Call Us
@@ -233,7 +224,7 @@ const page = async () => {
 
         <div className="grid grid-cols-3 gap-5 w-full place-items-center">
           {featuredRooms
-            ? featuredRooms.map((property) => (
+            ? featuredRooms.map((property: Property) => (
                 <PropertyCard key={property._id} property={property} />
               ))
             : Array.from({ length: 3 }).map((_, index) => (
