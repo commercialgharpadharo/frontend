@@ -20,14 +20,18 @@ const page = async ({
 
   const plans = [
     {
-      name: "BASIC",
+      name: "FREE",
       price: 0,
       features: [
-        { name: "Unlimited calls and messages", available: true },
-        { name: "All features available", available: true },
-        { name: "Cancel anytime", available: true },
-        { name: "No hidden fees", available: true },
-        { name: "Best for small businesses", available: false },
+        { name: "Account creation", available: true },
+        { name: "1 room free listing", available: true },
+        { name: "90 days validity", available: true },
+        { name: "Verified Owner Badge", available: false },
+        { name: "Multiple address", available: false },
+        { name: "Top position in search list", available: false }, // From Pro
+        { name: "Priority Support", available: false },
+        { name: "Commission-Free Payments", available: false },
+        { name: "Early Access to New Features", available: false },
       ],
       popular: false,
       className: "bg-white text-black scale",
@@ -35,13 +39,17 @@ const page = async ({
     },
     {
       name: "PRO",
-      price: 199,
+      price: 499,
       features: [
-        { name: "Unlimited calls and messages", available: true },
-        { name: "All features available", available: true },
-        { name: "Cancel anytime", available: true },
-        { name: "No hidden fees", available: true },
-        { name: "Best for medium businesses", available: true },
+        { name: "Account creation", available: true },
+        { name: "10 room free listing", available: true },
+        { name: "180 days validity", available: true },
+        { name: "Verified Owner Badge", available: true },
+        { name: "Single address", available: true }, // From Premium
+        { name: "Top position in search list for 6 days", available: true },
+        { name: "Priority Support", available: true },
+        { name: "Commission-Free Payments", available: true },
+        { name: "Early Access to New Features", available: false },
       ],
       popular: true,
       className: "bg-blue-400 text-white scale-110",
@@ -49,13 +57,17 @@ const page = async ({
     },
     {
       name: "PREMIUM",
-      price: 499,
+      price: 999,
       features: [
-        { name: "Unlimited calls and messages", available: true },
-        { name: "All features available", available: true },
-        { name: "Cancel anytime", available: true },
-        { name: "No hidden fees", available: true },
-        { name: "Best for large businesses", available: true },
+        { name: "Account creation", available: true },
+        { name: "Unlimited listing", available: true },
+        { name: "180 days validity", available: true },
+        { name: "Verified Owner Badge", available: true },
+        { name: "Multiple address", available: true },
+        { name: "Top position in search list for 10 days", available: true },
+        { name: "Priority Support", available: true },
+        { name: "Commission-Free Payments", available: true },
+        { name: "Early Access to New Features", available: true },
       ],
       popular: false,
       className: "bg-white text-black",
@@ -141,7 +153,7 @@ export const PricingCard = ({
         The perfect way to get started to and get used to our platform.
       </p>
       <hr className="opacity-70" />
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3">
         {features.map((item, index) => (
           <div
             key={index}
