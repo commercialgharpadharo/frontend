@@ -40,7 +40,7 @@ const PaymentPage = ({
       });
       const data = await response.data;
       const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
+        key: process.env.NEXT_PUBLIC_RAZORPAY_ID,
         amount: amount * 100,
         currency: "INR",
         name: "GharPadharo",
@@ -61,7 +61,7 @@ const PaymentPage = ({
                   planType: name,
                 });
                 if (res.status === 200) {
-                  router.push('/pricing?status=success')
+                  router.push("/pricing?status=success");
                 }
               } catch (error) {
                 console.log(error);
