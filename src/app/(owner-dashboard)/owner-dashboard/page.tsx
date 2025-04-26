@@ -1,4 +1,7 @@
-import { getUser } from "@/utils/user";
+export const dynamic = "force-dynamic";
+
+import { getOwner } from "@/utils/user";
+
 import { InformationCircleIcon } from "@heroicons/react/20/solid";
 import {
   ClipboardDocumentListIcon,
@@ -8,9 +11,10 @@ import {
   UsersIcon,
 } from "@heroicons/react/24/solid";
 import Image from "next/image";
+import Link from "next/link";
 
 const Dashboard = async () => {
-  const userData = await getUser();
+  const userData = await getOwner();
   console.log(userData);
 
   const stats = [
@@ -18,13 +22,17 @@ const Dashboard = async () => {
       icon: <ClipboardDocumentListIcon className="w-8 h-8 text-blue-500" />,
       label: "Your Listings",
       value:
-        userData?.planType === "PREMIUM"
+        userData?.planType === null
+          ? ""
+          : userData?.planType === "PREMIUM"
           ? "∞"
           : userData?.planType === "FREE"
           ? 1 - userData?.roomsPosted
           : 10 - userData?.roomsPosted,
       extra:
-        userData?.planType === "FREE"
+        userData?.planType === null
+          ? "No plan active"
+          : userData?.planType === "FREE"
           ? "/1 Remaining"
           : userData?.planType === "PRO"
           ? "/10 Remaining"
@@ -34,14 +42,15 @@ const Dashboard = async () => {
     },
     {
       icon: <ClockIcon className="w-8 h-8 text-yellow-500" />,
-      label: "Pending",
-      value: "0",
-      information: "Number of Properties which are not visible",
+      label: "Properties on Hold",
+      value: userData?.pendingPropertiesCount,
+      information:
+        "Number of Properties which are not visible due to sevral reason.",
     },
     {
       icon: <UsersIcon className="w-8 h-8 text-green-500" />,
       label: "Bookings",
-      value: "3",
+      value: userData?.totalBookingsCount,
       information: "Number of user that showed intrest in your properties",
     },
     // {
@@ -52,9 +61,9 @@ const Dashboard = async () => {
   ];
 
   return (
-    <div className="p-8 space-y-8 bg-gray-50 min-h-screen">
+    <div className=" p-3 lg:p-8 space-y-8 bg-gray-50 min-h-screen mt-20">
       {/* Avatar Section */}
-      <div className="bg-white p-8 shadow-lg rounded-2xl flex items-center space-x-6">
+      <div className="bg-white p-3 lg:p-8 shadow-lg rounded-2xl flex items-center space-x-6">
         <Image
           width={100}
           height={100}
@@ -74,7 +83,7 @@ const Dashboard = async () => {
           User Information
         </h3>
 
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid  lg:grid-cols-2 gap-6">
           <InfoBlock label="Full Name" value={userData?.name} />
           <InfoBlock label="User Type" value={"Owner"} />
 
@@ -85,7 +94,7 @@ const Dashboard = async () => {
             label="Plan Validity"
             value={
               userData?.planExpiry === null
-                ? "Unlimited"
+                ? "NaN"
                 : new Intl.DateTimeFormat("en-GB", {
                     day: "numeric",
                     month: "long",
@@ -97,7 +106,7 @@ const Dashboard = async () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 md:grid-cols-4 gap-6">
         {stats.map((item, index) => (
           <div
             key={index}
@@ -132,7 +141,13 @@ const InfoBlock = ({ label, value }: { label: string; value: string }) => (
   <div>
     <label className="block text-gray-600 text-sm font-medium">{label}</label>
     <div className="w-full border border-gray-300 p-3 rounded-lg text-gray-700">
-      {value}
+      {label === "Plan" && !value ? (
+        <Link className="text-primary font-medium" href="/pricing">
+          Choose Plan
+        </Link>
+      ) : (
+        value
+      )}
     </div>
   </div>
 );

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -19,11 +20,13 @@ const PaymentPage = ({
   inUse,
   name,
   userInfo,
+  expiryDays,
 }: {
   className: string;
   amount: number;
   inUse: boolean;
   name: string;
+  expiryDays: number;
   userInfo: {
     name: string;
     email: string;
@@ -34,9 +37,12 @@ const PaymentPage = ({
   const router = useRouter();
   const handelPayment = async () => {
     setIsProcessing(true);
+
     try {
       const response = await api.post("/payment/create-order", {
         amount: amount,
+        validTill: expiryDays,
+        plan: name,
       });
       const data = await response.data;
       const options = {
@@ -46,6 +52,11 @@ const PaymentPage = ({
         name: "GharPadharo",
         description: `Upgrading to ${name} subscription`,
         order_id: data.id,
+        notes: {
+          base_price: amount * 100,
+          gst: (amount * 18) / 100,
+          service_charge: "12",
+        },
         handler: async function (response: any) {
           // Verify payment on the server
           try {
@@ -53,19 +64,12 @@ const PaymentPage = ({
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
               razorpay_signature: response.razorpay_signature,
+              planType: name,
+              expiryDays,
             });
             if (verifyResponse.status === 200) {
               console.log("Payment Verified", response);
-              try {
-                const res = await api.put("/user/update-user-plan", {
-                  planType: name,
-                });
-                if (res.status === 200) {
-                  router.push("/pricing?status=success");
-                }
-              } catch (error) {
-                console.log(error);
-              }
+              router.push("/pricing?status=success");
             } else {
               console.log("Payment Verification Failed", response);
             }
@@ -99,18 +103,16 @@ const PaymentPage = ({
 
       <button
         className={`w-full h-full  px-5 py-5 ${
-          amount === 0 ? "cursor-not-allowed" : "cursor-pointer"
+          inUse ? "cursor-not-allowed" : "cursor-pointer"
         }`}
-        disabled={isProcessing || amount === 0 || inUse}
+        disabled={isProcessing || inUse}
         onClick={handelPayment}
       >
         {isProcessing
           ? "Processing..."
           : inUse
           ? "Currently in Use"
-          : amount === 0
-          ? "Free Forever"
-          : `${amount} Pay Now`}
+          : `Start Using ${name}`}
       </button>
     </div>
   );

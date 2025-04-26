@@ -1,6 +1,6 @@
 export default function PropertyCardSkeleton() {
   return (
-    <div className="w-[400px] h-[450px] rounded-xl shadow-lg overflow-hidden bg-white animate-pulse">
+    <div className="lg:w-[400px] lg:h-[450px] rounded-xl shadow-lg overflow-hidden bg-white animate-pulse">
       {/* Image Section */}
       <div className="relative w-full h-60 bg-gray-300"></div>
 

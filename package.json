@@ -22,7 +22,8 @@
     "react-slick": "^0.30.3",
     "react-toastify": "^11.0.5",
     "slick-carousel": "^1.8.1",
-    "swiper": "^11.2.6"
+    "swiper": "^11.2.6",
+    "vercel": "^41.0.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

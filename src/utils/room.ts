@@ -27,4 +27,26 @@ export const getRoomDetails = async ({ uuid }: { uuid: string }) => {
     console.log(error)
   }
 }
+export const getFavRooms = async () => {
+  try {
+    const cookieHeader = await cookies();
+    const response = await api.get(`/room/favourite-rooms`, {
+      withCredentials: true,
+      headers: { Cookie: cookieHeader.toString() },
+    });
+    if (response.status === 200) return response.data
+  } catch (error) {
+    console.log(error)
+  }
+}
 
+
+
+export const propertyTypes = [
+  "Apartment",
+  "House",
+  "Villa",
+  "Duplex",
+  "Studio",
+  "Office Space",
+]

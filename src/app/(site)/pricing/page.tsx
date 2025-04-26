@@ -1,7 +1,7 @@
+export const dynamic = "force-dynamic"; 
 import ConfettiBoom from "@/components/Confetti";
-import PaymentButton from "@/components/PaymentButton";
+import { PricingCard } from "@/components/PricingCards";
 import { getUser } from "@/utils/user";
-import { CheckIcon } from "@heroicons/react/20/solid";
 import React from "react";
 
 const page = async ({
@@ -18,10 +18,18 @@ const page = async ({
     // You can trigger database updates or show success messages
   }
 
+  const planLevels: Record<string, number> = {
+    FREE: 0,
+    PRO: 1,
+    PREMIUM: 2,
+  };
+
   const plans = [
     {
       name: "FREE",
       price: 0,
+      validity: 90,
+      numberOfRooms: 1,
       features: [
         { name: "Account creation", available: true },
         { name: "1 room free listing", available: true },
@@ -40,6 +48,9 @@ const page = async ({
     {
       name: "PRO",
       price: 499,
+      validity: 180,
+      numberOfRooms: 10,
+
       features: [
         { name: "Account creation", available: true },
         { name: "10 room free listing", available: true },
@@ -52,12 +63,14 @@ const page = async ({
         { name: "Early Access to New Features", available: false },
       ],
       popular: true,
-      className: "bg-blue-400 text-white scale-110",
+      className: "bg-blue-400 text-white",
       buttonClass: "bg-white text-black",
     },
     {
       name: "PREMIUM",
       price: 999,
+      validity: 180,
+      numberOfRooms: "999",
       features: [
         { name: "Account creation", available: true },
         { name: "Unlimited listing", available: true },
@@ -95,14 +108,25 @@ const page = async ({
         </div>
       )}
       <div className="grid grid-cols-3 gap-10 mt-20">
-        {plans.map((plan) => (
-          <PricingCard
-            userDetails={userDetails}
-            key={plan.name}
-            {...plan}
-            inUse={currentUserPlan === plan.name}
-          />
-        ))}
+        {plans.map((plan) => {
+          const isCurrentPlan = currentUserPlan === plan.name;
+          const userPlanLevel = currentUserPlan
+            ? planLevels[currentUserPlan]
+            : -1;
+          const thisPlanLevel = planLevels[plan.name];
+          const isDowngrade = userPlanLevel > thisPlanLevel;
+
+          return (
+            <PricingCard
+              expiryDays={plan.validity}
+              userDetails={userDetails}
+              key={plan.name}
+              {...plan}
+              inUse={isCurrentPlan}
+              canDowngrade={!isDowngrade}
+            />
+          );
+        })}
       </div>
     </div>
   );
@@ -110,69 +134,72 @@ const page = async ({
 
 export default page;
 
-export const PricingCard = ({
-  name,
-  price,
-  features,
-  popular,
-  className,
-  buttonClass,
-  inUse,
-  userDetails,
-}: {
-  name: string;
-  price: number;
-  features: { name: string; available: boolean }[];
-  popular: boolean;
-  className: string;
-  buttonClass: string;
-  inUse: boolean;
-  userDetails: {
-    name: string;
-    email: string;
-    phone: string;
-  };
-}) => {
-  return (
-    <div
-      className={`p-10 rounded-3xl shadow-xl flex flex-col gap-3 static  ${className}`}
-    >
-      {popular && (
-        <div className="absolute top-5 right-5 p-2 px-5 bg-white text-sm font-semibold rounded-full text-blue-400">
-          <span>Popular</span>
-        </div>
-      )}
-      <h2 className="text-xl font-bold">{name}</h2>
-      <div className="flex items-end">
-        <span className="text-4xl font-bold">
-          {price === 0 ? "Free" : `₹${price}`}
-        </span>
-        {price !== 0 && <span className="text-xl opacity-50">/month</span>}
-      </div>
-      <p className="text-sm">
-        The perfect way to get started to and get used to our platform.
-      </p>
-      <hr className="opacity-70" />
-      <div className="flex flex-col gap-3">
-        {features.map((item, index) => (
-          <div
-            key={index}
-            className={`flex items-center gap-2 ${
-              !item.available ? "line-through" : ""
-            }`}
-          >
-            <CheckIcon className="w-5" />
-            <span>{item.name}</span>
-          </div>
-        ))}
-      </div>
-      <PaymentButton
-        userInfo={userDetails}
-        name={name}
-        className={buttonClass}
-        amount={price}
-        inUse={inUse}
-      />
-    </div>
-  );
-};
+// export const PricingCard = ({
+//   name,
+//   price,
+//   features,
+//   popular,
+//   className,
+//   buttonClass,
+//   inUse,
+//   userDetails,
+//   expiryDays,
+// }: {
+//   name: string;
+//   price: number;
+//   features: { name: string; available: boolean }[];
+//   popular: boolean;
+//   className: string;
+//   buttonClass: string;
+//   inUse: boolean;
+//   expiryDays: number;
+//   userDetails: {
+//     name: string;
+//     email: string;
+//     phone: string;
+//   };
+// }) => {
+//   return (
+//     <div
+//       className={`p-10 rounded-3xl shadow-xl flex flex-col gap-3 static  ${className}`}
+//     >
+//       {popular && (
+//         <div className="absolute top-5 right-5 p-2 px-5 bg-white text-sm font-semibold rounded-full text-blue-400">
+//           <span>Popular</span>
+//         </div>
+//       )}
+//       <h2 className="text-xl font-bold">{name}</h2>
+//       <div className="flex items-end">
+//         <span className="text-4xl font-bold">
+//           {price === 0 ? "Free" : `₹${price}`}
+//         </span>
+//         {price !== 0 && <span className="text-xl opacity-50">/month</span>}
+//       </div>
+//       <p className="text-sm">
+//         The perfect way to get started to and get used to our platform.
+//       </p>
+//       <hr className="opacity-70" />
+//       <div className="flex flex-col gap-3">
+//         {features.map((item, index) => (
+//           <div
+//             key={index}
+//             className={`flex items-center gap-2 ${
+//               !item.available ? "line-through" : ""
+//             }`}
+//           >
+//             <CheckIcon className="w-5" />
+//             <span>{item.name}</span>
+//           </div>
+//         ))}
+//       </div>
+//       <PaymentButton
+//         expiryDays={expiryDays}
+//         userInfo={userDetails}
+//         name={name}
+//         className={buttonClass}
+//         amount={price}
+//         inUse={inUse}
+//       />
+//     </div>
+//   );
+// };

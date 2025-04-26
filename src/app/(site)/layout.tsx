@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Footer from "@/components/Footer";
+import ReviewModal from "@/components/ReviewModel";
 
 // const poppins = Poppins({
 //   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -38,6 +39,7 @@ export default function RootLayout({
         theme="light"
       />
       <LoginProvider>
+        <ReviewModal />
         <Navbar /> {/* Wrap children with LoginProvider */}
         {children}
         <Footer />

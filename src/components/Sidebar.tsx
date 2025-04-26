@@ -1,19 +1,44 @@
+"use client";
 import Link from "next/link";
-import {
-  HomeIcon,
-  BuildingOfficeIcon,
-  DocumentTextIcon,
-  CubeIcon,
-  HeartIcon,
-  MagnifyingGlassIcon,
-  ChatBubbleLeftRightIcon,
-  UserIcon,
-  PlusIcon,
-} from "@heroicons/react/24/outline";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
-const Sidebar = () => {
+import api from "@/utils/axiosInstace";
+import { PlusIcon } from "@heroicons/react/20/solid";
+
+// --------- TYPES ---------
+type MenuItemType = {
+  href: string;
+  icon: React.ReactNode;
+  text: string;
+};
+
+// --------- SIDEBAR COMPONENT ---------
+const Sidebar = ({
+  classname,
+  menuItems,
+  userType,
+}: {
+  classname: string;
+  userType: string;
+  menuItems: MenuItemType[];
+}) => {
+  const [user, setUser] = useState<user | null>(null);
+
+  useEffect(() => {
+    const getUser = async () => {
+      const resp = await (userType === "admin"
+        ? api.get("/admin/admin-details")
+        : api.get("/user/get-user-info"));
+      setUser(resp.data);
+    };
+    getUser();
+  }, []);
+
   return (
-    <div className="h-screen w-80 bg-white text-secondary flex flex-col fixed shadow-xl">
+    <div
+      className={`h-screen w-80 bg-white text-secondary flex flex-col fixed shadow-xl z-50 transition-all duration-500 ${classname}`}
+    >
       {/* Logo */}
       <div className="flex items-center p-5 space-x-2">
         <span className="text-primary text-2xl font-bold">GharPadharo</span>
@@ -21,31 +46,35 @@ const Sidebar = () => {
 
       {/* Profile */}
       <div className="p-4 border-b border-gray-700 flex items-center space-x-3">
-        <div className="w-12 h-12 bg-gray-600 rounded-full"></div>
+        <Image
+          className="rounded-full overflow-hidden"
+          src={user?.photo || "/user"}
+          width={40}
+          height={40}
+          alt="user"
+        />
         <div>
-          <p className="text-gray-300 text-sm font-semibold">agent</p>
-          <p className="text-gray-400 text-xs truncate">
-            themesflatdev1@gmail.com
-          </p>
+          <p className="text-gray-300 text-sm font-semibold">{user?.name}</p>
+          <p className="text-gray-400 text-xs truncate">{user?.email}</p>
         </div>
       </div>
 
       {/* Menu */}
       <nav className="flex-1 space-y-1 py-2">
-        <MenuItem href="/owner-dashboard/dashboard" icon={<HomeIcon className="w-5 h-5" />} text="Dashboards" />
-        <MenuItem href="/owner-dashboard/properties" icon={<BuildingOfficeIcon className="w-5 h-5" />} text="My Properties" />
-        <MenuItem href="/owner-dashboard/invoices" icon={<DocumentTextIcon className="w-5 h-5" />} text="My Invoices (5)" />
-        <MenuItem href="/owner-dashboard/package" icon={<CubeIcon className="w-5 h-5" />} text="My Package" />
-        <MenuItem href="/owner-dashboard/favorites" icon={<HeartIcon className="w-5 h-5" />} text="My Favorites (3)" />
-        <MenuItem href="/owner-dashboard/saved-searches" icon={<MagnifyingGlassIcon className="w-5 h-5" />} text="My Saved Searches (1)" />
-        <MenuItem href="/owner-dashboard/reviews" icon={<ChatBubbleLeftRightIcon className="w-5 h-5" />} text="Reviews (1)" />
-        <MenuItem href="/owner-dashboard/profile" icon={<UserIcon className="w-5 h-5" />} text="My Profile" />
+        {menuItems.map((item, idx) => (
+          <MenuItem
+            key={idx}
+            href={item.href}
+            icon={item.icon}
+            text={item.text}
+          />
+        ))}
       </nav>
 
       {/* Add Property Button */}
       <div className="mt-auto">
         <Link href="/add-property">
-          <button className="flex items-center w-full px-4 py-3  hover:bg-yellow-600 text-black font-semibold">
+          <button className="flex items-center w-full px-4 py-3 hover:bg-yellow-600 text-black font-semibold">
             <PlusIcon className="w-5 h-5 mr-2" />
             Add Property
           </button>
@@ -55,8 +84,16 @@ const Sidebar = () => {
   );
 };
 
-// Menu Item Component with Next.js Link
-const MenuItem = ({ href, icon, text }: { href: string; icon: React.ReactNode; text: string }) => {
+// --------- MENU ITEM COMPONENT ---------
+const MenuItem = ({
+  href,
+  icon,
+  text,
+}: {
+  href: string;
+  icon: React.ReactNode;
+  text: string;
+}) => {
   return (
     <Link href={href} className="block">
       <div className="flex items-center px-4 py-4 cursor-pointer space-x-3 text-secondary hover:bg-gray-800 rounded-md">

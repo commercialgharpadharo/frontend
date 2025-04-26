@@ -2,6 +2,7 @@
 
 import { useLogin } from "@/context/LoginContext";
 import { UserIcon, XMarkIcon } from "@heroicons/react/16/solid";
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { PhoneIcon } from "@heroicons/react/24/outline";
 import axios from "axios";
 import Image from "next/image";
@@ -21,13 +22,22 @@ const Navbar = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const { setIsLoginOpen } = useLogin();
+  const { setHasReviewed } = useLogin();
   const [user, setUser] = useState<userType | null>(null);
-  console.log(user)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const getUser = async () => {
     try {
-      const { data } = await axios.get(`${process.env.NEXT_PUBLIC_BASE_URL}/user/get-user-info`,{withCredentials: true});
+      const { data } = await axios.get(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/user/get-user-info`,
+        { withCredentials: true,
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
       setUser(data);
+      setHasReviewed(data.hasReviewed);
     } catch (error) {
       console.log(error);
     }
@@ -44,6 +54,25 @@ const Navbar = () => {
     { href: "/pricing", label: "Pricing" },
     { href: "/contact", label: "Contact" },
   ];
+
+  const loggedInLinks =
+    user?.userType === "owner"
+      ? [
+          { href: "/owner-dashboard", label: "Dashboard" },
+          { href: "/owner-profile", label: "Profile" },
+          { href: "/owner-bookings", label: "Bookings" },
+          { href: "/property/add", label: "Add Property" },
+        ]
+      : user?.userType === "admin"
+      ? [
+          { href: "/admin-dashboard", label: "Dashboard" },
+          { href: "/admin-profiles", label: "Profiles" },
+        ]
+      : [
+          { href: "/seeker-dashboard", label: "Dashboard" },
+          { href: "/seeker-profile", label: "Profile" },
+          { href: "/seeker-bookings", label: "Bookings" },
+        ];
 
   return (
     <div className="flex items-center justify-between px-2 lg:px-5 py-3 fixed z-[999] w-screen bg-white shadow-lg rounded">
@@ -89,8 +118,9 @@ const Navbar = () => {
                     {user.name}
                   </p>
                   <p className="text-xs font-medium text-gray-500">
-                    {user?.userType && user?.userType?.charAt(0).toUpperCase() +
-                      user?.userType?.slice(1)}
+                    {user?.userType &&
+                      user?.userType?.charAt(0).toUpperCase() +
+                        user?.userType?.slice(1)}
                   </p>
                 </div>
               </div>
@@ -165,7 +195,7 @@ const Navbar = () => {
       {/* User Profile / Login Button */}
       <div className="flex items-center space-x-5">
         {user ? (
-          <div className=" md:flex items-center md:space-x-3 hidden">
+          <div className=" md:flex items-center md:space-x-2 hidden">
             <Image
               src={user.photo}
               alt={user.name}
@@ -173,11 +203,39 @@ const Navbar = () => {
               height={40}
               className="rounded-full border border-gray-300"
             />
-            <div className="">
-              <p className="text-sm font-medium text-gray-700">{user.name}</p>
-              <p className="text-xs font-medium text-gray-500">
-                {user?.userType && user?.userType?.charAt(0).toUpperCase() + user?.userType?.slice(1)}
-              </p>
+            <div
+              onClick={() => {
+                setIsDropdownOpen(!isDropdownOpen);
+              }}
+              className="flex cursor-pointer"
+            >
+              <p className="text-sm font-bold text-gray-700">{user.name}</p>
+              <ChevronDownIcon className="w-5" />
+              {isDropdownOpen && (
+                <div
+                  id="dropdown"
+                  className={`absolute h-fit py-2 pb-5  bg-white top-20 rounded shadow right-10 flex flex-col gap-2`}
+                >
+                  <span className="text-netural font-semibold px-8">
+                    {user?.userType?.charAt(0).toUpperCase() +
+                      user?.userType?.slice(1)}
+                  </span>
+                  <hr className="text-gray-300 " />
+                  {loggedInLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`hover:text-secondary transition px-8 ${
+                        pathname === link.href
+                          ? "text-secondary font-semibold"
+                          : "text-gray-700"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ) : (

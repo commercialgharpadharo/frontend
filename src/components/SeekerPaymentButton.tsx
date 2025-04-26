@@ -6,46 +6,57 @@ import Script from "next/script";
 import api from "@/utils/axiosInstace";
 // import { useRouter } from "next/navigation";
 import { CreditCardIcon } from "@heroicons/react/20/solid";
+import { useRouter } from "next/navigation";
 
 declare global {
   interface Window {
     Razorpay: any;
   }
 }
-
 const PaymentPage = ({
   seekerInfo,
   roomId,
   propertyName,
+  ownerId,
+  price,
 }: {
   seekerInfo: {
     name: string;
     email: string;
     phone: string;
   };
+  ownerId: string;
   roomId: string;
   propertyName: string;
+  price: number;
 }) => {
   const [isProcessing, setIsProcessing] = useState(false);
   //   const router = useRouter();
-  const price = 100;
+  const router = useRouter();
+
   const handlePayment = async () => {
     setIsProcessing(true);
     try {
       const response = await api.post("/payment/create-room-order", {
         amount: price,
         room: roomId,
+        ownerId: ownerId,
       });
       const data = response.data;
       console.log("order id" + { ...data });
 
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_ID,
-        amount: price * 100, // Razorpay expects amount in paise
+        amount: price * 100 * 0.18 * 0.2, // Razorpay expects amount in paise
         currency: "INR",
         name: "GharPadharo",
         description: `Payment for ${propertyName}`,
         order_id: data.id,
+        notes: {
+          base_price: (price * 100) / 1.18,
+          gst: (price * 18) / 100,
+          service_charge: "20",
+        },
         handler: async function (response: any) {
           console.log(response);
           try {
@@ -55,12 +66,13 @@ const PaymentPage = ({
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_signature: response.razorpay_signature,
+                roomId,
               }
             );
 
             if (verifyResponse.status === 200) {
               console.log("Payment Verified", response);
-              //   router.push(`/property/${propertyName}?status=success`);
+              router.refresh();
             } else {
               console.log("Payment Verification Failed", response);
             }

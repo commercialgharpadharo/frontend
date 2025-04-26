@@ -13,7 +13,7 @@ const LoginCard = () => {
   if (!isLoginOpen) return null; // Hide when not needed
 
   const googleAuth = () => {
-    window.open("http://127.0.0.1:8000/api/auth/google", "_self");
+    window.open(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/google`, "_self");
   };
   return (
     <div className="w-screen h-screen flex justify-center items-center bg-black/50 fixed top-0 z-50">

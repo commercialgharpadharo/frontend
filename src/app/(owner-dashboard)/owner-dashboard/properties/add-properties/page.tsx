@@ -1,11 +1,19 @@
 "use client";
 import amenities from "@/utils/amenities";
 import api from "@/utils/axiosInstace";
+import {
+  accomodations,
+  propertyType,
+  isAvaliableFor,
+  indipendent,
+  furnished,
+} from "@/utils/dataSets";
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import axios from "axios";
 import imageCompression from "browser-image-compression";
 import Image from "next/image";
-import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
 interface RoomData {
@@ -13,7 +21,7 @@ interface RoomData {
   accommodationType: string;
   primeLocation: string;
   googleMapsLocation: string;
-  independent: boolean;
+  independent: string;
   type: string;
   rent: string;
   facilities: string[];
@@ -24,6 +32,8 @@ interface RoomData {
   numberOfRooms: number | null;
   isAvaliableFor: string;
   isNegotiable: boolean;
+  furnished: string;
+  displayName: string;
 }
 
 const AddProperty: React.FC = () => {
@@ -32,8 +42,10 @@ const AddProperty: React.FC = () => {
     accommodationType: "",
     primeLocation: "",
     googleMapsLocation: "",
-    independent: false,
-    type: "",
+    displayName: "",
+    independent: "NON_INDEPENDENT",
+    furnished: "UNFURNISHED",
+    type: "1R",
     rent: "",
     facilities: [],
     owner: "",
@@ -47,17 +59,17 @@ const AddProperty: React.FC = () => {
 
   const [selectedImages, setSelectedImages] = useState<string[]>([]);
   const [imageLimit, setImageLimit] = useState<number>(2);
-
+  const router = useRouter();
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
     >
   ) => {
-    const { name, value, type } = e.target;
-    const checked = (e.target as HTMLInputElement).checked;
+    const { name, value } = e.target;
+    // const checked = (e.target as HTMLInputElement).checked;
     setRoomData((prevData) => ({
       ...prevData,
-      [name]: type === "checkbox" ? checked : value,
+      [name]: value,
     }));
   };
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -139,6 +151,7 @@ const AddProperty: React.FC = () => {
       const response = await api.post("/room/add-room", updatedRoomData);
       if (response.status === 201) {
         toast.success("Property submitted successfully!");
+        router.push("/owner-dashboard/properties");
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
@@ -149,34 +162,6 @@ const AddProperty: React.FC = () => {
       toast.error("Property submission failed.");
     }
   };
-
-  const propertyType = [
-    {
-      title: "1 Room",
-      name: "1R",
-      numberOfPhotos: 2,
-    },
-    {
-      title: "1 Room with Kitchen",
-      name: "1RK",
-      numberOfPhotos: 3,
-    },
-    {
-      title: "1 Bedroom, 1 Hall, 1 Kitchen",
-      name: "1BHK",
-      numberOfPhotos: 5,
-    },
-    {
-      title: "2 Bedrooms, 1 Hall, 1 Kitchen",
-      name: "2BHK",
-      numberOfPhotos: 6,
-    },
-    {
-      title: "3 Bedrooms, 1 Hall, 1 Kitchen",
-      name: "3BHK",
-      numberOfPhotos: 7,
-    },
-  ];
 
   const removeDiacritics = (text: string) => {
     return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -205,9 +190,13 @@ const AddProperty: React.FC = () => {
             );
 
             const data = response.data;
-            console.log(data);
+            console.log(data?.address?.display_name);
             const areaName = removeDiacritics(
-              data?.address?.hamlet || "Can't Fetch Area"
+              data?.address?.hamlet || data?.address?.city || "Can't Fetch Area"
+            );
+
+            const displayName = removeDiacritics(
+              data?.display_name || "Can't Fetch Area"
             );
 
             // Update state with both Google Maps Link and Area Name
@@ -215,6 +204,7 @@ const AddProperty: React.FC = () => {
               ...prevData,
               googleMapsLocation,
               primeLocation: areaName, // Storing the fetched area name
+              displayName: displayName,
             }));
 
             console.log("Your Area:", areaName);
@@ -231,21 +221,96 @@ const AddProperty: React.FC = () => {
     }
   };
 
-  const accomodations = [
-    { label: "PG", value: "PG" },
-    { label: "Hostel", value: "Hostel" },
-    { label: "Flat", value: "Flat" },
-    { label: "Villa", value: "Villa" },
-    { label: "Hotel", value: "Hotel" },
-  ];
+  const [user, setUser] = useState<null | Owner>(null);
+  const getOwner = async () => {
+    try {
+      const res = await api.get("/user/owner-details");
+      console.log(res);
+      if (res.status === 200) {
+        if (!res?.data?.subscriptionTaken)
+          return router.push("/owner-dashboard");
+        setUser(res.data);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-  const isAvaliableFor = [
-    { label: "Male", value: "MALE" },
-    { label: "Female", value: "FEMALE" },
-    { label: "Unisex", value: "UNISEX" },
-  ];
+  useEffect(() => {
+    getOwner();
+  }, []);
+  const [locationAccess, setLocationAccess] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      if (!!user?.locations && user.planType === "PRO") {
+        setLocationAccess(true);
+        setRoomData((prevData) => ({
+          ...prevData,
+          primeLocation: user?.locations[0]?.primeLocation,
+          googleMapsLocation: user?.locations[0]?.googleMapsLocation,
+          displayName: user?.locations[0]?.displayName,
+        }));
+      } else {
+        getCurrentLocation();
+      }
+    }
+  }, [user]);
+
+  if (!user) {
+    return (
+      <div className="w-full p-2 lg:p-6 bg-white rounded-2xl shadow-lg border border-gray-200 pt-16 animate-pulse">
+        <div className="h-6 w-48 bg-gray-300 rounded mb-6" />
+
+        {/* Image Upload Skeleton */}
+        <div className="border border-gray-300 rounded-xl p-6 text-center bg-gray-50 mb-6">
+          <div className="bg-gray-300 h-12 w-40 mx-auto rounded mb-2" />
+          <p className="text-sm text-gray-400 mt-2">or drop images here</p>
+          <div className="flex flex-wrap mt-4 gap-2 justify-center">
+            {Array(3)
+              .fill(0)
+              .map((_, idx) => (
+                <div
+                  key={idx}
+                  className="w-20 h-20 bg-gray-300 rounded-lg shadow-md"
+                />
+              ))}
+          </div>
+          <p className="text-sm text-gray-400 mt-2">You can upload X images</p>
+        </div>
+
+        {/* Form Skeleton */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full max-w-screen">
+          {[...Array(6)].map((_, idx) => (
+            <div key={idx} className="space-y-2">
+              <div className="h-4 w-40 bg-gray-300 rounded" />
+              <div className="h-12 w-full bg-gray-300 rounded" />
+            </div>
+          ))}
+
+          {/* Rent & Negotiable checkbox skeleton */}
+          <div className="flex space-x-2 w-full col-span-2 lg:col-span-1">
+            <div className="space-y-2 w-2/3">
+              <div className="h-4 w-32 bg-gray-300 rounded" />
+              <div className="h-12 bg-gray-300 rounded" />
+            </div>
+            <div className="space-y-2 flex items-center">
+              <div className="w-5 h-5 bg-gray-300 rounded" />
+              <div className="h-4 w-24 bg-gray-300 rounded" />
+            </div>
+          </div>
+
+          {/* Submit button skeleton */}
+          <div className="col-span-2 mt-6">
+            <div className="h-12 w-40 bg-gray-300 rounded mx-auto" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="w-full p-6 bg-white rounded-2xl shadow-lg border border-gray-200">
+    <div className="w-full p-2 lg:p-6 bg-white rounded-2xl shadow-lg border border-gray-200 pt-16">
       <h1 className="text-2xl font-semibold mb-4">Add New Properties</h1>
 
       <div className="border border-gray-300 rounded-xl p-6 text-center bg-gray-50 mb-6">
@@ -257,7 +322,7 @@ const AddProperty: React.FC = () => {
           id="imageUpload"
         />
         <label htmlFor="imageUpload" className="cursor-pointer">
-          <div className="bg-buttons text-white px-6 py-3 rounded-lg hover:bg-buttons/80 transition">
+          <div className="bg-primary text-white px-6 py-3 rounded-lg hover:bg-buttons/80 transition">
             Choose Images
           </div>
         </label>
@@ -279,9 +344,9 @@ const AddProperty: React.FC = () => {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 grid grid-cols-2 gap-5"
+        className="space-y-4 grid grid-cols-1 lg:grid-cols-2 gap-5 w-full max-w-screen"
       >
-        <div className="space-y-2">
+        <div className="space-y-2 w-full col-span-2 lg:col-span-1">
           <label className="block font-semibold text-gray-700">Title*</label>
           <input
             type="text"
@@ -294,8 +359,8 @@ const AddProperty: React.FC = () => {
           />
         </div>
 
-        <div className="flex items-center space-x-2">
-          <div className="space-y-2 w-2/3">
+        <div className="flex items-center space-x-2 w-full col-span-2 lg:col-span-1">
+          <div className="space-y-2 w-4/5 lg:w-2/3">
             <label className="block font-semibold text-gray-700">
               Accommodation Type*
             </label>
@@ -320,7 +385,7 @@ const AddProperty: React.FC = () => {
               <input
                 type="number"
                 name="numberOfRooms"
-                value={roomData.numberOfRooms || ""}
+                value={roomData.numberOfRooms || 0}
                 onChange={handleChange}
                 required
                 className={
@@ -332,7 +397,7 @@ const AddProperty: React.FC = () => {
           )}
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2 col-span-2 lg:col-span-1">
           <label className="block font-semibold text-gray-700">
             Property Type*
           </label>
@@ -342,7 +407,7 @@ const AddProperty: React.FC = () => {
             onChange={(e) => {
               handleChange(e);
               const selectedType = propertyType.find(
-                (type) => type.name === e.target.value
+                (type) => type.value === e.target.value
               );
               setImageLimit(selectedType?.numberOfPhotos || 5);
             }}
@@ -350,25 +415,28 @@ const AddProperty: React.FC = () => {
             className="w-full p-3 border rounded-lg bg-white focus:ring-2 focus:ring-blue-400 focus:outline-none"
           >
             {propertyType.map((type) => (
-              <option title={type.title} key={type.name} value={type.name}>
-                {type.name}
+              <option title={type.label} key={type.label} value={type.value}>
+                {type.label}
               </option>
             ))}
           </select>
         </div>
 
-        <div className="flex space-x-2">
+        <div className="flex space-x-2 col-span-2 lg:col-span-1">
           <div className="space-y-2">
             <label className="block font-semibold text-gray-700">
               Prime Location*
             </label>
             <input
+              disabled={locationAccess}
               type="text"
               name="primeLocation"
               value={roomData.primeLocation}
               onChange={handleChange}
               required
-              className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none"
+              className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
+                locationAccess && "bg-gray-200 cursor-not-allowed"
+              }`}
               placeholder="Enter prime location"
             />
           </div>
@@ -378,18 +446,23 @@ const AddProperty: React.FC = () => {
             </label>
             <div className="flex items-center space-x-2">
               <input
+                disabled={locationAccess}
                 type="text"
                 name="googleMapsLocation"
                 value={roomData.googleMapsLocation}
                 onChange={handleChange}
                 required
-                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
+                  locationAccess && "bg-gray-200 cursor-not-allowed"
+                }`}
                 placeholder="Enter prime location"
               />
               <button
                 type="button"
                 onClick={getCurrentLocation}
-                className="flex items-center justify-center p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                className={` p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
+                  locationAccess && "bg-gray-200 cursor-not-allowed"
+                }`}
               >
                 <MapPinIcon className="w-6 h-6" />
               </button>
@@ -397,8 +470,8 @@ const AddProperty: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center space-x-2">
-          <div className="space-y-2 w-2/3">
+        <div className="flex items-center space-x-2 col-span-2 lg:col-span-1">
+          <div className="space-y-2 w-2/3  ">
             <div className="flex space-x-2">
               <label className="block font-semibold text-gray-700">
                 Rent (₹)*
@@ -427,7 +500,7 @@ const AddProperty: React.FC = () => {
             />
           </div>
           <div className="space-y-2">
-            <label className="block font-semibold text-gray-700">
+            <label className="block font-semibold text-gray-700 overflow-ellipsis whitespace-nowrap">
               Avaliable For*
             </label>
             <select
@@ -445,11 +518,28 @@ const AddProperty: React.FC = () => {
           </div>
         </div>
 
-        <div className="space-y-2 col-span-2">
+        <div className="space-y-2 w-full col-span-2 lg:col-span-1">
+          <label className="block font-semibold text-gray-700">
+            Location On Display*
+          </label>
+          <input
+            disabled={locationAccess}
+            type="text"
+            name="displayName"
+            value={roomData.displayName}
+            onChange={handleChange}
+            required
+            className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
+              locationAccess && "bg-gray-200 cursor-not-allowed"
+            }`}
+            placeholder="E.g. 123, XYZ Street, ABC Nagar, Delhi - 110012"
+          />
+        </div>
+        <div className="space-y-2 col-span-2  ">
           <label className="block font-semibold text-gray-700">
             Facilities
           </label>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
             {amenities.map(({ id, name, icon }) => (
               <label
                 key={id}
@@ -476,13 +566,15 @@ const AddProperty: React.FC = () => {
                   width={50}
                   height={50}
                 />
-                <span className="text-gray-700">{name}</span>
+                <span className="text-gray-700 text-ellipsis line-clamp-1">
+                  {name}
+                </span>
               </label>
             ))}
           </div>
         </div>
 
-        <div className="space-y-2 col-span-2">
+        <div className="space-y-2 col-span-2 ">
           <label className="block font-semibold text-gray-700">
             Description
           </label>
@@ -495,17 +587,45 @@ const AddProperty: React.FC = () => {
           ></textarea>
         </div>
 
-        <div className="flex items-center space-x-3">
-          <input
-            type="checkbox"
-            name="independent"
-            checked={roomData.independent}
-            onChange={handleChange}
-            className="w-5 h-5"
-          />
-          <label className="text-gray-700">Independent Room</label>
-        </div>
+        <div className="flex flex-col gap-2 ">
+          <label className="block font-semibold text-gray-700">
+            Independent
+          </label>
 
+          {indipendent.map((item) => {
+            return (
+              <div key={item.label} className="flex items-center space-x-3">
+                <input
+                  type="checkbox"
+                  name="independent"
+                  value={item.value}
+                  checked={roomData.independent === item.value}
+                  onChange={handleChange}
+                  className="w-5 h-5"
+                />
+                <label className="text-gray-700">{item.label}</label>
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex flex-col gap-2 ">
+          <label className="block font-semibold text-gray-700">Furnished</label>
+          {furnished.map((item) => {
+            return (
+              <div key={item.label} className="flex items-center space-x-3">
+                <input
+                  type="checkbox"
+                  name="furnished"
+                  value={item.value}
+                  checked={roomData.furnished === item.value}
+                  onChange={handleChange}
+                  className="w-5 h-5"
+                />
+                <label className="text-gray-700">{item.label}</label>
+              </div>
+            );
+          })}
+        </div>
         <div className="flex items-center space-x-3">
           <input
             type="checkbox"
@@ -519,7 +639,7 @@ const AddProperty: React.FC = () => {
 
         <button
           type="submit"
-          className="w-full bg-buttons text-white px-6 py-3 rounded-lg shadow-lg hover:bg-buttons/80 transition col-span-2"
+          className="w-full bg-buttons text-white px-6 py-3 rounded-lg shadow-lg hover:bg-buttons/80 transition col-span-2 "
         >
           Submit Property
         </button>

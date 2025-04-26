@@ -28,9 +28,9 @@ const Page = () => {
     },
   ];
   return (
-    <div className="flex flex-col items-center justify-center w-screen min-h-full py-14">
+    <div className="flex flex-col items-center justify-center w-screen  lg:min-h-full py-14">
       {/* Hero Section */}
-      <div className="flex justify-center items-center w-full h-screen space-x-40 relative ">
+      <div className="flex justify-center items-center flex-col lg:flex-row p-3 py-10 pb-20  w-full hf lg:h-screen lg:space-x-40  relative  ">
         <Image
           src={"/assets/illustraion/layered-waves-haikei.svg"}
           alt="Background"
@@ -40,7 +40,7 @@ const Page = () => {
         />
         {/* <div className="bg-black/50 absolute top-0 left-0 w-full h-full"></div> */}
 
-        <div className="w-fit h-screen z-50 flex flex-col justify-center   space-y-5 text-netural relative">
+        <div className="w-screen lg:w-fit lg:h-screen z-50 flex flex-col justify-center items-center lg:items-start p-3 space-y-5 text-netural relative">
           <Image
             alt="home-search"
             width={100}
@@ -48,23 +48,23 @@ const Page = () => {
             src={"/assets/illustraion/home-search.svg"}
           />
 
-          <div className="text-7xl">
+          <div className="text-5xl lg:text-7xl text-center lg:text-left">
             <h1 className="font-bold ">Find Your </h1>
-            <h1 className="font-bold ">
+            <h1 className="font-bold  ">
               <span className="text-primary">Perfect</span> Room{" "}
             </h1>
           </div>
-          <p className="text-sm">
+          <p className="font-medium text-center lg:text-left">
             Find a variety of propeties that suits you very easily, forget all
             <br />
             difficulties in finding a place for you
           </p>
-          <button className="bg-buttons w-fit py-3 px-6 font-medium rounded-lg text-white flex space-x-1 cursor-pointer">
+          <button className="bg-buttons w-fit py-3 px-6 font-medium rounded-lg text-white lg:flex space-x-1 cursor-pointer hidden ">
             <span>View Rooms</span>
             <ArrowRightIcon className="w-5" />
           </button>
         </div>
-        <div className="w-fit h-screen flex justify-center items-center relative">
+        <div className="w-fit lg:h-screen flex justify-center items-center relative">
           <PropertySearch />
         </div>
       </div>
@@ -74,9 +74,9 @@ const Page = () => {
 
       {/* Why to choose US */}
 
-      <div className=" flex items-center justify-center w-screen p-20 px-36 pt-0 space-y-5 h-screen">
-        <div className="w-1/2 h-full relative">
-          <div className="h-full w-3/4 rounded-t-full relative shadow">
+      <div className=" flex flex-col lg:flex-row items-center justify-center w-screen p-3 lg:p-20 lg:px-36 pt-0 space-y-5 lg:h-screen min-h-full mt-10 lg:mt-0">
+        <div className="lg:w-1/2 w-full h-full relative">
+          <div className=" hidden lg:block h-full  lg:w-3/4 rounded-t-full relative shadow">
             <Image
               className="rounded-t-full"
               layout="fill"
@@ -94,9 +94,9 @@ const Page = () => {
           </div>
         </div>
 
-        <div className="w-1/2 flex flex-col gap-3">
-          <h2 className="text-5xl font-bold">Why Choose Us</h2>
-          <p className="text-netural">
+        <div className="lg:w-1/2 flex flex-col gap-3">
+          <h2 className="text-3xl lg:text-5xl font-bold">Why Choose Us</h2>
+          <p className="text-netural text-sm lg:text-base">
             It&apos;s our job to make sure that you get the best possible deal
             on the property.
           </p>
@@ -108,8 +108,10 @@ const Page = () => {
               >
                 <span className="text-primary">{item.icon}</span>
                 <div className="flex flex-col">
-                  <h3 className="text-2xl font-bold">{item.label}</h3>
-                  <p>{item.text}</p>
+                  <h3 className="text-xl lg:text-2xl font-bold">
+                    {item.label}
+                  </h3>
+                  <p className="text-sm lg:text-base">{item.text}</p>
                 </div>
               </div>
             ))}
@@ -123,14 +125,14 @@ const Page = () => {
 
       {/* List Your Property */}
 
-      <div className="w-full px-30">
-        <div className="flex flex-col md:flex-row items-center justify-between bg-[#f3f6fd] rounded-3xl shadow-2xl  w-full h-80 relative">
+      <div className="w-full p-3 lg:px-30">
+        <div className="flex flex-col md:flex-row items-center justify-center lg:justify-between bg-[#f3f6fd] rounded-3xl shadow-2xl  w-full h-80 relative">
           {/* Text Section */}
-          <div className="max-w-lg p-8 md:p-12">
+          <div className="max-w-lg p-8 md:p-12 flex flex-col justify-center items-center">
             <p className="text-sm font-semibold text-blue-600 uppercase">
               Become Partners
             </p>
-            <h2 className="text-3xl font-bold text-black mt-2">
+            <h2 className="text-3xl font-bold text-black mt-2 text-center">
               List your Properties on{" "}
               <span className="text-primary font-bold">GharPadharo</span>, join
               Us Now!
@@ -142,7 +144,7 @@ const Page = () => {
           </div>
 
           {/* Image Section */}
-          <div className="w-1/2 relative h-full">
+          <div className="hidden lg:block w-1/2 relative h-full">
             <Image
               width={2000}
               height={2000}

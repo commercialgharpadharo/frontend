@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import RaiseRefund from "@/components/Buttons/RaiseRefund";
 import PropertyCard from "@/components/Property/PropertyCard";
 import PropertyCardSkeleton from "@/components/Property/PropertyCardSkeleton";
-import PaymentPage from "@/components/SeekerPaymentButton";
+import SeekerPaymentRecepit from "@/components/SeekerPaymentRecepit";
 import amenities from "@/utils/amenities";
 import { getFeaturedRooms, getRoomDetails } from "@/utils/room";
 import { getUser } from "@/utils/user";
@@ -9,7 +11,6 @@ import {
   HeartIcon,
   MapPinIcon,
   PhoneIcon,
-  ReceiptRefundIcon,
   ShareIcon,
 } from "@heroicons/react/20/solid";
 import Image from "next/image";
@@ -20,16 +21,22 @@ interface MatchedAmenity {
   name: string;
   icon: string;
 }
-const page = async ({ params }: { params: { uuid: string } }) => {
-  const data = (await getRoomDetails(params)) ?? null;
+const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
+  const { uuid } = await params;
+  const data = (await getRoomDetails({uuid})) ?? null;
   const user = (await getUser()) ?? null;
   console.log(data);
 
   const featuredRooms = await getFeaturedRooms("ALL");
+  const nearby = JSON.parse(data?.nearbyPlaces || "[]");
+  function capitalize(str = "") {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
   return (
-    <div className="w-screen min-h-screen pt-30 pb-10 px-30 flex flex-col space-y-10">
+    <div className="w-screen min-h-screen pt-30 pb-10 lg:px-30 p-3 flex flex-col space-y-10">
       {/* Images */}
-      <div className="grid grid-cols-2 gap-4 h-[500px]">
+      <div className="grid lg:grid-cols-2 gap-4 h-[500px]">
         {/* Large Featured Image */}
         <div className="relative col-span-1">
           <Image
@@ -65,25 +72,25 @@ const page = async ({ params }: { params: { uuid: string } }) => {
           ))}
         </div>
       </div>
-      <div className="flex justify-between w-full">
-        <div className="flex flex-col gap-5 w-2/3">
+      <div className="flex flex-col lg:flex-row justify-between w-full">
+        <div className="flex flex-col gap-5 lg:w-2/3">
           <div className="w-full bg-white shadow-md p-5 rounded-xl  flex flex-col gap-5">
             {/* Name And rent */}
-            <div className="w-full flex justify-between items-center">
-              <h1 className="text-4xl font-bold">{data?.name}</h1>
-              <div className="text-3xl font-semibold">
+            <div className="w-full flex flex-col lg:flex-row justify-between lg:items-center">
+              <h1 className="lg:text-4xl text-2xl font-bold">{data?.name}</h1>
+              <div className="text-xl lg:text-3xl font-semibold">
                 <span>₹{data?.rent}</span>
-                <span className="text-2xl">/month</span>
+                <span className="text-lg lg:text-2xl">/month</span>
               </div>
             </div>
             <hr />
             {/* Address and actions */}
-            <div className="w-full flex justify-between items-center">
+            <div className="w-full flex flex-col lg:flex-row justify-between lg:items-center gap-3 lg:gap-0">
               <div className="flex flex-col gap-2">
-                <h2>{data.type}</h2>
+                <h2>{data?.type}</h2>
                 <div className="flex items-center gap-2">
                   <MapPinIcon className="w-6 h-6 text-gray-500" />
-                  <p className="text-sm text-gray-500">{data?.primeLocation}</p>
+                  <p className="text-sm text-gray-500">{data?.displayName}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 ">
@@ -132,7 +139,7 @@ const page = async ({ params }: { params: { uuid: string } }) => {
               })}
             </div>
           </div>
-          <div className="w-full bg-white shadow-md p-5 rounded-xl flex flex-col ">
+          <div className="w-full bg-white shadow-md p-5 rounded-xl flex flex-col gap-3 ">
             <h2 className="text-lg font-semibold">What&apos;s nearby?</h2>
             <p className="text-sm">
               Explore nearby amenities to precisely locate your property and
@@ -140,14 +147,54 @@ const page = async ({ params }: { params: { uuid: string } }) => {
               overview of the living environment and the property&apos;s
               convenience.
             </p>
-            <div></div>
+            <div className="bg-gray-100 rounded-xl p-4 mt-5">
+              <div
+                style={{ scrollbarWidth: "thin" }}
+                className="flex gap-4 overflow-x-auto no-scrollbar"
+              >
+                {nearby.map((place:any) => (
+                  <div
+                    key={place.name}
+                    className="min-w-[250px] bg-white rounded-lg border border-gray-200 px-4 py-3 flex flex-col justify-between shadow-sm"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <Image
+                        width={50}
+                        height={50}
+                        src={`https://img.icons8.com/fluency/24/000000/${
+                          place.type === "gym" ? "dumbbell" : place.type
+                        }.png`}
+                        alt={place.type}
+                        className="w-5 h-5"
+                      />
+                      <p className="text-sm font-semibold text-gray-700">
+                        {capitalize(place.type)}
+                      </p>
+                    </div>
+
+                    <p className="text-sm text-gray-600 leading-tight line-clamp-2">
+                      {place.name}
+                    </p>
+
+                    <div className="flex justify-between items-center mt-3">
+                      <span className="text-sm font-semibold text-gray-900">
+                        {place.duration}
+                      </span>
+                      <span className="text-xs text-gray-500">
+                        ({place.distance})
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="w-full bg-white shadow-md p-5 rounded-xl flex flex-col ">
+          {/* <div className="w-full bg-white shadow-md p-5 rounded-xl flex flex-col ">
             <h2 className="text-lg font-semibold">Property Details</h2>
-          </div>
+          </div> */}
         </div>
         {/* Owner Card */}
-        <div className="relative w-96">
+        <div className="relative w-full lg:w-96 mt-5 lg:mt-0">
           <div className="bg-white rounded-2xl shadow-md p-5 flex flex-col gap-5  top-0">
             <h2 className="text-lg font-medium">Property Owner Details</h2>
             <div className="flex items-center gap-2">
@@ -193,16 +240,14 @@ const page = async ({ params }: { params: { uuid: string } }) => {
                 </span>
               </div>
               {!data.owner.phoneNumber ? (
-                <PaymentPage
-                  roomId={params?.uuid}
+                <SeekerPaymentRecepit
+                  roomId={uuid}
                   seekerInfo={user}
                   propertyName={data?.name}
+                  ownerId={data?.owner?._id}
                 />
               ) : (
-                <button className="flex justify-center items-center rounded-full w-full p-4 border bg-[#1563df]  text-white text-center font-medium cursor-pointer ">
-                  <ReceiptRefundIcon className="w-5 h-5 mr-2" />
-                  Request a refund
-                </button>
+                <RaiseRefund uuid={uuid} />
               )}
               <button className="flex justify-center items-center rounded-full w-full p-4  bg-buttons  text-white text-center font-medium cursor-pointer ">
                 <PhoneIcon className="w-5 h-5 mr-2" />
@@ -222,7 +267,7 @@ const page = async ({ params }: { params: { uuid: string } }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-5 w-full place-items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 w-full place-items-center">
           {featuredRooms
             ? featuredRooms.map((property: Property) => (
                 <PropertyCard key={property._id} property={property} />
