@@ -31,7 +31,7 @@ const PaymentPage = ({
     name: string;
     email: string;
     phone: string;
-  };
+  } | null;
 }) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const router = useRouter();
@@ -78,9 +78,9 @@ const PaymentPage = ({
           }
         },
         prefill: {
-          name: userInfo.name,
-          email: userInfo.email,
-          contact: userInfo.phone,
+          name: userInfo?.name,
+          email: userInfo?.email,
+          contact: userInfo?.phone,
         },
         theme: {
           color: "#525599",

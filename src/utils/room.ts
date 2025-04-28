@@ -1,6 +1,5 @@
 import axios from "axios";
 import api from "./axiosInstace";
-import { cookies } from "next/headers";
 
 export const getFeaturedRooms = async (type: string) => {
   try {
@@ -17,10 +16,8 @@ export const getFeaturedRooms = async (type: string) => {
 
 export const getRoomDetails = async ({ uuid }: { uuid: string }) => {
   try {
-    const cookieHeader = await cookies();
     const response = await api.get(`/room/room-details/${uuid}`, {
       withCredentials: true,
-      headers: { Cookie: cookieHeader.toString() },
     });
     if (response.status === 200) return response.data.room
   } catch (error) {
@@ -29,10 +26,8 @@ export const getRoomDetails = async ({ uuid }: { uuid: string }) => {
 }
 export const getFavRooms = async () => {
   try {
-    const cookieHeader = await cookies();
     const response = await api.get(`/room/favourite-rooms`, {
       withCredentials: true,
-      headers: { Cookie: cookieHeader.toString() },
     });
     if (response.status === 200) return response.data
   } catch (error) {
@@ -50,3 +45,4 @@ export const propertyTypes = [
   "Studio",
   "Office Space",
 ]
+

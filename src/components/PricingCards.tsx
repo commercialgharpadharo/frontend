@@ -31,7 +31,8 @@ export const PricingCard = ({
     name: string;
     email: string;
     phone: string;
-  };
+    userType: string;
+  } | null;
   canDowngrade: boolean;
 }) => {
   const [showBilling, setShowBilling] = useState(false);
@@ -95,14 +96,18 @@ export const PricingCard = ({
           }
         }}
         className={`w-full  rounded-2xl font-bold mt-10 text-center py-5 ${
-          inUse || !canDowngrade ? "cursor-not-allowed" : "cursor-pointer"
+          inUse || !canDowngrade || userDetails?.userType === "seeker"
+            ? "cursor-not-allowed"
+            : "cursor-pointer"
         } ${buttonClass} rounded-2xl`}
-        disabled={inUse || !canDowngrade}
+        disabled={inUse || !canDowngrade || userDetails?.userType === "seeker"}
       >
         {inUse
           ? "Currently Using"
           : !canDowngrade
           ? "Using Higher Plan"
+          : userDetails?.userType === "seeker"
+          ? "Not Applicable for Seekers"
           : price === 0
           ? "Start for Free"
           : "Upgrade Plan"}
@@ -133,7 +138,7 @@ export const PricingCard = ({
               expiryDays={expiryDays}
               userInfo={userDetails}
               name={name}
-              amount={Math.round((price + price * 0.18 + 12))}
+              amount={Math.round(price + price * 0.18 + 12)}
               className="bg-blue-500 text-white w-full rounded-md py-2 mt-2"
               inUse={inUse}
             />

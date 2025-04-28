@@ -1,19 +1,26 @@
-export const dynamic = "force-dynamic";
+"use client";
 
 import { getSeeker } from "@/utils/user";
 import { InformationCircleIcon } from "@heroicons/react/20/solid";
 import {
   ClipboardDocumentListIcon,
   ClockIcon,
-  //   StarIcon,
-  //   ChatBubbleBottomCenterTextIcon,
   UsersIcon,
 } from "@heroicons/react/24/solid";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
-const Dashboard = async () => {
-  const userData: user = await getSeeker();
-  console.log(userData);
+const Dashboard = () => {
+  const [userData, setUserData] = useState<user | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      const data = await getSeeker();
+      setUserData(data);
+      setLoading(false);
+    })();
+  }, []);
 
   const stats = [
     {
@@ -22,7 +29,6 @@ const Dashboard = async () => {
       value: userData?.unlockedRooms.length,
       information: "Number of rooms you had paid for",
     },
-
     {
       icon: <UsersIcon className="w-8 h-8 text-green-500" />,
       label: "Refund Requested",
@@ -35,12 +41,9 @@ const Dashboard = async () => {
       value: userData?.totalRefundPending,
       information: "Number of pending refunds",
     },
-    // {
-    //   icon: <ChatBubbleBottomCenterTextIcon className="w-8 h-8 text-red-500" />,
-    //   label: "Reviews",
-    //   value: "1",
-    // },
   ];
+
+  if (loading) return <Skeleton />;
 
   return (
     <div className="p-8 space-y-8 bg-gray-50 min-h-screen">
@@ -49,7 +52,7 @@ const Dashboard = async () => {
         <Image
           width={100}
           height={100}
-          src={userData?.photo}
+          src={userData?.photo || ""}
           alt="User Avatar"
           className="w-24 h-24 rounded-full border border-gray-300 shadow-sm"
         />
@@ -66,10 +69,9 @@ const Dashboard = async () => {
         </h3>
 
         <div className="grid grid-cols-2 gap-6">
-          <InfoBlock label="Full Name" value={userData?.name} />
+          <InfoBlock label="Full Name" value={userData?.name || ""} />
           <InfoBlock label="User Type" value={"Seeker"} />
-
-          <InfoBlock label="Email Address" value={userData?.email} />
+          <InfoBlock label="Email Address" value={userData?.email || ""} />
           <InfoBlock label="Phone" value={`+91 ${userData?.phoneNumber}`} />
         </div>
       </div>
@@ -99,6 +101,50 @@ const Dashboard = async () => {
   );
 };
 
+// Custom Skeleton
+const Skeleton = () => (
+  <div className="p-8 space-y-8 bg-gray-50 min-h-screen">
+    {/* Avatar Skeleton */}
+    <div className="bg-white p-8 shadow-lg rounded-2xl flex items-center space-x-6 animate-pulse">
+      <div className="w-24 h-24 bg-gray-300 rounded-full" />
+      <div className="space-y-4">
+        <div className="w-32 h-6 bg-gray-300 rounded"></div>
+        <div className="w-48 h-4 bg-gray-300 rounded"></div>
+      </div>
+    </div>
+
+    {/* User Information Skeleton */}
+    <div className="bg-white p-8 shadow-lg rounded-2xl space-y-6 animate-pulse">
+      <h3 className="w-32 h-6 bg-gray-300 rounded"></h3>
+
+      <div className="grid grid-cols-2 gap-6">
+        {[...Array(4)].map((_, index) => (
+          <div key={index} className="space-y-4">
+            <div className="w-32 h-4 bg-gray-300 rounded"></div>
+            <div className="w-full h-10 bg-gray-300 rounded"></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Stats Skeleton */}
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 animate-pulse">
+      {[...Array(4)].map((_, index) => (
+        <div
+          key={index}
+          className="flex items-center p-6 bg-white shadow-lg rounded-2xl relative"
+        >
+          <div className="flex items-center justify-center w-16 h-16 bg-gray-300 rounded-full" />
+          <div className="ml-4 space-y-2">
+            <div className="w-20 h-4 bg-gray-300 rounded"></div>
+            <div className="w-16 h-6 bg-gray-300 rounded"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 // Helper Component for Reusability
 const InfoBlock = ({ label, value }: { label: string; value: string }) => (
   <div>
@@ -110,3 +156,4 @@ const InfoBlock = ({ label, value }: { label: string; value: string }) => (
 );
 
 export default Dashboard;
+

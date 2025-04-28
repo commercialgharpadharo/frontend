@@ -8,7 +8,6 @@ import Sidebar from "@/components/Sidebar";
 import { useState } from "react";
 import {
   BuildingOfficeIcon,
-  DocumentTextIcon,
   HomeIcon,
   ListBulletIcon,
   PlusCircleIcon,
@@ -75,11 +74,11 @@ export default function RootLayout({
               icon: <BuildingOfficeIcon className="w-5 h-5" />,
               text: "My Properties",
             },
-            {
-              href: "/owner-dashboard/invoices",
-              icon: <DocumentTextIcon className="w-5 h-5" />,
-              text: "My Invoices",
-            },
+            // {
+            //   href: "/owner-dashboard/invoices",
+            //   icon: <DocumentTextIcon className="w-5 h-5" />,
+            //   text: "My Invoices",
+            // },
             {
               href: "/owner-dashboard/bookings",
               icon: <UsersIcon className="w-5 h-5" />,

@@ -1,23 +1,25 @@
+'use client'
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import axiosServer from "./axiosServer";
+
+// import { redirect } from "next/navigation";
+
+import api from "./axiosInstace";
+
+
 
 // 👇 Utility to handle auth redirect
 const handleAuthRedirect = (error: any) => {
     if (error?.response?.status === 403 || error?.response?.status === 401) {
-        redirect("/login");
+        // redirect("/login");
     }
     console.error("API error:", error);
 };
 
+
+
 export const getUser = async () => {
     try {
-        const cookieHeader = await cookies();
-        const { data } = await axiosServer.get("/user/get-user-info", {
-            withCredentials: true,
-            headers: { Cookie: cookieHeader.toString() },
-        });
+        const { data } = await api.get("/user/get-user-info");
         return data;
     } catch (error: any) {
         handleAuthRedirect(error);
@@ -27,11 +29,7 @@ export const getUser = async () => {
 
 export const getOwner = async () => {
     try {
-        const cookieHeader = await cookies();
-        const { data } = await axiosServer.get("/user/owner-details", {
-            withCredentials: true,
-            headers: { Cookie: cookieHeader.toString() },
-        });
+        const { data } = await api.get("/user/owner-details");
         return data;
     } catch (error: any) {
         handleAuthRedirect(error);
@@ -41,11 +39,7 @@ export const getOwner = async () => {
 
 export const getSeeker = async () => {
     try {
-        const cookieHeader = await cookies();
-        const { data } = await axiosServer.get("/user/seeker-details", {
-            withCredentials: true,
-            headers: { Cookie: cookieHeader.toString() },
-        });
+        const { data } = await api.get("/user/seeker-details");
         return data;
     } catch (error: any) {
         handleAuthRedirect(error);
@@ -55,11 +49,7 @@ export const getSeeker = async () => {
 
 export const getAdmin = async () => {
     try {
-        const cookieHeader = await cookies();
-        const { data } = await axiosServer.get("/admin/admin-details", {
-            withCredentials: true,
-            headers: { Cookie: cookieHeader.toString() },
-        });
+        const { data } = await api.get("/admin/admin-details");
         return data;
     } catch (error: any) {
         handleAuthRedirect(error);
@@ -69,11 +59,7 @@ export const getAdmin = async () => {
 
 export const getUserById = async ({ id }: { id: string }) => {
     try {
-        const cookieHeader = await cookies();
-        const { data } = await axiosServer.get(`/admin/get-user/${id}`, {
-            withCredentials: true,
-            headers: { Cookie: cookieHeader.toString() },
-        });
+        const { data } = await api.get(`/admin/get-user/${id}`);
         return data;
     } catch (error: any) {
         handleAuthRedirect(error);
@@ -83,11 +69,7 @@ export const getUserById = async ({ id }: { id: string }) => {
 
 export const getActiveRefunds = async () => {
     try {
-        const cookieHeader = await cookies();
-        const { data } = await axiosServer.get(`/admin/get-active-refunds`, {
-            withCredentials: true,
-            headers: { Cookie: cookieHeader.toString() },
-        });
+        const { data } = await api.get(`/admin/get-active-refunds`);
         return data;
     } catch (error: any) {
         handleAuthRedirect(error);
@@ -96,11 +78,7 @@ export const getActiveRefunds = async () => {
 };
 export const raiseRefund = async ({ uuid }: { uuid: string }) => {
     try {
-        const cookieHeader = await cookies();
-        const { data } = await axiosServer.get(`/user/raise-refund/${uuid}`, {
-            withCredentials: true,
-            headers: { Cookie: cookieHeader.toString() },
-        });
+        const { data } = await api.get(`/user/raise-refund/${uuid}`);
         return data;
     } catch (error: any) {
         handleAuthRedirect(error);

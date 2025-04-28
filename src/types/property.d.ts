@@ -15,10 +15,12 @@ declare global {
             googleMapsLocation: string;
             displayName: string;
         }[];
-        planExpiry: { $date: { $numberLong: number } };
+        planExpiry?: Date | string;
         planType: string;
-        roomsPosted: { $numberInt: number };
+        roomsPosted: number;
         isVerified: boolean;
+        totalBookingsCount: number
+        pendingPropertiesCount: number
         _id: string
     }
 
@@ -44,6 +46,7 @@ declare global {
         slug: string
         favourite: boolean
         displayName: string
+        nearbyPlaces: string
     }
 
     interface user {
@@ -75,5 +78,28 @@ declare global {
         isAvaliableFor: string;
         furnished: string;
     };
+
+
+    interface admin {
+        name: string;
+        email: string;
+        userType: string;
+        permissions: string[];
+        isActive: boolean;
+        createdAt: string;
+        updatedAt: string;
+        _id: string;
+        phoneNumber: string;
+        subscriptionTaken: boolean;
+        planType: string;
+        totalBookingsCount: number;
+        roomsPosted: number;
+        photo: string;
+        totalRefundCount: number;
+        totalRefundPending: number;
+        pendingRefunds: number;
+        totalProperties: number;
+        totalUsers: number;
+    }
 
 }

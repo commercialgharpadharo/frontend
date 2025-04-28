@@ -12,7 +12,7 @@ api.interceptors.response.use(
         if (error.response?.status === 401 || error.response?.status === 403) {
             if (typeof window !== "undefined") {
                 // const currentUrl = window.location.href;
-                window.location.href = `/login`;
+                // window.location.href = `/login`;
                 
             }
         }

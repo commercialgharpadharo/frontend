@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
 import RaiseRefund from "@/components/Buttons/RaiseRefund";
 import PropertyCard from "@/components/Property/PropertyCard";
 import PropertyCardSkeleton from "@/components/Property/PropertyCardSkeleton";
@@ -14,20 +15,29 @@ import {
   ShareIcon,
 } from "@heroicons/react/20/solid";
 import Image from "next/image";
-import React from "react";
+import React, { use, useEffect, useState } from "react";
 
 interface MatchedAmenity {
   id: string;
   name: string;
   icon: string;
 }
-const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
-  const { uuid } = await params;
-  const data = (await getRoomDetails({uuid})) ?? null;
-  const user = (await getUser()) ?? null;
-  console.log(data);
+const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
+  const { uuid } = use(params);
+  const [data, setData] = useState<Property | null>(null);
+  const [user, setUser] = useState<any>(null);
+  const [featuredRooms, setFeaturedRooms] = useState<any>(null);
 
-  const featuredRooms = await getFeaturedRooms("ALL");
+  useEffect(() => {
+    const getData = async () => {
+      const roomData = await getRoomDetails({ uuid });
+      const userData = await getUser();
+      setData(roomData ?? null);
+      setUser(userData ?? null);
+      setFeaturedRooms(await getFeaturedRooms("ALL"));
+    };
+    getData();
+  }, [uuid]);
   const nearby = JSON.parse(data?.nearbyPlaces || "[]");
   function capitalize(str = "") {
     return str.charAt(0).toUpperCase() + str.slice(1);
@@ -40,7 +50,7 @@ const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
         {/* Large Featured Image */}
         <div className="relative col-span-1">
           <Image
-            src={data?.images[0]}
+            src={data?.images[0] || "/"}
             alt="Featured"
             width={1000}
             height={1000}
@@ -53,7 +63,7 @@ const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
         {/* Dynamic Image Grid */}
         <div
           className={`grid ${
-            data?.images.length > 4 ? "grid-cols-2" : "grid-cols-1"
+            data?.images?.length ?? 0 > 4 ? "grid-cols-2" : "grid-cols-1"
           } gap-4`}
         >
           {data?.images.slice(1).map((img: string, index: number) => (
@@ -152,7 +162,7 @@ const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
                 style={{ scrollbarWidth: "thin" }}
                 className="flex gap-4 overflow-x-auto no-scrollbar"
               >
-                {nearby.map((place:any) => (
+                {nearby.map((place: any) => (
                   <div
                     key={place.name}
                     className="min-w-[250px] bg-white rounded-lg border border-gray-200 px-4 py-3 flex flex-col justify-between shadow-sm"
@@ -199,7 +209,7 @@ const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
             <h2 className="text-lg font-medium">Property Owner Details</h2>
             <div className="flex items-center gap-2">
               <Image
-                src={data?.owner?.photo}
+                src={data?.owner?.photo || "/"}
                 alt="Owner"
                 width={1000}
                 height={1000}
@@ -215,7 +225,9 @@ const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
                 className={`flex items-center gap-2 rounded-full w-full p-4 border border-gray-400 text-gray-800 text-sm `}
               >
                 <PhoneIcon className="w-5 h-5 text-gray-500" />
-                <span className={`${data.owner.phoneNumber ? "" : "blur-sm"}`}>
+                <span
+                  className={`${data?.owner?.phoneNumber ? "" : "blur-sm"}`}
+                >
                   {data?.owner?.phoneNumber || "+91 9411121219"}
                 </span>
               </div>
@@ -223,7 +235,9 @@ const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
                 className={`flex items-center gap-2 rounded-full w-full p-4 border border-gray-400 text-gray-800 text-sm `}
               >
                 <EnvelopeIcon className="w-5 h-5 text-gray-500" />
-                <span className={`${data.owner.phoneNumber ? "" : "blur-sm"}`}>
+                <span
+                  className={`${data?.owner?.phoneNumber ? "" : "blur-sm"}`}
+                >
                   {data?.owner?.email || "contact@gharpadharo.com"}
                 </span>
               </div>
@@ -233,18 +247,18 @@ const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
                 <MapPinIcon className="w-5 h-5 text-gray-500" />
                 <span
                   className={` line-clamp-1 overflow-ellipsis w-3/4 ${
-                    data.owner.phoneNumber ? "" : "blur-sm"
+                    data?.owner?.phoneNumber ? "" : "blur-sm"
                   }`}
                 >
                   {data?.googleMapsLocation || "https://maps.google.com"}
                 </span>
               </div>
-              {!data.owner.phoneNumber ? (
+              {!data?.owner?.phoneNumber ? (
                 <SeekerPaymentRecepit
                   roomId={uuid}
                   seekerInfo={user}
-                  propertyName={data?.name}
-                  ownerId={data?.owner?._id}
+                  propertyName={data?.name || ""}
+                  ownerId={data?.owner?._id || ""}
                 />
               ) : (
                 <RaiseRefund uuid={uuid} />
@@ -281,4 +295,4 @@ const page = async ({ params }: { params: Promise<{ uuid: string }> }) => {
   );
 };
 
-export default page;
+export default Page;

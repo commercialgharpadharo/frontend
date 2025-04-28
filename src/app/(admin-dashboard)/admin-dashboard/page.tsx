@@ -1,6 +1,6 @@
-export const dynamic = "force-dynamic";
-
-import { getAdmin } from "@/utils/user";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
+import api from "@/utils/axiosInstace";
 import {
   InformationCircleIcon,
   ReceiptRefundIcon,
@@ -8,10 +8,29 @@ import {
 import { ClockIcon, UsersIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
-const Dashboard = async () => {
-  const userData = await getAdmin();
-  console.log(userData);
+const Dashboard = () => {
+  const [userData, setUserData] = useState<admin | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const getAdmin = async () => {
+    try {
+      const { data } = await api.get("/admin/admin-details", {
+        withCredentials: true,
+      });
+      setUserData(data);
+      setLoading(false);
+      return data;
+    } catch (error) {
+      setLoading(false);
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    getAdmin();
+  }, []);
 
   const stats = [
     {
@@ -41,6 +60,14 @@ const Dashboard = async () => {
     // },
   ];
 
+  if (loading) {
+    return (
+      <div className="p-8 space-y-8 bg-gray-50 min-h-screen">
+        <Skeleton />
+      </div>
+    );
+  }
+
   return (
     <div className="p-8 space-y-8 bg-gray-50 min-h-screen">
       {/* Avatar Section */}
@@ -48,7 +75,7 @@ const Dashboard = async () => {
         <Image
           width={100}
           height={100}
-          src={userData?.photo}
+          src={userData?.photo || "/"}
           alt="User Avatar"
           className="w-24 h-24 rounded-full border border-gray-300 shadow-sm"
         />
@@ -65,10 +92,10 @@ const Dashboard = async () => {
         </h3>
 
         <div className="grid grid-cols-2 gap-6">
-          <InfoBlock label="Full Name" value={userData?.name} />
+          <InfoBlock label="Full Name" value={userData?.name || ""} />
           <InfoBlock label="User Type" value={"Admin"} />
 
-          <InfoBlock label="Email Address" value={userData?.email} />
+          <InfoBlock label="Email Address" value={userData?.email || ""} />
           <InfoBlock label="Phone" value={`+91 ${userData?.phoneNumber}`} />
           <InfoBlock label="Plan" value={"Premium"} />
           <InfoBlock label="Plan Validity" value={"Unlimited"} />
@@ -118,6 +145,70 @@ const InfoBlock = ({ label, value }: { label: string; value: string }) => (
       ) : (
         value
       )}
+    </div>
+  </div>
+);
+
+// Custom Skeleton
+const Skeleton = () => (
+  <div className=" space-y-8 bg-gray-50 min-h-screen">
+    {/* Avatar Section */}
+    <div className="bg-white p-8 shadow-lg rounded-2xl flex items-center space-x-6 animate-pulse">
+      <div className="w-24 h-24 bg-gray-300 rounded-full" />
+      <div className="space-y-4">
+        <div className="w-32 h-6 bg-gray-300 rounded"></div>
+        <div className="w-48 h-4 bg-gray-300 rounded"></div>
+      </div>
+    </div>
+
+    {/* User Information */}
+    <div className="bg-white p-8 shadow-lg rounded-2xl space-y-6 animate-pulse">
+      <h3 className="w-32 h-6 bg-gray-300 rounded"></h3>
+
+      <div className="grid grid-cols-2 gap-6">
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+      </div>
+    </div>
+
+    {/* Stats Cards */}
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 animate-pulse">
+      {Array(4)
+        .fill(null)
+        .map((_, index) => (
+          <div
+            key={index}
+            className="flex items-center p-6 bg-white shadow-lg rounded-2xl space-x-4"
+          >
+            <div className="w-16 h-16 bg-gray-300 rounded-full" />
+            <div className="flex-1">
+              <div className="w-24 h-4 bg-gray-300 rounded mb-2"></div>
+              <div className="w-32 h-6 bg-gray-300 rounded"></div>
+            </div>
+          </div>
+        ))}
     </div>
   </div>
 );

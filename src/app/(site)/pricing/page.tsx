@@ -1,16 +1,32 @@
-export const dynamic = "force-dynamic"; 
+/* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
 import ConfettiBoom from "@/components/Confetti";
 import { PricingCard } from "@/components/PricingCards";
-import { getUser } from "@/utils/user";
-import React from "react";
+import api from "@/utils/axiosInstace";
+import React, { use, useEffect, useState } from "react";
 
-const page = async ({
+const Page = ({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) => {
-  const userDetails = await getUser();
-  const { status } = await searchParams;
+  const [userDetails, setUserDetails] = useState<user | null>(null);
+  const getUser = async () => {
+    try {
+      const { data } = await api.get("/user/get-user-info", {
+        withCredentials: true,
+      });
+      setUserDetails(data);
+      return data;
+    } catch (error) {
+      return null;
+    }
+  };
+  const { status } = use(searchParams);
+
+  useEffect(() => {
+    getUser();
+  },[]);
   console.log(status);
   if (status === "success") {
     // Handle successful payment
@@ -99,11 +115,18 @@ const page = async ({
       <p className="text-center font-medium text-gray-400">
         Cost-Effective, Full Service, Fully Secure
       </p>
-      {currentUserPlan && (
+      {currentUserPlan ? (
         <div className="text-center mt-5">
           <span className="text-lg font-semibold">
-            You are currently on the{" "}
-            <span className="text-blue-500">{currentUserPlan}</span> plan.
+            {userDetails?.userType === "owner"
+              ? `You are currently on the ${currentUserPlan} plan.`
+              : "This pricing information is for owners only."}
+          </span>
+        </div>
+      ) : (
+        <div className="text-center mt-5">
+          <span className="text-lg font-semibold">
+            This pricing information is for owners only.
           </span>
         </div>
       )}
@@ -132,7 +155,7 @@ const page = async ({
   );
 };
 
-export default page;
+export default Page;
 
 // export const PricingCard = ({
 //   name,

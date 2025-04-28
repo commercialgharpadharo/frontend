@@ -27,6 +27,7 @@ const Page = () => {
   useEffect(() => {
     const fetchData = async () => {
       const users = await getAllUsers();
+      console.log(users)
       setAllUsers(users);
       setFilteredUsers(users);
     };
@@ -62,7 +63,7 @@ const Page = () => {
   }, [searchQuery, userTypeFilter, planFilter, allUsers]);
 
   const formatText = (text: string) =>
-    text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+    text?.charAt(0).toUpperCase() + text?.slice(1).toLowerCase();
 
   const handleDelete = (userId: string) => {
     if (confirm("Are you sure you want to delete this user?")) {

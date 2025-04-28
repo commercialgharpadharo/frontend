@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { getUserById } from "@/utils/user";
+"use client";
+import api from "@/utils/axiosInstace";
 import {
   EnvelopeIcon,
   PhoneIcon,
@@ -8,15 +10,68 @@ import {
   StarIcon,
 } from "@heroicons/react/24/solid";
 import Image from "next/image";
+import { use, useEffect, useState } from "react";
 
-export default async function UserDetailsPage({
+interface Location {
+  _id: string;
+  displayName: string;
+  googleMapsLocation: string;
+}
+
+interface Transaction {
+  _id: string;
+  room: string;
+  amount: number;
+  status: "COMPLETED" | "PENDING" | "REFUND_RAISED";
+  createdAt: string;
+  plan?: string;
+}
+
+interface User {
+  _id: string;
+  name: string;
+  email: string;
+  phoneNumber: string;
+  photo: string;
+  userType: "owner" | "seeker";
+  subscriptionTaken: boolean;
+  planType?: string;
+  isVerified: boolean;
+  isProfileComplete: boolean;
+  createdAt: string;
+  updatedAt: string;
+  locations: Location[];
+  roomsPosted: number;
+  planExpiry: string;
+  transactions: Transaction[];
+}
+
+export default function UserDetailsPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
-  const user = (await getUserById({id})) ?? null;
-  //   const handleRefund = async (id) => {};
+  const { id } = use(params);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const getUserById = async ({ id }: { id: string }) => {
+    try {
+      const { data } = await api.get(`/admin/get-user/${id}`, {
+        withCredentials: true,
+      });
+      setUser(data);
+      setLoading(false);
+      return data;
+    } catch (err) {
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    getUserById({ id });
+  });
+
+  if (loading) return <SkeletonLoader  />;
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <div className="max-w-full mx-auto bg-white rounded-2xl shadow-md p-6">
@@ -25,8 +80,8 @@ export default async function UserDetailsPage({
           <Image
             width={100}
             height={100}
-            src={user?.photo}
-            alt={user?.name}
+            src={user?.photo || ""}
+            alt={user?.name || ""}
             className="w-24 h-24 rounded-full border-4 border-indigo-500"
           />
           <div className="flex-1">
@@ -74,10 +129,12 @@ export default async function UserDetailsPage({
           <div className="bg-gray-50 p-4 rounded-lg shadow-sm">
             <h3 className="font-semibold mb-2">Account Details</h3>
             <p className="text-sm text-gray-700">
-              Created: {new Date(user?.createdAt).toLocaleDateString()}
+              Created:{" "}
+              {new Date(user?.createdAt || new Date()).toLocaleDateString()}
             </p>
             <p className="text-sm text-gray-700 mt-1">
-              Updated: {new Date(user?.updatedAt).toLocaleDateString()}
+              Updated:{" "}
+              {new Date(user?.updatedAt || new Date()).toLocaleDateString()}
             </p>
           </div>
 
@@ -87,7 +144,7 @@ export default async function UserDetailsPage({
               <div className="bg-gray-50 p-4 rounded-lg shadow-sm col-span-2">
                 <h3 className="font-semibold mb-2">Posted Locations</h3>
                 <ul className="text-sm text-gray-800 space-y-2">
-                  {user?.locations.map((loc:any) => (
+                  {user?.locations.map((loc: any) => (
                     <li
                       key={loc._id}
                       className="flex items-center justify-between"
@@ -244,3 +301,29 @@ export default async function UserDetailsPage({
     </div>
   );
 }
+
+const SkeletonLoader = () => {
+  return (
+    <div className="min-h-screen bg-gray-100 p-6">
+      <div className="max-w-full mx-auto bg-white rounded-2xl shadow-md p-6">
+        {/* Profile Header */}
+        <div className="flex items-center space-x-6">
+          <div className="w-24 h-24 bg-gray-300 rounded-full animate-pulse" />
+        </div>
+        {/* Info Grid */}
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Contact Info */}
+          <div className="bg-gray-50 p-4 rounded-lg shadow-sm">
+            <div className="h-6 w-full bg-gray-300 rounded animate-pulse"></div>
+            <div className="h-4 w-full bg-gray-300 rounded animate-pulse mt-2"></div>
+          </div>
+          {/* Account Info */}
+          <div className="bg-gray-50 p-4 rounded-lg shadow-sm">
+            <div className="h-6 w-full bg-gray-300 rounded animate-pulse"></div>
+            <div className="h-4 w-full bg-gray-300 rounded animate-pulse mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
