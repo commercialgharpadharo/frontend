@@ -11,10 +11,13 @@ api.interceptors.request.use(
         if (typeof window !== "undefined") {
             const token = localStorage.getItem("token");
             if (token) {
-                config.headers.Authorization = `Bearer ${token}`;
+                if (token) {
+                    config.headers["Authorization"] = `Bearer ${token}`; // Add the token to the header
+                }
             }
         }
-        config.headers.Authorization = `Bearer Dummy Token`;
+        config.headers["Authorization"] = `Bearer `; // Add the token to the header
+
         return config;
     },
     (error) => Promise.reject(error)
