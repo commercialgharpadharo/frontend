@@ -2,7 +2,7 @@ import axios from "axios";
 
 const api = axios.create({
     baseURL: process.env.NEXT_PUBLIC_BASE_URL || process.env.BASE_URL,
-    withCredentials: true,
+    // withCredentials: true,
 });
 
 // 🔐 Request Interceptor: Add token to headers
@@ -11,12 +11,12 @@ api.interceptors.request.use(
         if (typeof window !== "undefined") {
             const token = localStorage.getItem("token");
             if (token) {
-                if (token) {
-                    config.headers["Authorization"] = `Bearer ${token}`; // Add the token to the header
-                }
+                config.headers["Authorization"] = `Bearer ${token}`; // Add the token to the header
             }
+            else {
+                config.headers["Authorization"] = `Bearer `;
+            } // Add the token to the header
         }
-        config.headers["Authorization"] = `Bearer `; // Add the token to the header
 
         return config;
     },
