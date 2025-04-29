@@ -54,10 +54,11 @@ const UserDetailsForm: React.FC<UserDetailsFormProps> = ({
 
     if (token) {
       localStorage.setItem("token", token);
-      // Optionally remove token from URL without reloading
+      // Remove token from URL and refresh the window
       const url = new URL(window.location.href);
       url.searchParams.delete("token");
-      window.history.replaceState({}, document.title, url.toString());
+      window.location.href = url.toString();
+
     }
   }, []);
 
