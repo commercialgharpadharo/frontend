@@ -8,8 +8,10 @@ const api = axios.create({
 // 🔐 Request Interceptor: Add token to headers
 api.interceptors.request.use(
     (config) => {
+        console.log('instane hit');
         if (typeof window !== "undefined") {
             const token = localStorage.getItem("token");
+            console.log('token', token);
             if (token) {
                 config.headers["Authorization"] = `Bearer ${token}`; // Add the token to the header
             }
