@@ -14,6 +14,7 @@ api.interceptors.request.use(
                 config.headers.Authorization = `Bearer ${token}`;
             }
         }
+        config.headers.Authorization = `Bearer Dummy Token`;
         return config;
     },
     (error) => Promise.reject(error)
