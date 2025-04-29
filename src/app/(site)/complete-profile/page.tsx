@@ -48,6 +48,19 @@ const UserDetailsForm: React.FC<UserDetailsFormProps> = ({
     onSubmit();
   };
 
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const token = urlParams.get("token");
+
+    if (token) {
+      localStorage.setItem("token", token);
+      // Optionally remove token from URL without reloading
+      const url = new URL(window.location.href);
+      url.searchParams.delete("token");
+      window.history.replaceState({}, document.title, url.toString());
+    }
+  }, []);
+
   return (
     <div className="w-full max-w-3xl mx-auto flex flex-col items-center p-8 bg-white rounded-2xl shadow-xl">
       <h1 className="text-3xl font-bold text-gray-900 mb-4">

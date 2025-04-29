@@ -5,15 +5,28 @@ const api = axios.create({
     withCredentials: true,
 });
 
+// 🔐 Request Interceptor: Add token to headers
+api.interceptors.request.use(
+    (config) => {
+        if (typeof window !== "undefined") {
+            const token = localStorage.getItem("token");
+            if (token) {
+                config.headers.Authorization = `Bearer ${token}`;
+            }
+        }
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
+
+// ❌ Response Interceptor: Handle auth errors
 api.interceptors.response.use(
     (response) => response,
     (error) => {
-        console.log(error.response)
         if (error.response?.status === 401 || error.response?.status === 403) {
             if (typeof window !== "undefined") {
-                // const currentUrl = window.location.href;
-                // window.location.href = `/login`;
-                
+                // Optionally redirect to login
+                // window.location.href = "/login";
             }
         }
         return Promise.reject(error);
@@ -21,4 +34,3 @@ api.interceptors.response.use(
 );
 
 export default api;
-
