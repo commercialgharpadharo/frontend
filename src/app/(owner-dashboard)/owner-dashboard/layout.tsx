@@ -15,6 +15,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/20/solid";
 import Image from "next/image";
+import Link from "next/link";
 
 const poppins = Poppins({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -31,7 +32,10 @@ export default function RootLayout({
   return (
     <div className={`flex ${poppins.className}`}>
       <div className="fixed top-0 left-0 z-10 flex justify-between p-3 py-1 bg-white shadow w-full lg:hidden">
-        <Image alt="logo" width={40} height={40} src={"/assets/logo.png"} />
+        <Link href={"/"}>
+          {" "}
+          <Image alt="logo" width={40} height={40} src={"/assets/logo.png"} />
+        </Link>
         {isOpen ? (
           <XMarkIcon
             onClick={() => {
