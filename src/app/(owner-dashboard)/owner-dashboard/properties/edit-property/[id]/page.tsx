@@ -37,7 +37,9 @@ interface RoomData {
   displayName: string;
 }
 
-const UpdateProperty: React.FC<{ params: Promise<{ id: string }> }> = ({ params }) => {
+const UpdateProperty: React.FC<{ params: Promise<{ id: string }> }> = ({
+  params,
+}) => {
   const [roomData, setRoomData] = useState<RoomData>({
     name: "",
     accommodationType: "",
@@ -126,7 +128,12 @@ const UpdateProperty: React.FC<{ params: Promise<{ id: string }> }> = ({ params 
         const response = await axios.post(
           `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
           formData,
-          { headers: { "Content-Type": "multipart/form-data" } }
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+              Authorization: null,
+            },
+          }
         );
 
         if (!response.data.secure_url) throw new Error("Upload failed");

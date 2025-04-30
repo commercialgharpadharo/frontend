@@ -45,38 +45,38 @@ const RefundTablePage = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-3 lg:p-6 pt-20 lg:pt-6">
       <h1 className="text-2xl font-semibold mb-4">Active Refund Requests</h1>
 
       {data.length === 0 ? (
         <p className="text-gray-500">No refund requests found.</p>
       ) : (
-        <div className="overflow-x-auto rounded-xl shadow border border-gray-200">
+        <div className="overflow-x-auto rounded-xl shadow border border-gray-200 max-w-[93vw]">
           <table className="min-w-full bg-white divide-y divide-gray-200 text-sm">
             <thead className="bg-gray-100">
               <tr>
-                <th className="px-4 py-2 text-left">Seeker</th>
-                <th className="px-4 py-2 text-left">Phone</th>
-                <th className="px-4 py-2 text-left">Amount</th>
-                <th className="px-4 py-2 text-left">Room</th>
-                <th className="px-4 py-2 text-left">Transaction ID</th>
-                <th className="px-4 py-2 text-left">Date</th>
-                <th className="px-4 py-2 text-left">Action</th>
+                <th className="px-4 py-2 text-left whitespace-nowrap">Seeker</th>
+                <th className="px-4 py-2 text-left whitespace-nowrap">Phone</th>
+                <th className="px-4 py-2 text-left whitespace-nowrap">Amount</th>
+                <th className="px-4 py-2 text-left whitespace-nowrap">Room</th>
+                <th className="px-4 py-2 text-left whitespace-nowrap">Transaction ID</th>
+                <th className="px-4 py-2 text-left whitespace-nowrap">Date</th>
+                <th className="px-4 py-2 text-left whitespace-nowrap">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
               {data.map((refund) => (
                 <tr key={refund._id}>
-                  <td className="px-4 py-2">{refund.seeker?.name}</td>
-                  <td className="px-4 py-2">{refund.seeker?.phoneNumber}</td>
-                  <td className="px-4 py-2">₹{refund.amount}</td>
-                  <td className="px-4 py-2 text-yellow-600 font-medium">
+                  <td className="px-4 py-2 whitespace-nowrap">{refund.seeker?.name}</td>
+                  <td className="px-4 py-2 whitespace-nowrap">{refund.seeker?.phoneNumber}</td>
+                  <td className="px-4 py-2 whitespace-nowrap">₹{refund.amount}</td>
+                  <td className="px-4 py-2 whitespace-nowrap text-yellow-600 font-medium">
                     {refund.room}
                   </td>
-                  <td className="px-4 py-2 text-xs text-gray-600">
+                  <td className="px-4 py-2 text-xs text-gray-600 whitespace-nowrap">
                     {refund.transactionId}
                   </td>
-                  <td className="px-4 py-2 text-gray-600">
+                  <td className="px-4 py-2 text-gray-600 whitespace-nowrap">
                     {new Date(refund.createdAt).toLocaleDateString("en-IN", {
                       day: "numeric",
                       month: "short",

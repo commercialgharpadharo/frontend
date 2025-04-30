@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import api from "@/utils/axiosInstace";
-import { PlusIcon } from "@heroicons/react/20/solid";
+import { ArrowLeftEndOnRectangleIcon } from "@heroicons/react/20/solid";
 
 // --------- TYPES ---------
 type MenuItemType = {
@@ -35,9 +35,16 @@ const Sidebar = ({
     getUser();
   }, []);
 
+  const logoutHandler = () => {
+    if (typeof window !== "undefined") {
+      window.localStorage.clear();
+      window.location.href = "/login";
+    }
+  };
+
   return (
     <div
-      className={`h-screen w-80 bg-white text-secondary flex flex-col fixed shadow-xl z-50 transition-all duration-500 ${classname}`}
+      className={`min-h-screen max-h-screen w-80 bg-white text-secondary flex flex-col fixed shadow-xl z-50 transition-all duration-500 ${classname}`}
     >
       {/* Logo */}
       <div className="flex items-center p-5 space-x-2">
@@ -73,12 +80,13 @@ const Sidebar = ({
 
       {/* Add Property Button */}
       <div className="mt-auto">
-        <Link href="/add-property">
-          <button className="flex items-center w-full px-4 py-3 hover:bg-yellow-600 text-black font-semibold">
-            <PlusIcon className="w-5 h-5 mr-2" />
-            Add Property
-          </button>
-        </Link>
+        <button
+          onClick={logoutHandler}
+          className="flex items-center w-full px-4 py-3 hover:bg-yellow-600 text-black font-semibold"
+        >
+          <ArrowLeftEndOnRectangleIcon className="w-5 h-5 mr-2" />
+          Logout
+        </button>
       </div>
     </div>
   );

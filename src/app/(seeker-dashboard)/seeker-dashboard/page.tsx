@@ -43,12 +43,17 @@ const Dashboard = () => {
     },
   ];
 
-  if (loading) return <Skeleton />;
+  if (loading)
+    return (
+      <div className=" p-3 lg:p-8 space-y-8 bg-gray-50 min-h-screen pt-20 lg:pt-8">
+        <Skeleton />;
+      </div>
+    );
 
   return (
-    <div className="p-8 space-y-8 bg-gray-50 min-h-screen">
+    <div className=" p-3 lg:p-8 space-y-8 bg-gray-50 min-h-screen pt-20 lg:pt-8">
       {/* Avatar Section */}
-      <div className="bg-white p-8 shadow-lg rounded-2xl flex items-center space-x-6">
+      <div className="bg-white p-3 lg:p-8 shadow-lg rounded-2xl flex items-center space-x-6">
         <Image
           width={100}
           height={100}
@@ -63,12 +68,12 @@ const Dashboard = () => {
       </div>
 
       {/* User Information */}
-      <div className="bg-white p-8 shadow-lg rounded-2xl space-y-6">
+      <div className="bg-white p-3 lg:p-8 shadow-lg rounded-2xl space-y-6">
         <h3 className="text-xl font-semibold text-gray-800">
           User Information
         </h3>
 
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid lg:grid-cols-2 gap-6">
           <InfoBlock label="Full Name" value={userData?.name || ""} />
           <InfoBlock label="User Type" value={"Seeker"} />
           <InfoBlock label="Email Address" value={userData?.email || ""} />
@@ -77,7 +82,7 @@ const Dashboard = () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="grid md:grid-cols-2 lg::grid-cols-4 gap-6">
         {stats.map((item, index) => (
           <div
             key={index}
@@ -103,9 +108,9 @@ const Dashboard = () => {
 
 // Custom Skeleton
 const Skeleton = () => (
-  <div className="p-8 space-y-8 bg-gray-50 min-h-screen">
-    {/* Avatar Skeleton */}
-    <div className="bg-white p-8 shadow-lg rounded-2xl flex items-center space-x-6 animate-pulse">
+  <div className=" space-y-8 bg-gray-50 min-h-screen">
+    {/* Avatar Section */}
+    <div className="bg-white p-3 lg:p-8 shadow-lg rounded-2xl flex items-center space-x-6 animate-pulse">
       <div className="w-24 h-24 bg-gray-300 rounded-full" />
       <div className="space-y-4">
         <div className="w-32 h-6 bg-gray-300 rounded"></div>
@@ -113,34 +118,54 @@ const Skeleton = () => (
       </div>
     </div>
 
-    {/* User Information Skeleton */}
-    <div className="bg-white p-8 shadow-lg rounded-2xl space-y-6 animate-pulse">
+    {/* User Information */}
+    <div className="bg-white p-3 lg:p-8 shadow-lg rounded-2xl space-y-6 animate-pulse">
       <h3 className="w-32 h-6 bg-gray-300 rounded"></h3>
 
       <div className="grid grid-cols-2 gap-6">
-        {[...Array(4)].map((_, index) => (
-          <div key={index} className="space-y-4">
-            <div className="w-32 h-4 bg-gray-300 rounded"></div>
-            <div className="w-full h-10 bg-gray-300 rounded"></div>
-          </div>
-        ))}
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
       </div>
     </div>
 
-    {/* Stats Skeleton */}
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 animate-pulse">
-      {[...Array(4)].map((_, index) => (
-        <div
-          key={index}
-          className="flex items-center p-6 bg-white shadow-lg rounded-2xl relative"
-        >
-          <div className="flex items-center justify-center w-16 h-16 bg-gray-300 rounded-full" />
-          <div className="ml-4 space-y-2">
-            <div className="w-20 h-4 bg-gray-300 rounded"></div>
-            <div className="w-16 h-6 bg-gray-300 rounded"></div>
+    {/* Stats Cards */}
+    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 animate-pulse">
+      {Array(4)
+        .fill(null)
+        .map((_, index) => (
+          <div
+            key={index}
+            className="flex items-center p-6 bg-white shadow-lg rounded-2xl space-x-4"
+          >
+            <div className="w-16 h-16 bg-gray-300 rounded-full" />
+            <div className="flex-1">
+              <div className="w-24 h-4 bg-gray-300 rounded mb-2"></div>
+              <div className="w-32 h-6 bg-gray-300 rounded"></div>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
     </div>
   </div>
 );
@@ -156,4 +181,3 @@ const InfoBlock = ({ label, value }: { label: string; value: string }) => (
 );
 
 export default Dashboard;
-

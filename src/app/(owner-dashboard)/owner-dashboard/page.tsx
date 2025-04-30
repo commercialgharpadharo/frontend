@@ -73,47 +73,8 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="p-8 bg-gray-50 min-h-screen mt-20 lg:mt-5 flex flex-col gap-5">
-        {/* Avatar Section */}
-        <div className="bg-white p-8 shadow-lg rounded-2xl flex items-center space-x-6">
-          <div className="w-24 h-24 rounded-full border border-gray-300 shadow-sm animate-pulse" />
-          <div className="space-y-4">
-            <div className="h-6 w-48 bg-gray-200 rounded-lg animate-pulse" />
-            <div className="h-6 w-64 bg-gray-200 rounded-lg animate-pulse" />
-          </div>
-        </div>
-
-        {/* User Information */}
-        <div className="bg-white p-8 shadow-lg rounded-2xl space-y-6">
-          <div className="h-8 w-48 bg-gray-200 rounded-lg animate-pulse" />
-          <div className="grid lg:grid-cols-2 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((item, index) => (
-              <div key={index} className="space-y-4">
-                <div className="h-6 w-48 bg-gray-200 rounded-lg animate-pulse" />
-                <div className="h-6 w-64 bg-gray-200 rounded-lg animate-pulse" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 md:grid-cols-4 gap-6">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="flex items-center p-6 bg-white shadow-lg rounded-2xl hover:shadow-xl transition duration-300 ease-in-out relative"
-            >
-              <div className="absolute top-2 right-2 w-5 h-5 bg-gray-200 rounded-full animate-pulse" />
-              <div className="flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full animate-pulse">
-                {stat.icon}
-              </div>
-              <div className="ml-4">
-                <div className="h-6 w-48 bg-gray-200 rounded-lg animate-pulse" />
-                <div className="h-6 w-64 bg-gray-200 rounded-lg animate-pulse" />
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className=" p-3 lg:p-8 pt-20 lg:pt-8 space-y-8 bg-gray-50 min-h-screen">
+       <Skeleton />
       </div>
     );
   }
@@ -210,3 +171,66 @@ const InfoBlock = ({ label, value }: { label: string; value: string }) => (
 );
 
 export default Dashboard;
+
+const Skeleton = () => (
+  <div className=" space-y-8 bg-gray-50 min-h-screen">
+    {/* Avatar Section */}
+    <div className="bg-white p-3 lg:p-8 shadow-lg rounded-2xl flex items-center space-x-6 animate-pulse">
+      <div className="w-24 h-24 bg-gray-300 rounded-full" />
+      <div className="space-y-4">
+        <div className="w-32 h-6 bg-gray-300 rounded"></div>
+        <div className="w-48 h-4 bg-gray-300 rounded"></div>
+      </div>
+    </div>
+
+    {/* User Information */}
+    <div className="bg-white p-3 lg:p-8 shadow-lg rounded-2xl space-y-6 animate-pulse">
+      <h3 className="w-32 h-6 bg-gray-300 rounded"></h3>
+
+      <div className="grid grid-cols-2 gap-6">
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+        <div className="space-y-4">
+          <div className="w-32 h-4 bg-gray-300 rounded"></div>
+          <div className="w-full h-10 bg-gray-300 rounded"></div>
+        </div>
+      </div>
+    </div>
+
+    {/* Stats Cards */}
+    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 animate-pulse">
+      {Array(4)
+        .fill(null)
+        .map((_, index) => (
+          <div
+            key={index}
+            className="flex items-center p-6 bg-white shadow-lg rounded-2xl space-x-4"
+          >
+            <div className="w-16 h-16 bg-gray-300 rounded-full" />
+            <div className="flex-1">
+              <div className="w-24 h-4 bg-gray-300 rounded mb-2"></div>
+              <div className="w-32 h-6 bg-gray-300 rounded"></div>
+            </div>
+          </div>
+        ))}
+    </div>
+  </div>
+);

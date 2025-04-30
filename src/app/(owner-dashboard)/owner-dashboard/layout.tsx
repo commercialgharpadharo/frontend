@@ -29,9 +29,18 @@ export default function RootLayout({
 }>) {
   const [isOpen, setIsOpen] = useState(false);
 
+  const handleOutsideClick = () => {
+    if (isOpen) {
+      setIsOpen(false);
+    }
+  };
+
   return (
-    <div className={`flex ${poppins.className}`}>
-      <div className="fixed top-0 left-0 z-10 flex justify-between p-3 py-1 bg-white shadow w-full lg:hidden">
+    <div className={`flex ${poppins.className}`} onClick={handleOutsideClick}>
+      <div
+        className="fixed top-0 left-0 z-10 flex justify-between p-3 py-1 bg-white shadow w-full lg:hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
         <Link href={"/"}>
           {" "}
           <Image alt="logo" width={40} height={40} src={"/assets/logo.png"} />
@@ -64,7 +73,7 @@ export default function RootLayout({
         pauseOnHover
         theme="light"
       />
-      <div className="lg:min-w-80">
+      <div className="lg:min-w-80" onClick={(e) => e.stopPropagation()}>
         <Sidebar
           userType="owner"
           menuItems={[
@@ -99,7 +108,10 @@ export default function RootLayout({
           } lg:translate-0 `}
         />
       </div>
-      <div className="flex-1">{children}</div>
+      <div className="flex-1" onClick={(e) => e.stopPropagation()}>
+        {children}
+      </div>
     </div>
   );
 }
+

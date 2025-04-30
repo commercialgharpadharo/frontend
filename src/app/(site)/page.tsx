@@ -4,6 +4,7 @@ import PropertySearch from "@/components/Search";
 import { ArrowRightIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import PropertiesPage from "@/components/Section/FeaturedProperties";
 import Testimonials from "@/components/Section/Testimonials";
+import Link from "next/link";
 const Page = () => {
   const chooseUs = [
     {
@@ -132,15 +133,15 @@ const Page = () => {
             <p className="text-sm font-semibold text-blue-600 uppercase">
               Become Partners
             </p>
-            <h2 className="text-3xl font-bold text-black mt-2 text-center">
+            <h2 className="text-2xl lg:text-3xl font-bold text-black mt-2 text-center">
               List your Properties on{" "}
               <span className="text-primary font-bold">GharPadharo</span>, join
               Us Now!
             </h2>
-            <button className="mt-6 px-6 py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-full  font-medium flex items-center  transition">
+            <Link href={'/owner-dashboard/properties/add-properties'} className="mt-6 px-6 py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-full  font-medium flex items-center  transition">
               <span>Add your property</span>
               <ChevronRightIcon className="w-6 mt-1" />
-            </button>
+            </Link>
           </div>
 
           {/* Image Section */}

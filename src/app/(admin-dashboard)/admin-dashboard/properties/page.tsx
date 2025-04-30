@@ -3,6 +3,7 @@
 import PropertyCard from "@/components/Property/AdminPropertyCard";
 import PropertyCardSkeleton from "@/components/Property/PropertyCardSkeleton";
 import api from "@/utils/axiosInstace";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const Properties = () => {
@@ -24,7 +25,7 @@ const Properties = () => {
   }, []);
 
   return (
-    <div className="p-6">
+    <div className="p-3 lg:p-6 pt-20 lg:pt-6">
       {/* Heading */}
       <h1 className="text-2xl font-semibold mb-4">My Properties</h1>
 
@@ -62,10 +63,22 @@ const Properties = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 w-full mt-4">
         {rooms ? (
           rooms.length === 0 ? (
-            <div>OOps</div>
+            <div className="text-center">
+              No properties found{" "}
+              <Link className="underline" href="/admin-dashboard/properties/add-properties">
+                Add one
+              </Link>
+            </div>
           ) : (
             rooms.map((property, index) => {
-              return <PropertyCard handleDelete={() => {}}  key={index} property={property} admin={true} />;
+              return (
+                <PropertyCard
+                  handleDelete={() => {}}
+                  key={index}
+                  property={property}
+                  admin={true}
+                />
+              );
             })
           )
         ) : (

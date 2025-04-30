@@ -3,7 +3,13 @@
 import CustomSearchDropdown from "@/components/CustomSearchDropdown";
 import amenities from "@/utils/amenities";
 import api from "@/utils/axiosInstace";
-import { accomodations, propertyType, isAvaliableFor, furnished, indipendent } from "@/utils/dataSets";
+import {
+  accomodations,
+  propertyType,
+  isAvaliableFor,
+  furnished,
+  indipendent,
+} from "@/utils/dataSets";
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import axios from "axios";
 import imageCompression from "browser-image-compression";
@@ -57,7 +63,9 @@ const AddProperty: React.FC = () => {
   const [selectedOwner, setSelectedOwner] = useState<string>("");
   const [selectedImages, setSelectedImages] = useState<string[]>([]);
   const [imageLimit, setImageLimit] = useState<number>(2);
+  const [freePlan, setFreePlan] = useState(false);
   const router = useRouter();
+
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
@@ -115,6 +123,7 @@ const AddProperty: React.FC = () => {
           {
             headers: {
               "Content-Type": "multipart/form-data",
+              Authorization: null,
             },
           }
         );
@@ -234,7 +243,6 @@ const AddProperty: React.FC = () => {
           ...prevData,
           owner: res.data._id,
         }));
-        
       }
     } catch (error) {
       console.log(error);
@@ -270,9 +278,11 @@ const AddProperty: React.FC = () => {
   const [locationAccess, setLocationAccess] = useState(false);
 
   useEffect(() => {
-    console.log("locaiton acces hai re lmde1");
-    if (!!user?.locations && user.planType === "PRO") {
+    if (user?.planType === "FREE") {
+      return setFreePlan(true);
+    } else if (!!user?.locations && user.planType === "PRO") {
       setLocationAccess(true);
+      setFreePlan(false);
       setRoomData((prevData) => ({
         ...prevData,
         owner: user?._id,
@@ -283,6 +293,7 @@ const AddProperty: React.FC = () => {
       return;
     } else {
       setLocationAccess(false);
+      setFreePlan(false);
       setRoomData((prevData) => ({
         ...prevData,
         owner: user?._id ?? "",
@@ -382,6 +393,12 @@ const AddProperty: React.FC = () => {
         </p>
       </div>
 
+      {freePlan && (
+        <p className="text-red-500">
+          *The Current User Is On Free Plan Only Admin Can Add Extra Properties
+          for them
+        </p>
+      )}
       <CustomSearchDropdown
         owners={owners}
         onSelect={(ownerId) => setSelectedOwner(ownerId)}

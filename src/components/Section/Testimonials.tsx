@@ -144,13 +144,13 @@ const TestimonialCard: FC<TestimonialProps> = ({
           <Image
             width={50}
             height={50}
-            src={reviewer.photo}
-            alt={reviewer.name}
+            src={reviewer?.photo || "/img"}
+            alt={reviewer?.name || "reviewer"}
             className="w-12 h-12 rounded-full object-cover"
           />
           <div className="ml-4 text-left">
-            <p className="text-lg font-semibold">{reviewer.name}</p>
-            <p className="text-sm text-gray-500">{reviewer.userType}</p>
+            <p className="text-lg font-semibold">{reviewer?.name}</p>
+            <p className="text-sm text-gray-500">{reviewer?.userType}</p>
             <div className="flex mt-1 text-yellow-500">
               {[...Array(rating)].map((_, index) => (
                 <StarIcon

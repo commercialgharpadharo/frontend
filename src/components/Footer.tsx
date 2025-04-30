@@ -3,7 +3,8 @@ import {
   PhoneIcon,
   MapPinIcon,
 } from "@heroicons/react/24/outline";
-import { XMarkIcon, GlobeAltIcon, CameraIcon } from "@heroicons/react/24/solid";
+import Image from "next/image";
+import Link from "next/link";
 
 const Footer = () => {
   return (
@@ -26,26 +27,50 @@ const Footer = () => {
           {/* Contact Information */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Contact Information</h3>
-            <p className="text-gray-400 flex items-center gap-2">
+            <Link
+              href={"tel:79032669007"}
+              className="text-gray-400 flex items-center gap-2"
+            >
               <PhoneIcon className="w-5 h-5 text-gray-300" />
-              (201) 555-0124
-            </p>
-            <p className="text-gray-400 flex items-center gap-2 mt-2">
+              +91 79032669007
+            </Link>
+            <Link
+              href={"mailto:gharpadharo@gmail"}
+              className="text-gray-400 flex items-center gap-2 mt-2"
+            >
               <EnvelopeIcon className="w-5 h-5 text-gray-300" />
-              realestatecp@gmail.com
-            </p>
+              gharpadharo@gmail.com
+            </Link>
           </div>
 
           {/* Our Company */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Our Company</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li className="hover:text-gray-200 cursor-pointer">
+            <ul className="space-y-2 text-gray-400 flex flex-col">
+              <Link
+                href={"/properties"}
+                className="hover:text-gray-200 cursor-pointer"
+              >
                 Property For Rent
-              </li>
-              <li className="hover:text-gray-200 cursor-pointer">About Us</li>
-              <li className="hover:text-gray-200 cursor-pointer">Contact Us</li>
-              <li className="hover:text-gray-200 cursor-pointer">Pricing</li>
+              </Link>
+              <Link
+                href={"/about"}
+                className="hover:text-gray-200 cursor-pointer"
+              >
+                About Us
+              </Link>
+              <Link
+                href={"/contact"}
+                className="hover:text-gray-200 cursor-pointer"
+              >
+                Contact Us
+              </Link>
+              <Link
+                href={"/pricing"}
+                className="hover:text-gray-200 cursor-pointer"
+              >
+                Pricing
+              </Link>
             </ul>
           </div>
 
@@ -81,31 +106,66 @@ const Footer = () => {
             <span className="text-gray-500">Real Estate</span>
           </div>
           <nav className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-white">
+            <Link href="/properties" className="hover:text-white">
               Property
-            </a>
-            <a href="#" className="hover:text-white">
-              Page
-            </a>
-            <a href="#" className="hover:text-white">
+            </Link>
+            <Link href="/about" className="hover:text-white">
+              About
+            </Link>
+            <Link href="blog.gharpadharo.com" className="hover:text-white">
               Blog
-            </a>
-            <a href="#" className="hover:text-white">
+            </Link>
+            <Link href="/contact" className="hover:text-white">
               Contact
-            </a>
+            </Link>
           </nav>
           <div className="flex space-x-4 mt-4 md:mt-0">
-            <XMarkIcon className="w-6 h-6 cursor-pointer hover:text-white" />
-            <GlobeAltIcon className="w-6 h-6 cursor-pointer hover:text-white" />
-            <CameraIcon className="w-6 h-6 cursor-pointer hover:text-white" />
+            <Link
+              href="https://www.instagram.com/ghar_padharo?igsh=OHBuOWNydzVqazFz"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Image
+                width={100}
+                height={100}
+                alt="social"
+                src="https://img.icons8.com/ios/50/ffffff/instagram-new.png"
+                className="w-6 h-6 cursor-pointer hover:text-white"
+              />
+            </Link>
+            <Link
+              href="https://www.facebook.com/share/15obCLp4gg/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Image
+                width={100}
+                height={100}
+                alt="social"
+                src="https://img.icons8.com/ios/50/ffffff/facebook-new.png"
+                className="w-6 h-6 cursor-pointer hover:text-white"
+              />
+            </Link>
+            <Link
+              href="https://www.linkedin.com/company/gharpadharo/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Image
+                width={100}
+                height={100}
+                alt="social"
+                src="https://img.icons8.com/ios/50/ffffff/linkedin.png"
+                className="w-6 h-6 cursor-pointer hover:text-white"
+              />
+            </Link>
           </div>
         </div>
 
         {/* Copyright */}
         <div className="text-center text-gray-500 text-sm mt-6">
-          © 2025 GharPadharo All Rights Reserved. Designed & Developed by{" "}
-          <span className="text-orange-400">Saurav Paintola </span>
-          with love.
+          © 2025 All rights reserved Zestos ventures Pvt.Ltd. Designed &
+          Developed by <span className="text-orange-400">Saurav Paintola </span>
         </div>
       </div>
     </footer>

@@ -68,8 +68,8 @@ const Page = () => {
       <h2 className="text-2xl font-bold mb-6">My Transactions</h2>
 
       {/* Filters */}
-      <div className="bg-white p-4 rounded-2xl shadow-md flex flex-col lg:flex-row gap-4 mb-8">
-        <div className="w-full lg:w-1/3">
+      <div className="bg-white w-full p-4 rounded-2xl shadow-md flex flex-col lg:flex-row gap-4 mb-8 max-w-screen lg:max-w-max">
+        <div className="w-full  lg:w-1/3">
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Status
           </label>
@@ -86,7 +86,7 @@ const Page = () => {
           </select>
         </div>
 
-        <div className="flex-1">
+        <div className=" lg:flex-1">
           <label className="block text-sm font-medium text-gray-700 mb-1">
             Room Title
           </label>
@@ -102,11 +102,11 @@ const Page = () => {
 
       {/* Transaction Table */}
       {filteredBookings && filteredBookings.length > 0 ? (
-        <div className="bg-white rounded-2xl shadow-md p-6 overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-md p-6 overflow-x-auto max-w-[90vw] lg:max-w-full">
           <table className="min-w-full divide-y divide-gray-200 text-sm">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                <th className="px-4 py-2 text-left font-semibold text-gray-600 whitespace-nowrap">
                   Room Title
                 </th>
                 <th className="px-4 py-2 text-left font-semibold text-gray-600">

@@ -27,7 +27,7 @@ const Page = () => {
   useEffect(() => {
     const fetchData = async () => {
       const users = await getAllUsers();
-      console.log(users)
+      console.log(users);
       setAllUsers(users);
       setFilteredUsers(users);
     };
@@ -73,8 +73,8 @@ const Page = () => {
   };
 
   return (
-    <div className="p-4 md:p-8 min-h-screen bg-gradient-to-br from-[#f0f4ff] to-white">
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+    <div className="p-3 md:p-8 min-h-screen bg-gradient-to-br from-[#f0f4ff] to-white pt-20 lg:pt-8">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 max-w-[93vw] lg:max-w-full">
         <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
           👥 All Users
         </h1>
@@ -108,8 +108,8 @@ const Page = () => {
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <div className="rounded-xl shadow-xl bg-white/60 backdrop-blur border border-gray-200 overflow-hidden">
+      <div className="">
+        <div className="rounded-xl shadow-xl bg-white/60 backdrop-blur border border-gray-200 overflow-hidden overflow-x-scroll max-w-[93vw] lg:max-w-full">
           <table className="min-w-full text-sm text-gray-700">
             <thead className="bg-white border-b text-xs text-gray-500 uppercase">
               <tr>
@@ -139,7 +139,9 @@ const Page = () => {
                     />
                   </td>
                   <td className="px-4 py-3 font-medium max-w-[150px] truncate">
-                    <Link href={`/admin-dashboard/users/${user._id}`}>{user.name}</Link>
+                    <Link href={`/admin-dashboard/users/${user._id}`}>
+                      {user.name}
+                    </Link>
                   </td>
                   <td className="px-4 py-3 max-w-[200px] truncate">
                     {user.email}

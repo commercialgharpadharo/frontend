@@ -127,7 +127,7 @@ const Navbar = () => {
                   className="flex items-center space-x-3"
                 >
                   <Image
-                    src={user.photo}
+                    src={user?.photo}
                     alt={user.name}
                     width={40}
                     height={40}
@@ -236,7 +236,7 @@ const Navbar = () => {
         {user ? (
           <div className=" md:flex items-center md:space-x-2 hidden">
             <Image
-              src={user.photo}
+              src={user?.photo}
               alt={user.name}
               width={40}
               height={40}

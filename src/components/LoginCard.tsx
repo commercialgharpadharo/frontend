@@ -16,8 +16,8 @@ const LoginCard = () => {
     window.open(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/google`, "_self");
   };
   return (
-    <div className="w-screen h-screen flex justify-center items-center bg-black/50 fixed top-0 z-50">
-      <div className="flex bg-white shadow-lg p-6 rounded-xl w-full max-w-4xl h-[500px] relative">
+    <div className="w-screen h-screen flex justify-center items-center bg-black/50 fixed top-0 z-50 p-5 lg:p-0">
+      <div className="flex bg-white shadow-lg p-6 rounded-xl w-full max-w-4xl h-[400px] lg:h-[500px] relative">
         <XMarkIcon
           onClick={() => setIsLoginOpen(false)}
           className="absolute top-4 right-4 w-8 cursor-pointer"
