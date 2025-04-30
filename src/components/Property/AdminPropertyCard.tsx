@@ -1,14 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { MapPinIcon } from "@heroicons/react/24/solid";
 import amenities from "@/utils/amenities";
-import api from "@/utils/axiosInstace";
 import Link from "next/link";
 import {
   CheckBadgeIcon,
-  ExclamationTriangleIcon,
   PencilIcon,
   TrashIcon,
 } from "@heroicons/react/20/solid";
@@ -16,31 +13,18 @@ import {
 export default function PropertyCard({
   property,
   admin,
+  handleDelete,
 }: {
   property: Property;
   admin: boolean;
+  handleDelete: (id: string, name: string) => void;
 }) {
-  const [showConfirmation, setShowConfirmation] = useState(false);
-
   const handleUpdate = () => {
     // Implement update functionality
   };
 
-  const handleDelete = () => {
-    setShowConfirmation(true);
-  };
-
-  const handleConfirmDelete = async () => {
-    try {
-      await api.delete(`/properties/${property.slug}`);
-      setShowConfirmation(false);
-    } catch (error) {
-      console.error("Could not delete property:", error);
-    }
-  };
-
   return (
-    <div className="lg:w-[400px] lg:h-full rounded-xl shadow-xl hover:shadow-2xl p-3 overflow-hidden bg-white group transition-all scale-95">
+    <div className="lg:w-[400px] lg:h-full rounded-xl shadow-xl hover:shadow-2xl p-3 overflow-hidden bg-white group transition-all scale-95 static">
       <div className="relative overflow-hidden rounded-xl">
         <Image
           width={1000}
@@ -51,14 +35,20 @@ export default function PropertyCard({
         />
         <div className="flex justify-end gap-2  absolute top-3 right-3">
           <Link
-            href={admin ? `/admin-dashboard/properties/edit-property/${property.slug}` : `/owner-dashboard/properties/edit-property/${property.slug}`}
+            href={
+              admin
+                ? `/admin-dashboard/properties/edit-property/${property.slug}`
+                : `/owner-dashboard/properties/edit-property/${property.slug}`
+            }
             onClick={handleUpdate}
             className=" bg-white/20 text-white px-2 py-1 rounded-md hover:bg-blue-600 transition-all"
           >
             <PencilIcon className="w-5" />
           </Link>
           <button
-            onClick={handleDelete}
+            onClick={() => {
+              handleDelete(property.slug, property.name);
+            }}
             className=" bg-white/20 text-white backdrop-blur px-2 py-1 rounded-md hover:bg-red-600 transition-all"
           >
             <TrashIcon className="w-5" />
@@ -139,42 +129,6 @@ export default function PropertyCard({
           </p>
         </div>
       </div>
-
-      {showConfirmation && (
-        <div className="fixed top-0 left-0 w-full h-full bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-8 shadow-xl w-[320px] text-center">
-            {/* Warning Icon */}
-            <div className="text-red-500 mb-4 flex justify-center items-center">
-              <ExclamationTriangleIcon className="w-16" />
-            </div>
-
-            {/* Title & Message */}
-            <h2 className="text-xl font-semibold mb-2 text-gray-900">
-              Delete Project
-            </h2>
-            <p className="text-gray-600 text-sm mb-6">
-              You’re going to delete the “{property.name}” property. Are you
-              sure?
-            </p>
-
-            {/* Buttons */}
-            <div className="flex justify-between gap-4">
-              <button
-                onClick={() => setShowConfirmation(false)}
-                className="flex-1 border border-gray-300 text-gray-700 py-2 rounded-full hover:bg-gray-100 cursor-pointer"
-              >
-                No, Keep It.
-              </button>
-              <button
-                onClick={handleConfirmDelete}
-                className="flex-1 bg-red-500 text-white py-2 rounded-full hover:bg-red-600 cursor-pointer"
-              >
-                Yes, Delete!
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -3,7 +3,14 @@
 import ConfettiBoom from "@/components/Confetti";
 import { PricingCard } from "@/components/PricingCards";
 import api from "@/utils/axiosInstace";
+import dynamic from "next/dynamic";
 import React, { use, useEffect, useState } from "react";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { useRouter } from "next/navigation";
+import PaymentPage from "@/components/PaymentButton";
+
+const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const Page = ({
   searchParams,
@@ -26,7 +33,7 @@ const Page = ({
 
   useEffect(() => {
     getUser();
-  },[]);
+  }, []);
   console.log(status);
   if (status === "success") {
     // Handle successful payment
@@ -105,14 +112,49 @@ const Page = ({
   ];
 
   const currentUserPlan = userDetails ? userDetails.planType : null;
+  const router = useRouter();
+  const [showBilling, setShowBilling] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<{
+    name: string;
+    price: number;
+    expiryDays: number;
+  } | null>(null);
 
+  const handleUpgradeClick = (plan: {
+    name: string;
+    price: number;
+    expiryDays: number;
+  }) => {
+    if (plan.price === 0) {
+      api
+        .put("/user/update-user-plan", {
+          planType: plan.name,
+          expiryDays: plan.expiryDays,
+        })
+        .then(() => {
+          router.push("/pricing?status=success");
+        });
+    } else {
+      setSelectedPlan(plan);
+      setShowBilling(true);
+    }
+  };
+
+  const settings = {
+    dots: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+    pauseOnHover: true,
+  };
   return (
-    <div className="p-20 py-32 flex flex-col justify-center items-center w-full min-h-screen gap-5 relative">
+    <div className="lg:px-20 px-5 py-32 flex flex-col justify-center items-center w-full min-h-screen gap-5 relative">
       {status && <ConfettiBoom />}
-      <h1 className="font-bold text-5xl text-center">
+      <h1 className="font-bold text-2xl lg:text-5xl text-center">
         We&apos;ve got a pricing plan <br /> that&apos;s perfect for you
       </h1>
-      <p className="text-center font-medium text-gray-400">
+      <p className="text-center text-sm lg:text-base font-medium text-gray-400">
         Cost-Effective, Full Service, Fully Secure
       </p>
       {currentUserPlan ? (
@@ -130,7 +172,7 @@ const Page = ({
           </span>
         </div>
       )}
-      <div className="grid grid-cols-3 gap-10 mt-20">
+      <div className="lg:grid grid-cols-3 gap-10 mt-20 hidden">
         {plans.map((plan) => {
           const isCurrentPlan = currentUserPlan === plan.name;
           const userPlanLevel = currentUserPlan
@@ -141,6 +183,7 @@ const Page = ({
 
           return (
             <PricingCard
+              onUpgradeClick={handleUpgradeClick}
               expiryDays={plan.validity}
               userDetails={userDetails}
               key={plan.name}
@@ -151,78 +194,79 @@ const Page = ({
           );
         })}
       </div>
+      <div className="max-w-screen max-h-screen px-3 static lg:hidden">
+        <Slider className="" {...settings}>
+          {plans.map((plan) => {
+            const isCurrentPlan = currentUserPlan === plan.name;
+            const userPlanLevel = currentUserPlan
+              ? planLevels[currentUserPlan]
+              : -1;
+            const thisPlanLevel = planLevels[plan.name];
+            const isDowngrade = userPlanLevel > thisPlanLevel;
+
+            return (
+              <PricingCard
+                onUpgradeClick={handleUpgradeClick}
+                expiryDays={plan.validity}
+                userDetails={userDetails}
+                key={plan.name}
+                {...plan}
+                inUse={isCurrentPlan}
+                canDowngrade={!isDowngrade}
+              />
+            );
+          })}
+        </Slider>
+      </div>
+      {showBilling && selectedPlan && (
+        <div className="fixed top-0 left-0 w-screen h-screen z-[1000] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+          <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-md text-black">
+            <h3 className="text-xl font-bold mb-4">Billing Summary</h3>
+            <ul className="mb-4 text-sm">
+              <li className="flex justify-between">
+                <span>Base Amount</span> <span>₹{selectedPlan.price}</span>
+              </li>
+              <li className="flex justify-between">
+                <span>GST (18%)</span>{" "}
+                <span>₹{(selectedPlan.price * 0.18).toFixed(2)}</span>
+              </li>
+              <li className="flex justify-between">
+                <span>Platform Fee</span> <span>₹12</span>
+              </li>
+              <hr className="my-2" />
+              <li className="flex justify-between font-bold text-lg">
+                <span>Total</span>
+                <span>
+                  ₹
+                  {(
+                    selectedPlan.price +
+                    selectedPlan.price * 0.18 +
+                    12
+                  ).toFixed(2)}
+                </span>
+              </li>
+            </ul>
+            <PaymentPage
+              expiryDays={selectedPlan.expiryDays}
+              userInfo={userDetails}
+              name={selectedPlan.name}
+              amount={Math.round(
+                selectedPlan.price + selectedPlan.price * 0.18 + 12
+              )}
+              className="bg-blue-500 text-white w-full rounded-md py-2 mt-2"
+              inUse={false}
+            />
+            <button
+              className="mt-2 text-gray-600 underline text-sm w-full cursor-pointer"
+              onClick={() => setShowBilling(false)}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
 export default Page;
-
-// export const PricingCard = ({
-//   name,
-//   price,
-//   features,
-//   popular,
-//   className,
-//   buttonClass,
-//   inUse,
-//   userDetails,
-//   expiryDays,
-// }: {
-//   name: string;
-//   price: number;
-//   features: { name: string; available: boolean }[];
-//   popular: boolean;
-//   className: string;
-//   buttonClass: string;
-//   inUse: boolean;
-//   expiryDays: number;
-//   userDetails: {
-//     name: string;
-//     email: string;
-//     phone: string;
-//   };
-// }) => {
-//   return (
-//     <div
-//       className={`p-10 rounded-3xl shadow-xl flex flex-col gap-3 static  ${className}`}
-//     >
-//       {popular && (
-//         <div className="absolute top-5 right-5 p-2 px-5 bg-white text-sm font-semibold rounded-full text-blue-400">
-//           <span>Popular</span>
-//         </div>
-//       )}
-//       <h2 className="text-xl font-bold">{name}</h2>
-//       <div className="flex items-end">
-//         <span className="text-4xl font-bold">
-//           {price === 0 ? "Free" : `₹${price}`}
-//         </span>
-//         {price !== 0 && <span className="text-xl opacity-50">/month</span>}
-//       </div>
-//       <p className="text-sm">
-//         The perfect way to get started to and get used to our platform.
-//       </p>
-//       <hr className="opacity-70" />
-//       <div className="flex flex-col gap-3">
-//         {features.map((item, index) => (
-//           <div
-//             key={index}
-//             className={`flex items-center gap-2 ${
-//               !item.available ? "line-through" : ""
-//             }`}
-//           >
-//             <CheckIcon className="w-5" />
-//             <span>{item.name}</span>
-//           </div>
-//         ))}
-//       </div>
-//       <PaymentButton
-//         expiryDays={expiryDays}
-//         userInfo={userDetails}
-//         name={name}
-//         className={buttonClass}
-//         amount={price}
-//         inUse={inUse}
-//       />
-//     </div>
-//   );
-// };

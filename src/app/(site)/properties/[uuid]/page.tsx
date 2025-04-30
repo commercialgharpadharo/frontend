@@ -10,9 +10,12 @@ import { getUser } from "@/utils/user";
 import {
   EnvelopeIcon,
   HeartIcon,
+  LockClosedIcon,
   MapPinIcon,
   PhoneIcon,
+  ReceiptRefundIcon,
   ShareIcon,
+  XMarkIcon,
 } from "@heroicons/react/20/solid";
 import Image from "next/image";
 import React, { use, useEffect, useState } from "react";
@@ -27,6 +30,8 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
   const [data, setData] = useState<Property | null>(null);
   const [user, setUser] = useState<any>(null);
   const [featuredRooms, setFeaturedRooms] = useState<any>(null);
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [showPreview, setShowPreview] = useState(false);
 
   useEffect(() => {
     const getData = async () => {
@@ -46,17 +51,44 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
   return (
     <div className="w-screen min-h-screen pt-30 pb-10 lg:px-30 p-3 flex flex-col space-y-10">
       {/* Images */}
-      <div className="grid lg:grid-cols-2 gap-4 h-[500px]">
+      {showPreview && (
+        <div
+          className="fixed top-10 left-0 w-screen h-screen bg-black/50 flex justify-center items-center z-50 p-10"
+          onClick={() => setShowPreview(false)}
+        >
+          <div className="bg-white rounded-lg p-4 w-full h-[90%] relative ">
+            <Image
+              src={previewImage || ""}
+              alt="Preview"
+              layout="fill"
+              objectFit="cover"
+              className="rounded-lg"
+            />
+            <XMarkIcon
+              className="w-8 h-8 absolute top-2 right-2 cursor-pointer"
+              onClick={() => setShowPreview(false)}
+            />
+          </div>
+        </div>
+      )}
+      <div className="grid lg:grid-cols-2 gap-4 h-[500px] overflow-hidden">
         {/* Large Featured Image */}
-        <div className="relative col-span-1">
+        <div
+          onClick={() => {
+            setPreviewImage(data?.images[0] || "");
+            setShowPreview(true);
+          }}
+          className="relative w-full h-full col-span-1"
+        >
           <Image
             src={data?.images[0] || "/"}
             alt="Featured"
-            width={1000}
-            height={1000}
+            layout="fill"
+            objectFit="cover"
             className="rounded-xl w-full h-full object-cover"
             priority
           />
+
           {/* Buttons */}
         </div>
 
@@ -68,6 +100,10 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
         >
           {data?.images.slice(1).map((img: string, index: number) => (
             <div
+              onClick={() => {
+                setPreviewImage(data?.images[index + 1] || "");
+                setShowPreview(true);
+              }}
               key={index}
               className="relative w-full h-full rounded-xl overflow-hidden"
             >
@@ -253,15 +289,27 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
                   {data?.googleMapsLocation || "https://maps.google.com"}
                 </span>
               </div>
-              {!data?.owner?.phoneNumber ? (
+              {data?.owner?.phoneNumber ? (
+                data.payment === "COMPLETED" ? (
+                  <RaiseRefund uuid={uuid} />
+                ) : (
+                  <button className="flex justify-center items-center rounded-full w-full p-4 border bg-[#1563df]  text-white text-center font-medium cursor-not-allowed ">
+                    <ReceiptRefundIcon className="w-5 h-5 mr-2" />
+                    Refund Raised
+                  </button>
+                )
+              ) : data?.numberOfRooms === 0 || !data?.availability ? (
+                <button className="flex justify-center items-center rounded-full w-full p-4  bg-red-400  text-white text-center font-medium cursor-pointer ">
+                  <LockClosedIcon className="w-5 h-5 mr-2" /> Currently not
+                  available
+                </button>
+              ) : (
                 <SeekerPaymentRecepit
                   roomId={uuid}
                   seekerInfo={user}
                   propertyName={data?.name || ""}
                   ownerId={data?.owner?._id || ""}
                 />
-              ) : (
-                <RaiseRefund uuid={uuid} />
               )}
               <button className="flex justify-center items-center rounded-full w-full p-4  bg-buttons  text-white text-center font-medium cursor-pointer ">
                 <PhoneIcon className="w-5 h-5 mr-2" />

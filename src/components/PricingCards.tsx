@@ -18,6 +18,7 @@ export const PricingCard = ({
   userDetails,
   expiryDays,
   canDowngrade,
+  onUpgradeClick,
 }: {
   name: string;
   price: number;
@@ -34,6 +35,11 @@ export const PricingCard = ({
     userType: string;
   } | null;
   canDowngrade: boolean;
+  onUpgradeClick: (planInfo: {
+    name: string;
+    price: number;
+    expiryDays: number;
+  }) => void;
 }) => {
   const [showBilling, setShowBilling] = useState(false);
   const router = useRouter();
@@ -57,7 +63,7 @@ export const PricingCard = ({
 
   return (
     <div
-      className={`p-10 rounded-3xl shadow-xl flex flex-col gap-3 relative ${className}`}
+      className={`p-10 rounded-3xl shadow-xl flex flex-col gap-3 static lg:relative max-w-[426px] ${className}`}
     >
       {popular && (
         <div className="absolute top-5 right-5 p-2 px-5 bg-white text-sm font-semibold rounded-full text-blue-400">
@@ -92,7 +98,7 @@ export const PricingCard = ({
       <button
         onClick={() => {
           if (!inUse) {
-            handelBilling(price);
+            onUpgradeClick({ name, price, expiryDays });
           }
         }}
         className={`w-full  rounded-2xl font-bold mt-10 text-center py-5 ${
@@ -114,8 +120,8 @@ export const PricingCard = ({
       </button>
 
       {/* Billing Popup */}
-      {showBilling && (
-        <div className="fixed top-0 inset-0 z-50 flex items-center justify-center bg-black/90 bg-opacity-50">
+      {/* {showBilling && (
+        <div className="absolute lg:fixed top-0 inset-0 z-50 flex items-center justify-center bg-black/90 bg-opacity-50">
           <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-md text-black">
             <h3 className="text-xl font-bold mb-4">Billing Summary</h3>
             <ul className="mb-4 text-sm">
@@ -150,7 +156,7 @@ export const PricingCard = ({
             </button>
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
 };

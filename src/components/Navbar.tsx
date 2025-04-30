@@ -2,8 +2,10 @@
 
 import { useLogin } from "@/context/LoginContext";
 import { UserIcon, XMarkIcon } from "@heroicons/react/16/solid";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import { PhoneIcon } from "@heroicons/react/24/outline";
+import {
+  ArrowLeftEndOnRectangleIcon,
+  ChevronDownIcon,
+} from "@heroicons/react/20/solid";
 import axios from "axios";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,12 +27,19 @@ const Navbar = () => {
   const { setHasReviewed } = useLogin();
   const [user, setUser] = useState<userType | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const handleLogout = () => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("token");
+      window.location.reload();
+    }
+  };
 
   const getUser = async () => {
     try {
       const { data } = await axios.get(
         `${process.env.NEXT_PUBLIC_BASE_URL}/user/get-user-info`,
-        { withCredentials: true,
+        {
+          withCredentials: true,
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
@@ -143,6 +152,7 @@ const Navbar = () => {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={() => setIsOpen(false)}
                 className={`hover:text-secondary transition ${
                   pathname === link.href
                     ? "text-secondary font-semibold"
@@ -152,21 +162,18 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
+            <li
+              onClick={() => handleLogout()}
+              className="flex items-center gap-2"
+            >
+              <ArrowLeftEndOnRectangleIcon className="w-5" />
+              <span>Logout</span>
+            </li>
           </ul>
 
           <hr className="text-gray-200 mx-5" />
 
           {/* Contact Us */}
-          <div className="p-5 flex flex-col space-y-5">
-            <h2 className="text-lg font-semibold">Contact Us</h2>
-            <div className="flex items-center space-x-2">
-              <PhoneIcon className="w-10 text-gray-300" />
-              <div>
-                <p className="text-xs text-gray-500">Call us:</p>
-                <p className="font-medium">+91 9471847578</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -182,6 +189,7 @@ const Navbar = () => {
           <Link
             key={link.href}
             href={link.href}
+            onClick={() => setIsOpen(false)}
             className={`hover:text-secondary transition ${
               pathname === link.href
                 ? "text-secondary font-semibold"
@@ -226,6 +234,7 @@ const Navbar = () => {
                     <Link
                       key={link.href}
                       href={link.href}
+                      onClick={() => setIsOpen(false)}
                       className={`hover:text-secondary transition px-8 ${
                         pathname === link.href
                           ? "text-secondary font-semibold"

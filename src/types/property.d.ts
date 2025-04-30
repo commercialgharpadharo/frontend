@@ -47,6 +47,8 @@ declare global {
         favourite: boolean
         displayName: string
         nearbyPlaces: string
+        numberOfRooms: number
+        payment: string
     }
 
     interface user {

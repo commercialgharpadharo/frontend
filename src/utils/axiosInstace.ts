@@ -8,7 +8,6 @@ const api = axios.create({
 // 🔐 Request Interceptor: Add token to headers
 api.interceptors.request.use(
     (config) => {
-        console.log('instane hit');
         if (typeof window !== "undefined") {
             const token = localStorage.getItem("token");
             console.log('token', token);
@@ -40,3 +39,9 @@ api.interceptors.response.use(
 );
 
 export default api;
+
+if (typeof window !== "undefined") {
+    const token = localStorage.getItem("token") || "";
+    axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+}
+

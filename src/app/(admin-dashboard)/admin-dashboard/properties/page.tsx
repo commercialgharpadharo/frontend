@@ -65,7 +65,7 @@ const Properties = () => {
             <div>OOps</div>
           ) : (
             rooms.map((property, index) => {
-              return <PropertyCard key={index} property={property} admin={true} />;
+              return <PropertyCard handleDelete={() => {}}  key={index} property={property} admin={true} />;
             })
           )
         ) : (

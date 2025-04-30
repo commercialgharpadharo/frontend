@@ -52,7 +52,7 @@ const AddProperty: React.FC = () => {
     images: [],
     description: "",
     availability: true,
-    numberOfRooms: null,
+    numberOfRooms: 1,
     isAvaliableFor: "UNISEX",
     isNegotiable: false,
   });
@@ -67,10 +67,18 @@ const AddProperty: React.FC = () => {
   ) => {
     const { name, value } = e.target;
     // const checked = (e.target as HTMLInputElement).checked;
-    setRoomData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
+    if (name === "accommodationType" && value !== "PG" && value !== "HOSTEL") {
+      setRoomData((prevData) => ({
+        ...prevData,
+        [name]: value,
+        numberOfRooms: 1,
+      }));
+    } else {
+      setRoomData((prevData) => ({
+        ...prevData,
+        [name]: value,
+      }));
+    }
   };
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -117,6 +125,7 @@ const AddProperty: React.FC = () => {
           {
             headers: {
               "Content-Type": "multipart/form-data",
+              Authorization: null,
             },
           }
         );
@@ -383,9 +392,10 @@ const AddProperty: React.FC = () => {
             roomData.accommodationType === "HOSTEL") && (
             <div className="space-y-2 pt-8 ">
               <input
+                min={1}
                 type="number"
                 name="numberOfRooms"
-                value={roomData.numberOfRooms || 0}
+                value={roomData.numberOfRooms || 1}
                 onChange={handleChange}
                 required
                 className={
