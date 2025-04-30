@@ -107,31 +107,61 @@ const Navbar = () => {
           }`}
         >
           {/* Logo */}
-          <div className="flex items-center shadow p-2 rounded">
+          <Link href={"/"} className="flex items-center shadow p-2 rounded">
             <Image alt="logo" src={"/assets/logo.png"} width={60} height={60} />
             <h1 className="font-semibold text-lg">GharPadharo</h1>
-          </div>
+          </Link>
 
           {/* User Info / Login */}
           <div className="p-5">
             {user ? (
-              <div className="flex items-center space-x-3">
-                <Image
-                  src={user.photo}
-                  alt={user.name}
-                  width={40}
-                  height={40}
-                  className="rounded-full border border-gray-300"
-                />
-                <div>
-                  <p className="text-sm font-medium text-gray-700">
-                    {user.name}
-                  </p>
-                  <p className="text-xs font-medium text-gray-500">
-                    {user?.userType &&
-                      user?.userType?.charAt(0).toUpperCase() +
-                        user?.userType?.slice(1)}
-                  </p>
+              <div className="flex flex-col gap-5">
+                <Link
+                  href={
+                    user?.userType === "admin"
+                      ? "/admin-dashboard"
+                      : user?.userType === "owner"
+                      ? "/owner-dashboard"
+                      : "/seeker-dashboard"
+                  }
+                  className="flex items-center space-x-3"
+                >
+                  <Image
+                    src={user.photo}
+                    alt={user.name}
+                    width={40}
+                    height={40}
+                    className="rounded-full border border-gray-300"
+                  />
+                  <div>
+                    <p className="text-sm font-medium text-gray-700">
+                      {user.name}
+                    </p>
+                    <p className="text-xs font-medium text-gray-500">
+                      {user?.userType &&
+                        user?.userType?.charAt(0).toUpperCase() +
+                          user?.userType?.slice(1)}
+                    </p>
+                  </div>
+                </Link>
+                <div
+                  id="dropdown"
+                  className={` h-fit py-2      flex flex-col gap-2`}
+                >
+                  {loggedInLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className={`hover:text-secondary transition ${
+                        pathname === link.href
+                          ? "text-secondary font-semibold"
+                          : "text-gray-700"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
                 </div>
               </div>
             ) : (
