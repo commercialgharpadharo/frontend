@@ -18,6 +18,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/20/solid";
 import Image from "next/image";
+import Link from "next/link";
 import React, { use, useEffect, useState } from "react";
 
 interface MatchedAmenity {
@@ -311,10 +312,10 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
                   ownerId={data?.owner?._id || ""}
                 />
               )}
-              <button className="flex justify-center items-center rounded-full w-full p-4  bg-buttons  text-white text-center font-medium cursor-pointer ">
+              <Link href={'tel:+917903269007'} className="flex justify-center items-center rounded-full w-full p-4  bg-buttons  text-white text-center font-medium cursor-pointer ">
                 <PhoneIcon className="w-5 h-5 mr-2" />
                 Having Any Trouble? Call Us
-              </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -61,14 +61,17 @@ export default function PropertySearch() {
               <AdjustmentsHorizontalIcon className="w-5" />
             </button>
             <div className="relative w-full">
-              <MagnifyingGlassIcon className="absolute left-3 top-3 w-5 h-5 text-gray-500" />
+              <MagnifyingGlassIcon className="absolute left-3 top-3 w-5 h-5 text-gray-500 hidden lg:block" />
               <input
                 type="text"
                 placeholder="Search by name, location, etc."
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
-                className="w-full p-3 pl-10 rounded-lg border border-gray-300 focus:outline-primary"
+                className="w-full p-3 lg:pl-10 rounded-lg border border-gray-300 focus:outline-primary"
               />
+              <div className="w-10 h-10 rounded-full bg-gray-200 absolute right-1 top-1 flex items-center justify-center" onClick={handleSearch}>
+                <MagnifyingGlassIcon className=" right-3 top-4 w-5 h-5 text-white" />
+              </div>
             </div>
           </div>
 

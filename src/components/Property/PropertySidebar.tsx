@@ -45,6 +45,7 @@ const PropertySidebar: React.FC<{
       rent: { min: 1000, max: 160000 },
       facilities: [],
     });
+    setIsOpen(false)
     setClearTriggered(true); // 🔥 flag it
     router.push("/properties");
   };
@@ -244,6 +245,7 @@ const PropertySidebar: React.FC<{
         <button
           className="bg-yellow-500 text-white px-4 py-2 rounded-lg"
           onClick={async () => {
+            setIsOpen(false);
             setFilters((prev) => ({ ...prev, rent: priceRange }));
             await getAllRooms();
           }}

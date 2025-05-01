@@ -6,11 +6,8 @@ import PropertySidebar from "@/components/Property/PropertySidebar";
 import api from "@/utils/axiosInstace";
 import { AdjustmentsHorizontalIcon } from "@heroicons/react/20/solid";
 import React, { Suspense, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 
 const Page = () => {
-  const router = useRouter();
-
   const [allRooms, setAllRooms] = useState<Property[] | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -26,12 +23,18 @@ const Page = () => {
     facilities: [],
   });
 
+  const [fetching, setFetching] = useState(false);
+
   const getAllRooms = async () => {
+    if (fetching) return;
+    setFetching(true);
     try {
       const response = await api.get("/room/all-rooms", { params: filters });
       if (response.status === 200) setAllRooms(response.data);
+      setFetching(false);
     } catch (error) {
       console.error(error);
+      setFetching(false);
       setAllRooms([]);
     }
   };
@@ -44,7 +47,7 @@ const Page = () => {
       console.log(params);
 
       const urlFilters: Filters = {
-        search: params.get("keyword") || "",
+        search: params.get("search") || "",
         type: params.get("type") || "",
         accommodationType: params.get("accommodationType") || "",
         primeLocation: params.get("primeLocation") || "",
@@ -62,33 +65,10 @@ const Page = () => {
     }
   }, []);
 
-  // ✅ Update URL when filters change
-  useEffect(() => {
-    const params = new URLSearchParams();
-
-    if (filters.search) params.set("search", filters.search);
-    if (filters.type) params.set("type", filters.type);
-    if (filters.accommodationType)
-      params.set("accommodationType", filters.accommodationType);
-    if (filters.primeLocation)
-      params.set("primeLocation", filters.primeLocation);
-    if (filters.independent) params.set("independent", filters.independent);
-    if (filters.isAvaliableFor)
-      params.set("isAvaliableFor", filters.isAvaliableFor);
-    if (filters.furnished) params.set("furnished", filters.furnished);
-    if (filters.rent.min !== 0)
-      params.set("rentMin", filters.rent.min.toString());
-    if (filters.rent.max !== 100000)
-      params.set("rentMax", filters.rent.max.toString());
-    filters.facilities.forEach((fac) => params.append("facilities", fac));
-
-    router.push(`?${params.toString()}`);
-  }, [filters]);
-
   // ✅ Fetch rooms every time filters change
   useEffect(() => {
     getAllRooms();
-  }, [filters]);
+  }, []);
 
   return (
     <Suspense
@@ -98,14 +78,11 @@ const Page = () => {
         </div>
       }
     >
-      <div className="flex flex-col lg:flex-row w-screen min-h-screen pt-36 px-3 lg:px-36 pb-10 space-x-10">
+      <div className="flex flex-col lg:flex-row w-screen  pt-36 px-3 lg:px-36 pb-10 space-x-10 min-h-[250vh]">
         <div
-          className={`fixed w-full lg:w-[590px] z-40 top-20 lg:top-0 overflow-y-auto ${
+          className={`fixed w-screen lg:w-[590px] max-h-screen lg:min-h-[113vh] z-[999] lg:z-40 top-0 lg:top-0 overflow-y-scroll lg:overflow-y-hidden ${
             isOpen ? "-translate-x-2" : "-translate-x-[1000px]"
           } lg:translate-x-0 lg:relative`}
-          style={{
-            maxHeight: typeof window !== "undefined" && window?.innerWidth < 768 ? "calc(100vh - 5rem)" : undefined,
-          }}
         >
           <PropertySidebar
             getAllRooms={getAllRooms}
