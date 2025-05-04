@@ -14,10 +14,7 @@ const Footer = () => {
           {/* Office Address */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Office Address</h3>
-            <p className="text-gray-400 flex items-start gap-2">
-              <MapPinIcon className="w-5 h-5 text-gray-300 mt-1" />
-              2118 Thornridge Cir, Syracuse, Connecticut 35624
-            </p>
+
             <p className="text-gray-400 flex items-start gap-2 mt-2">
               <MapPinIcon className="w-5 h-5 text-gray-300 mt-1" />
               Gharpadharo HQ, Nanda Ki Chowki-Premnagar, Dehradum,
@@ -166,8 +163,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="text-center text-gray-500 text-sm mt-6">
-          © 2025 All rights reserved Zestos ventures Pvt.Ltd. Designed &
-          Developed by <span className="text-orange-400">Saurav Paintola </span>
+          © 2025 All rights reserved Zestos ventures Pvt.Ltd.
         </div>
       </div>
     </footer>
