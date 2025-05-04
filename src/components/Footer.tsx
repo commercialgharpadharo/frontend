@@ -20,7 +20,9 @@ const Footer = () => {
             </p>
             <p className="text-gray-400 flex items-start gap-2 mt-2">
               <MapPinIcon className="w-5 h-5 text-gray-300 mt-1" />
-              3517 W. Gray St. Utica, Pennsylvania 57867
+              Gharpadharo HQ, Nanda Ki Chowki-Premnagar, Dehradum,
+              <br />
+              Uttarakhand, India
             </p>
           </div>
 

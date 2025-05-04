@@ -109,25 +109,24 @@ export default function ContactSection() {
                 <div>
                   <p className="font-medium">Address:</p>
                   <p>
-                    101 E 129th St, East Chicago, IN 46312
+                    Gharpadharo HQ, Nanda Ki Chowki-Premnagar, Dehradum,
                     <br />
-                    United States
+                    Uttarakhand, India
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <PhoneIcon className="h-6 w-6 text-blue-600 mt-1" />
-                <Link href={'tel:7903269007'}>
+                <Link href={"tel:7903269007"}>
                   <p className="font-medium">Phone:</p>
-                  <p>
-                    +91 7903269007</p>
+                  <p>+91 7903269007</p>
                 </Link>
               </div>
 
               <div className="flex items-start gap-3">
                 <EnvelopeIcon className="h-6 w-6 text-blue-600 mt-1" />
-                <Link href={'mailto:gharpadharo@gmail'}>
+                <Link href={"mailto:gharpadharo@gmail"}>
                   <p className="font-medium">Email:</p>
                   <p>gharpadharo@gmail.com</p>
                 </Link>
