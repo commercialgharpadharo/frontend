@@ -2,19 +2,19 @@
 import { useEffect } from "react";
 import { useLogin } from "@/context/LoginContext";
 import { useRouter } from "next/navigation";
-import api from "@/utils/axiosInstace";
+// import api from "@/utils/axiosInstace";
 
 const Page = () => {
   const router = useRouter();
-  const redirectUrl =  "/";
+  const redirectUrl = "/";
 
   const { setIsLoginOpen } = useLogin();
-  const logout = async () => {
-    await api.get("/auth/logout");
-  };
+  // const logout = async () => {
+  //   await api.get("/auth/logout");
+  // };
   useEffect(() => {
     setIsLoginOpen(true);
-    logout();
+    // logout();
     router.push(redirectUrl);
   }, [setIsLoginOpen, router, redirectUrl]);
 
