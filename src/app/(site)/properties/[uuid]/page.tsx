@@ -17,6 +17,7 @@ import {
   ShareIcon,
   XMarkIcon,
 } from "@heroicons/react/20/solid";
+import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import React, { use, useEffect, useState } from "react";
@@ -51,6 +52,19 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
 
   return (
     <div className="w-screen min-h-screen pt-30 pb-10 lg:px-30 p-3 flex flex-col space-y-10">
+      <Head>
+        <title>{data?.name}</title>
+        <meta
+          name="description"
+          content={`Explore ${data?.name} on Gharpadharo. View details, pricing, availability, amenities, images, and more.`}
+        />
+        <meta property="og:title" content={data?.name} />
+        <meta
+          property="og:description"
+          content={`Explore ${data?.name} on Gharpadharo. View details, pricing, availability, amenities, images, and more.`}
+        />
+        <meta property="og:image" content={data?.images[0]} />
+      </Head>
       {/* Images */}
       {showPreview && (
         <div
@@ -142,7 +156,12 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
               </div>
               <div className="flex items-center gap-2 ">
                 <div className="group  shadow-lg hover:bg-buttons  transition-all p-2 rounded-xl">
-                  <HeartIcon className="w-5 h-5 text-gray-500 cursor-pointer group-hover:text-white transition-all" />
+                  <HeartIcon
+                    onClick={() => {
+                      navigator.clipboard.writeText(window.location.href);
+                    }}
+                    className="w-5 h-5 text-gray-500 cursor-pointer group-hover:text-white transition-all"
+                  />
                 </div>
                 <div className="group  shadow-lg hover:bg-buttons  transition-all p-2 rounded-xl">
                   <ShareIcon className="w-5 h-5 text-gray-500 cursor-pointer group-hover:text-white transition-all" />
@@ -312,7 +331,10 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
                   ownerId={data?.owner?._id || ""}
                 />
               )}
-              <Link href={'tel:+917903269007'} className="flex justify-center items-center rounded-full w-full p-4  bg-buttons  text-white text-center font-medium cursor-pointer ">
+              <Link
+                href={"tel:+917903269007"}
+                className="flex justify-center items-center rounded-full w-full p-4  bg-buttons  text-white text-center font-medium cursor-pointer "
+              >
                 <PhoneIcon className="w-5 h-5 mr-2" />
                 Having Any Trouble? Call Us
               </Link>

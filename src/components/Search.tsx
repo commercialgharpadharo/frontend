@@ -69,7 +69,7 @@ export default function PropertySearch() {
                 onChange={(e) => setKeyword(e.target.value)}
                 className="w-full p-3 lg:pl-10 rounded-lg border border-gray-300 focus:outline-primary"
               />
-              <div className="w-10 h-10 rounded-full bg-gray-200 absolute right-1 top-1 flex items-center justify-center" onClick={handleSearch}>
+              <div className="w-10 h-10 rounded-full bg-gray-200 absolute right-1 top-1 flex items-center justify-center lg:hidden" onClick={handleSearch}>
                 <MagnifyingGlassIcon className=" right-3 top-4 w-5 h-5 text-white" />
               </div>
             </div>

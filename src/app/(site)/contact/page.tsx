@@ -7,6 +7,7 @@ import {
   ChatBubbleBottomCenterTextIcon,
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function ContactSection() {
   return (
@@ -117,18 +118,19 @@ export default function ContactSection() {
 
               <div className="flex items-start gap-3">
                 <PhoneIcon className="h-6 w-6 text-blue-600 mt-1" />
-                <div>
+                <Link href={'tel:7903269007'}>
                   <p className="font-medium">Phone:</p>
-                  <p>1-333-345-6868</p>
-                </div>
+                  <p>
+                    +91 7903269007</p>
+                </Link>
               </div>
 
               <div className="flex items-start gap-3">
                 <EnvelopeIcon className="h-6 w-6 text-blue-600 mt-1" />
-                <div>
+                <Link href={'mailto:gharpadharo@gmail'}>
                   <p className="font-medium">Email:</p>
-                  <p>hi.themesflat@gmail.com</p>
-                </div>
+                  <p>gharpadharo@gmail.com</p>
+                </Link>
               </div>
             </div>
           </div>
