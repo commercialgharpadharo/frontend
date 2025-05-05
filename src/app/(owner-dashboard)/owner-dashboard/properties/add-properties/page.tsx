@@ -236,8 +236,10 @@ const AddProperty: React.FC = () => {
       const res = await api.get("/user/owner-details");
       console.log(res);
       if (res.status === 200) {
-        if (!res?.data?.subscriptionTaken)
+        if (!res?.data?.subscriptionTaken) {
+          toast.info("Please subscribe to a plan to add properties");
           return router.push("/owner-dashboard");
+        }
         setUser(res.data);
       }
     } catch (error) {

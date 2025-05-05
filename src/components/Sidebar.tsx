@@ -31,6 +31,9 @@ const Sidebar = ({
         ? api.get("/admin/admin-details")
         : api.get("/user/get-user-info"));
       setUser(resp.data);
+      if(resp.status === 401) {
+        window.location.href = "/login";
+      }
     };
     getUser();
   }, []);
