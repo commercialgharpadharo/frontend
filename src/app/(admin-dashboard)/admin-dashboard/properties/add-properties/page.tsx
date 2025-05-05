@@ -54,7 +54,7 @@ const AddProperty: React.FC = () => {
     images: [],
     description: "",
     availability: true,
-    numberOfRooms: null,
+    numberOfRooms: 1,
     isAvaliableFor: "UNISEX",
     isNegotiable: false,
   });
@@ -279,6 +279,13 @@ const AddProperty: React.FC = () => {
 
   useEffect(() => {
     if (user?.planType === "FREE") {
+      setRoomData((prevData) => ({
+        ...prevData,
+        owner: user?._id ?? "",
+        primeLocation: "",
+        googleMapsLocation: "",
+        displayName: "",
+      }))
       return setFreePlan(true);
     } else if (!!user?.locations && user.planType === "PRO") {
       setLocationAccess(true);
