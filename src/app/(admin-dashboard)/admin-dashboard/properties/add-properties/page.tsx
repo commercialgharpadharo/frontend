@@ -158,7 +158,7 @@ const AddProperty: React.FC = () => {
       const response = await api.post("/admin/create-room", updatedRoomData);
       if (response.status === 201) {
         toast.success("Property submitted successfully!");
-        router.push("/owner-dashboard/properties");
+        router.push("/admin-dashboard/properties");
       }
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
