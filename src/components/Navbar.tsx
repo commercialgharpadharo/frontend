@@ -69,14 +69,14 @@ const Navbar = () => {
     user?.userType === "owner"
       ? [
           { href: "/owner-dashboard", label: "Dashboard" },
-          { href: "/owner-profile", label: "Profile" },
+          // { href: "/owner-profile", label: "Profile" },
           { href: "/owner-bookings", label: "Bookings" },
           { href: "/property/add", label: "Add Property" },
         ]
       : user?.userType === "admin"
       ? [
           { href: "/admin-dashboard", label: "Dashboard" },
-          { href: "/admin-profiles", label: "Profiles" },
+          // { href: "/admin-profiles", label: "Profiles" },
         ]
       : [
           { href: "/seeker-dashboard", label: "Dashboard" },
