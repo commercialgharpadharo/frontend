@@ -7,6 +7,7 @@ import api from "@/utils/axiosInstace";
 // import { useRouter } from "next/navigation";
 import { CreditCardIcon } from "@heroicons/react/20/solid";
 import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 
 declare global {
   interface Window {
@@ -42,6 +43,10 @@ const PaymentPage = ({
         room: roomId,
         ownerId: ownerId,
       });
+      if (response.status === 401) {
+        toast.error("Session expired, please login again");
+        return;
+      }
       const data = response.data;
       console.log("order id" + { ...data });
 

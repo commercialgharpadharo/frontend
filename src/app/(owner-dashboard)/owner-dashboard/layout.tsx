@@ -29,8 +29,16 @@ export default function RootLayout({
 }>) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const handleOutsideClick = () => {
-    if (isOpen) {
+  const handleOutsideClick = (e: React.MouseEvent) => {
+    // Check if the click target is not within the sidebar or the toggle button
+    const sidebar = document.getElementById('sidebar');
+    const toggleButton = document.getElementById('toggle-button');
+    
+    if (isOpen && 
+        sidebar && 
+        toggleButton && 
+        !sidebar.contains(e.target as Node) && 
+        !toggleButton.contains(e.target as Node)) {
       setIsOpen(false);
     }
   };
@@ -42,11 +50,11 @@ export default function RootLayout({
         onClick={(e) => e.stopPropagation()}
       >
         <Link href={"/"}>
-          {" "}
           <Image alt="logo" width={40} height={40} src={"/assets/logo.png"} />
         </Link>
         {isOpen ? (
           <XMarkIcon
+            id="toggle-button"
             onClick={() => {
               setIsOpen(!isOpen);
             }}
@@ -54,6 +62,7 @@ export default function RootLayout({
           />
         ) : (
           <ListBulletIcon
+            id="toggle-button"
             onClick={() => {
               setIsOpen(!isOpen);
             }}
@@ -73,7 +82,7 @@ export default function RootLayout({
         pauseOnHover
         theme="light"
       />
-      <div className="lg:min-w-80" onClick={(e) => e.stopPropagation()}>
+      <div id="sidebar" className="lg:min-w-80" onClick={(e) => e.stopPropagation()}>
         <Sidebar
           userType="owner"
           menuItems={[
