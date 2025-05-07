@@ -237,7 +237,7 @@ const AddProperty: React.FC = () => {
       console.log(res);
       if (res.status === 200) {
         if (!res?.data?.subscriptionTaken) {
-          toast.info("Please subscribe to a plan to add properties");
+            toast.info("Please subscribe to a plan to add properties", { autoClose: 2000 });
           return router.push("/owner-dashboard");
         }
         setUser(res.data);
