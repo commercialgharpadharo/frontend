@@ -5,6 +5,7 @@ import PropertyCard from "@/components/Property/PropertyCard";
 import PropertyCardSkeleton from "@/components/Property/PropertyCardSkeleton";
 import SeekerPaymentRecepit from "@/components/SeekerPaymentRecepit";
 import amenities from "@/utils/amenities";
+import { trackPropertyView } from "@/utils/facebook";
 import { getFeaturedRooms, getRoomDetails } from "@/utils/room";
 import { getUser } from "@/utils/user";
 import {
@@ -49,6 +50,12 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
   function capitalize(str = "") {
     return str.charAt(0).toUpperCase() + str.slice(1);
   }
+
+  useEffect(() => {
+    if (data) {
+      trackPropertyView(data);
+    }
+  }, [data]);
 
   return (
     <div className="w-screen min-h-screen pt-30 pb-10 lg:px-30 p-3 flex flex-col space-y-10">

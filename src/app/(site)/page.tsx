@@ -5,6 +5,7 @@ import { ArrowRightIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import PropertiesPage from "@/components/Section/FeaturedProperties";
 import Testimonials from "@/components/Section/Testimonials";
 import Link from "next/link";
+import Head from "next/head";
 const Page = () => {
   const chooseUs = [
     {
@@ -30,6 +31,20 @@ const Page = () => {
   ];
   return (
     <div className="flex flex-col items-center justify-center w-screen  lg:min-h-full py-14">
+      <Head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              url: "https://www.gharpadharo.com/",
+              logo: "https://www.gharpadharo.com/android-chrome-192x192.png",
+              name: "Ghar Padharo",
+            }),
+          }}
+        />
+      </Head>
       {/* Hero Section */}
       <div className="flex justify-center items-center flex-col lg:flex-row p-3 py-10 pb-20  w-full hf lg:h-screen lg:space-x-40  relative  ">
         <Image
@@ -138,7 +153,10 @@ const Page = () => {
               <span className="text-primary font-bold">GharPadharo</span>, join
               Us Now!
             </h2>
-            <Link href={'/owner-dashboard/properties/add-properties'} className="mt-6 px-6 py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-full  font-medium flex items-center  transition">
+            <Link
+              href={"/owner-dashboard/properties/add-properties"}
+              className="mt-6 px-6 py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-full  font-medium flex items-center  transition"
+            >
               <span>Add your property</span>
               <ChevronRightIcon className="w-6 mt-1" />
             </Link>

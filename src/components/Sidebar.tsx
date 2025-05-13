@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import Link from "next/link";
 import Image from "next/image";
@@ -27,16 +28,35 @@ const Sidebar = ({
 
   useEffect(() => {
     const getUser = async () => {
-      const resp = await (userType === "admin"
-        ? api.get("/admin/admin-details")
-        : api.get("/user/get-user-info"));
-      setUser(resp.data);
-      if(resp.status === 401) {
-        window.location.href = "/login";
+      try {
+        const resp = await (userType === "admin"
+          ? api.get("/admin/admin-details")
+          : api.get("/user/get-user-info"));
+        setUser(resp.data);
+        if(resp.status === 401) {
+          window.location.href = "/login";
+        }
+      } catch (error: any) {
+        if (error.response?.status === 401) {
+          window.location.href = "/login";
+        }
+        if (error.response?.status === 403) {
+          window.location.href = "/login";
+        }
+        if (error.response?.status === 500) {
+          window.location.href = "/login";
+        }
+        if (error.response?.status === 404) {
+          window.location.href = "/login";
+        }
+        if (error.response?.status === 400) {
+          window.location.href = "/login";
+        }
       }
     };
+
     getUser();
-  }, []);
+  }, [userType]);
 
   const logoutHandler = () => {
     if (typeof window !== "undefined") {

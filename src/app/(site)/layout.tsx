@@ -8,6 +8,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Footer from "@/components/Footer";
 import ReviewModal from "@/components/ReviewModel";
+import FacebookPixel from "@/components/FacebookPixel";
 
 // const poppins = Poppins({
 //   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -92,6 +93,9 @@ export default function RootLayout({
         {children}
         <Footer />
         <LoginCard /> {/* Global Login Component */}
+        <FacebookPixel
+          pixelId={process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID || ""}
+        />
       </LoginProvider>
     </div>
   );

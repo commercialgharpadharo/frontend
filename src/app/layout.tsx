@@ -5,6 +5,7 @@ import { LoginProvider } from "../context/LoginContext"; // Import LoginProvider
 import LoginCard from "@/components/LoginCard";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Head from "next/head";
 
 const manrope = Manrope({
   weight: ["200", "300", "400", "500", "600", "700", "800"],
@@ -72,6 +73,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`bg-background ${manrope.className}`}>
+        <Head>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                url: "https://www.gharpadharo.com/",
+                logo: "https://www.gharpadharo.com/android-chrome-192x192.png",
+                name: "Ghar Padharo",
+              }),
+            }}
+          />
+        </Head>
         <ToastContainer
           position="top-right"
           autoClose={2000}
