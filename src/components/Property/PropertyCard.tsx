@@ -23,7 +23,7 @@ export default function PropertyCard({ property }: { property: Property }) {
   return (
     <Link
       href={`/properties/${property.slug}`}
-      className="lg:w-[400px] lg:h-[480px] max-w-[350px] lg:min-w-[400px] lg:max-w-[400px] rounded-xl shadow-xl hover:shadow-2xl p-3 overflow-hidden bg-white group transition-all"
+      className="!lg:w-[400px] lg:h-[480px] max-w-[350px] lg:min-w-[400px] lg:max-w-[400px] rounded-xl shadow-xl hover:shadow-2xl p-3 overflow-hidden bg-white group transition-all"
     >
       {/* Image + Tags */}
       <div className="relative overflow-hidden rounded-xl">
