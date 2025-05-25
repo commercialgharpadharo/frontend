@@ -87,7 +87,7 @@ export default function PropertiesPage() {
           transition={{ delay: 0.3, duration: 0.5 }}
           className="flex space-x-3"
         >
-          {["All", "1RK", "1BHK", "2BHK"].map((type) => (
+          {["All", "Pg", "Hostel", "Flat"].map((type) => (
             <motion.button
               key={type}
               onClick={(e) => {
