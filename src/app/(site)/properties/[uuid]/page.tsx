@@ -25,6 +25,8 @@ import Link from "next/link";
 import React, { use, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "react-toastify";
+import { Carousel } from "react-responsive-carousel";
+import "react-responsive-carousel/lib/styles/carousel.min.css";
 
 interface MatchedAmenity {
   id: string;
@@ -142,7 +144,7 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", damping: 25 }}
-              className="bg-white rounded-lg p-4 w-full h-[90%] relative"
+              className="bg-white rounded-lg p-4 w-full h-[90%] relative mt-10"
               onClick={(e) => e.stopPropagation()}
             >
               <Image
@@ -376,41 +378,78 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
         </motion.div>
       ) : (
         <>
-          {/* Property Images */}
+          {/* Property Images - Replace the grid with a carousel */}
           <motion.div
             variants={slideUp}
-            className="grid lg:grid-cols-2 gap-4 h-[500px] overflow-hidden"
+            className="h-[500px] overflow-hidden rounded-xl shadow-xl relative"
           >
-            {/* Large Featured Image */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-              onClick={() => {
-                setPreviewImage(data?.images[0] || "");
-                setShowPreview(true);
-              }}
-              className="relative w-full h-full col-span-1 rounded-xl overflow-hidden cursor-pointer shadow-xl"
-            >
-              <Image
-                src={data?.images[0] || "/placeholder-image.jpg"}
-                alt="Featured"
-                layout="fill"
-                objectFit="cover"
-                className="rounded-xl w-full h-full object-cover"
-                priority
-              />
+            {/* Main Carousel */}
+            <div className="relative w-full h-full">
+              {data?.images && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="w-full h-full"
+                >
+                  <Carousel
+                    autoPlay
+                    infiniteLoop
+                    interval={3000}
+                    showArrows={true}
+                    showStatus={false}
+                    showThumbs={false}
+                    showIndicators={true}
+                    className="w-full h-full"
+                  >
+                    {data?.images.map((image: string, index: number) => (
+                      <motion.div
+                        key={index}
+                        className="relative w-full h-[500px] cursor-pointer"
+                        onClick={() => {
+                          setPreviewImage(image);
+                          setShowPreview(true);
+                        }}
+                      >
+                        <Image
+                          src={image || "/placeholder-image.jpg"}
+                          alt={`Property image ${index + 1}`}
+                          layout="fill"
+                          objectFit="cover"
+                          priority={index === 0}
+                          className="w-full h-full"
+                        />
+                        <div className="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-3 py-1 rounded-full">
+                          {index + 1}/{data?.images.length}
+                        </div>
+                      </motion.div>
+                    ))}
+                  </Carousel>
+                </motion.div>
+              )}
+
+              {/* Controls overlay */}
               <motion.div
                 initial={{ opacity: 0 }}
                 whileHover={{ opacity: 1 }}
-                className="absolute inset-0 bg-black/20 flex items-center justify-center"
+                className="absolute inset-0 flex items-center justify-between px-4 opacity-0 transition-opacity"
+                onClick={(e) => e.stopPropagation()}
               >
                 <motion.div
                   whileHover={{ scale: 1.1 }}
-                  className="bg-white/80 rounded-full p-3"
+                  whileTap={{ scale: 0.9 }}
+                  className="bg-white/70 rounded-full p-2 shadow-md cursor-pointer"
+                  onClick={() => {
+                    // Access the carousel ref to go to previous slide
+                    if (document.querySelector(".carousel .control-prev")) {
+                      (
+                        document.querySelector(".carousel .control-prev") as HTMLElement
+                      )?.click();
+                    }
+                  }}
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-8 w-8 text-blue-600"
+                    className="h-6 w-6 text-gray-800"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -419,47 +458,69 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={2}
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m4-3H6"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="bg-white/70 rounded-full p-2 shadow-md cursor-pointer"
+                  onClick={() => {
+                    // Access the carousel ref to go to next slide
+                    if (document.querySelector(".carousel .control-next")) {
+                      (
+                        document.querySelector(".carousel .control-next") as HTMLElement
+                      )?.click();
+                    }
+                  }}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-6 w-6 text-gray-800"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
                     />
                   </svg>
                 </motion.div>
               </motion.div>
-            </motion.div>
 
-            {/* Dynamic Image Grid */}
-            <motion.div
-              variants={staggerContainer}
-              className={`grid ${
-                data?.images?.length > 4 ? "grid-cols-2" : "grid-cols-1"
-              } gap-4`}
-            >
-              {data?.images?.slice(1).map((img: string, index: number) => (
-                <motion.div
-                  key={index}
-                  variants={slideUp}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.2 }}
-                  onClick={() => {
-                    setPreviewImage(data?.images[index + 1] || "");
+              {/* Expand button */}
+              <motion.div
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="absolute top-4 right-4 bg-white/70 rounded-full p-2 shadow-md cursor-pointer"
+                onClick={() => {
+                  if (data?.images && data.images.length > 0) {
+                    setPreviewImage(data.images[0]);
                     setShowPreview(true);
-                  }}
-                  className="relative w-full h-full rounded-xl overflow-hidden cursor-pointer shadow-lg"
+                  }
+                }}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-6 w-6 text-gray-800"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
                 >
-                  <Image
-                    src={img}
-                    alt={`Gallery ${index + 1}`}
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded-xl"
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"
                   />
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    whileHover={{ opacity: 1 }}
-                    className="absolute inset-0 bg-black/10"
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
+                </svg>
+              </motion.div>
+            </div>
           </motion.div>
 
           {/* Property Details */}
@@ -723,7 +784,10 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
 
                   {data?.owner?.phoneNumber ? (
                     data.payment === "COMPLETED" ? (
-                      <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                      <motion.div
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.98 }}
+                      >
                         <RaiseRefund uuid={uuid} />
                       </motion.div>
                     ) : (
@@ -744,7 +808,10 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
                       available
                     </motion.button>
                   ) : (
-                    <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                    <motion.div
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
                       <SeekerPaymentRecepit
                         roomId={uuid}
                         seekerInfo={user}
