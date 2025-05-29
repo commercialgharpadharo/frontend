@@ -28,15 +28,15 @@ const Page = () => {
   const founder = [
     {
       name: "Kumar Anshuman",
-      role: "CEO/Co-founder",
+      role: "Founder",
       imgSrc: "/assets/team/anshuman.png",
-      alt: "Bonnie Avatar",
+      alt: "Anshuman",
     },
     {
-      name: "Ram Parmar",
-      role: "CMO/Co-founder",
+      name: "Shriram Singh",
+      role: "Founder",
       imgSrc: "/assets/team/ram.png",
-      alt: "Helene Avatar",
+      alt: "Shriram",
     },
   ];
 
