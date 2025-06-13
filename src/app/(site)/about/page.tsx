@@ -23,6 +23,12 @@ const Page = () => {
       imgSrc: "/assets/team/Dixit.jpg",
       alt: "Sofia Avatar",
     },
+    {
+      name: "Rishab",
+      role: "Intern",
+      imgSrc: "/assets/team/rishab.jpeg",
+      alt: "Sofia Avatar",
+    },
   ];
 
   const founder = [
@@ -312,11 +318,11 @@ const Page = () => {
             >
               <h2 className="text-3xl font-bold mb-6">Our Mission</h2>
               <p className="text-white/90 leading-relaxed">
-                At Gharpadharo, we&apos;re dedicated to revolutionizing the room rental
-                experience. We strive to create a transparent, efficient, and
-                trustworthy platform that connects property owners with the perfect
-                tenants, making the entire process seamless and enjoyable for
-                everyone involved.
+                At Gharpadharo, we&apos;re dedicated to revolutionizing the room
+                rental experience. We strive to create a transparent, efficient,
+                and trustworthy platform that connects property owners with the
+                perfect tenants, making the entire process seamless and
+                enjoyable for everyone involved.
               </p>
             </motion.div>
             <motion.div
@@ -343,4 +349,3 @@ const Page = () => {
 };
 
 export default Page;
-
