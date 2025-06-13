@@ -92,7 +92,7 @@ const Page = () => {
         >
           Your trusted platform for seamless room renting. Whether you&apos;re a
           tenant looking for the perfect place or a host wanting to connect with
-          reliable renters, Gharpadharo simplifies the journey...
+          reliable renters, Gharpadharo simplifies the journey.....
         </motion.p>
       </motion.div>
 
