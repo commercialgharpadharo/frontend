@@ -8,7 +8,7 @@ const Page = () => {
     {
       name: "Shubham Chamoli",
       role: "Technical Head",
-      imgSrc: "/assets/team/shubham.jpg",
+      imgSrc: "/assets/team/techhead.JPG",
       alt: "Shubham Chamoli",
     },
     {
@@ -27,6 +27,12 @@ const Page = () => {
       name: "Rishab",
       role: "Intern",
       imgSrc: "/assets/team/rishab.jpeg",
+      alt: "Sofia Avatar",
+    },
+    {
+      name: "Neha Negi",
+      role: "Intern",
+      imgSrc: "/assets/team/neha.JPG",
       alt: "Sofia Avatar",
     },
   ];
