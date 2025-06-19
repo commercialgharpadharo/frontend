@@ -70,8 +70,8 @@ const Navbar = () => {
       ? [
           { href: "/owner-dashboard", label: "Dashboard" },
           // { href: "/owner-profile", label: "Profile" },
-          { href: "/bookings", label: "Bookings" },                        //owner-bookings done by shubham
-          { href: "/properties/add-properties", label: "Add Property" },  //property/add    done by shubham
+          { href: "/owner-dashboard/bookings", label: "Bookings" },                        //owner-bookings done by shubham
+          { href: "/owner-dashboard/properties/add-properties", label: "Add Property" },  //property/add    done by shubham
         ]
       : user?.userType === "admin"
       ? [
