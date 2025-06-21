@@ -399,14 +399,14 @@ const Page = () => {
     {
       name: "Meena Negi",
       role: "SMM Intern",
-      imgSrc: "/assets/team/meena.JPG",
+      imgSrc: "/assets/team/meena.jpg",
       alt: "Sofia Avatar",
       linkedinUrl: "https://www.linkedin.com/in/meena-negi-282021263/", // Add actual LinkedIn URL
     },
      {
       name: "Pritam Mandal",
       role: "Full stack developer Intern",
-      imgSrc: "/assets/team/pritam.JPG",
+      imgSrc: "/assets/team/pritam.jpg",
       alt: "Sofia Avatar",
       linkedinUrl: "https://www.linkedin.com/in/pritam-mandal-871510281/", // Add actual LinkedIn URL
     },
