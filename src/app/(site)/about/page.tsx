@@ -519,7 +519,7 @@ const Page = () => {
                 variants={itemVariants}
                 whileHover={{ y: -10 }}
               >
-                <div className="h-56 sm:h-64 lg:h-72 xl:h-80 w-full overflow-hidden">
+                {/* <div className="h-56 sm:h-64 lg:h-72 xl:h-80 w-full overflow-hidden">
                   <motion.div
                     className="w-full h-full"
                     whileHover={{ scale: 1.05 }}
@@ -539,7 +539,30 @@ const Page = () => {
                     whileHover={{ opacity: 1 }}
                     transition={{ duration: 0.3 }}
                   />
-                </div>
+                </div> */}
+
+                <div className="relative h-56 sm:h-64 lg:h-72 xl:h-80 w-full overflow-hidden group">
+  <motion.div
+    className="w-full h-full"
+    whileHover={{ scale: 1.05 }}
+    transition={{ duration: 0.4 }}
+  >
+    <Image
+      className="w-full h-full object-cover object-top"
+      width={300}
+      height={400}
+      src={member.imgSrc || "/placeholder.svg"}
+      alt={member.alt}
+    />
+  </motion.div>
+
+  <motion.div
+    className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100"
+    initial={{ opacity: 0 }}
+    whileHover={{ opacity: 1 }}
+    transition={{ duration: 0.3 }}
+  />
+</div>
 
                 <div className="p-6 border-t-4 border-blue-600">
                   <h3 className="mb-1 text-2xl font-bold text-gray-900">
