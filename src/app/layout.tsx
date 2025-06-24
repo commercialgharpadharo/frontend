@@ -118,6 +118,21 @@ export default function RootLayout({
         <LoginProvider>
           {children}
           <LoginCard /> {/* Global Login Component */}
+          {/* Floating WhatsApp Button */}
+          <a
+            href="https://wa.me/917903269007"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fixed left-4 bottom-4 z-50 flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-full shadow-lg hover:bg-green-600 transition-all"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+              alt="WhatsApp"
+              className="w-5 h-5"
+            />
+            
+          </a>
+           {/* Floating WhatsApp Button */}
         </LoginProvider>
       </body>
     </html>
