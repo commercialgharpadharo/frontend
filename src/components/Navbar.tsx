@@ -63,7 +63,9 @@ const Navbar = () => {
     { href: "/about", label: "About" },
     { href: "/pricing", label: "Pricing" },
     { href: "/contact", label: "Contact" },
+    { href: "https://career.gharpadharo.com/", label : "Careers"},
     { href: "https://blog.gharpadharo.com/", label: "Blog" }
+ 
   ];
 
   const loggedInLinks =
