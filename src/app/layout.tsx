@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     "flat for rent",
     "room booking app",
     "tenants and landlords",
+    "rooms in dehradun"
   ],
   metadataBase: new URL("https://www.gharpadharo.com"),
   openGraph: {
