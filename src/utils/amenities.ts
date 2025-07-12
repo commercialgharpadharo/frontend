@@ -12,5 +12,6 @@ const amenities = [
   { id: "LAUNDRY", name: "Wash", icon: "https://img.icons8.com/ios-filled/50/8C8C8C/washing-machine.png" }
 ];
 
+
 export default amenities;
 
