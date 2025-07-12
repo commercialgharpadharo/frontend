@@ -51,12 +51,12 @@ const Page = ({
     {
       name: "FREE",
       price: 0,
-      validity: 90,
+      validity: 30,
       numberOfRooms: 1,
       features: [
         { name: "Account creation", available: true },
         { name: "1 room free listing", available: true },
-        { name: "90 days validity", available: true },
+        { name: "30 days validity", available: true },
         { name: "Verified Owner Badge", available: false },
         { name: "Multiple address", available: false },
         { name: "Top position in search list", available: false }, // From Pro

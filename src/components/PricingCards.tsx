@@ -75,7 +75,7 @@ export const PricingCard = ({
         <span className="text-4xl font-bold">
           {price === 0 ? "Free" : `₹${price}`}
         </span>
-        {price !== 0 && <span className="text-xl opacity-50">/month</span>}
+        {price !== 0 && <span className="text-xl opacity-50">/6 month</span>}
       </div>
       <p className="text-sm">
         The perfect way to get started and get used to our platform.

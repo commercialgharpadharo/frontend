@@ -109,7 +109,7 @@ export default function ContactSection() {
                 <div>
                   <p className="font-medium">Address:</p>
                   <p>
-                    Gharpadharo HQ, Nanda Ki Chowki-Premnagar, Dehradum,
+                    Gharpadharo HQ, Nanda Ki Chowki-Premnagar, Dehradun,
                     <br />
                     Uttarakhand, India
                   </p>

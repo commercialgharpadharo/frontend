@@ -63,6 +63,9 @@ const Navbar = () => {
     { href: "/about", label: "About" },
     { href: "/pricing", label: "Pricing" },
     { href: "/contact", label: "Contact" },
+    { href: "https://career.gharpadharo.com/", label : "Careers"},
+    { href: "https://blog.gharpadharo.com/", label: "Blog" }
+ 
   ];
 
   const loggedInLinks =
@@ -70,8 +73,8 @@ const Navbar = () => {
       ? [
           { href: "/owner-dashboard", label: "Dashboard" },
           // { href: "/owner-profile", label: "Profile" },
-          { href: "/owner-bookings", label: "Bookings" },
-          { href: "/property/add", label: "Add Property" },
+          { href: "/owner-dashboard/bookings", label: "Bookings" },                        //owner-bookings done by shubham
+          { href: "/owner-dashboard/properties/add-properties", label: "Add Property" },  //property/add    done by shubham
         ]
       : user?.userType === "admin"
       ? [
