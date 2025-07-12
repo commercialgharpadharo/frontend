@@ -285,7 +285,7 @@ const AddProperty: React.FC = () => {
         primeLocation: "",
         googleMapsLocation: "",
         displayName: "",
-      }))
+      }));
       return setFreePlan(true);
     } else if (!!user?.locations && user.planType === "PRO") {
       setLocationAccess(true);
@@ -497,15 +497,13 @@ const AddProperty: React.FC = () => {
               Prime Location*
             </label>
             <input
-              disabled={locationAccess}
+              // disabled={locationAccess}
               type="text"
               name="primeLocation"
               value={roomData.primeLocation}
               onChange={handleChange}
               required
-              className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
-                locationAccess && "bg-gray-200 cursor-not-allowed"
-              }`}
+              className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none`}
               placeholder="Enter prime location"
             />
           </div>
@@ -515,23 +513,19 @@ const AddProperty: React.FC = () => {
             </label>
             <div className="flex items-center space-x-2">
               <input
-                disabled={locationAccess}
+                // disabled={locationAccess}
                 type="text"
                 name="googleMapsLocation"
                 value={roomData.googleMapsLocation}
                 onChange={handleChange}
                 required
-                className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
-                  locationAccess && "bg-gray-200 cursor-not-allowed"
-                }`}
+                className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none `}
                 placeholder="Enter prime location"
               />
               <button
                 type="button"
                 onClick={getCurrentLocation}
-                className={` p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
-                  locationAccess && "bg-gray-200 cursor-not-allowed"
-                }`}
+                className={` p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none`}
               >
                 <MapPinIcon className="w-6 h-6" />
               </button>
@@ -592,15 +586,13 @@ const AddProperty: React.FC = () => {
             Location On Display*
           </label>
           <input
-            disabled={locationAccess}
+            // disabled={locationAccess}
             type="text"
             name="displayName"
             value={roomData.displayName}
             onChange={handleChange}
             required
-            className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
-              locationAccess && "bg-gray-200 cursor-not-allowed"
-            }`}
+            className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none `}
             placeholder="E.g. 123, XYZ Street, ABC Nagar, Delhi - 110012"
           />
         </div>

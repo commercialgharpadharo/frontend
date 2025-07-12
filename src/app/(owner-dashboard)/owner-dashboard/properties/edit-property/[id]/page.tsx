@@ -284,6 +284,7 @@ const UpdateProperty: React.FC<{ params: Promise<{ id: string }> }> = ({
     getOwner();
     getMyroomData();
   }, []);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [locationAccess, setLocationAccess] = useState(false);
 
   useEffect(() => {
@@ -573,15 +574,13 @@ const UpdateProperty: React.FC<{ params: Promise<{ id: string }> }> = ({
               Prime Location*
             </label>
             <input
-              disabled={locationAccess}
+              // disabled={locationAccess}
               type="text"
               name="primeLocation"
               value={roomData.primeLocation}
               onChange={handleChange}
               required
-              className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
-                locationAccess && "bg-gray-200 cursor-not-allowed"
-              }`}
+              className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none`}
               placeholder="Enter prime location"
             />
           </div>
@@ -591,23 +590,19 @@ const UpdateProperty: React.FC<{ params: Promise<{ id: string }> }> = ({
             </label>
             <div className="flex items-center space-x-2">
               <input
-                disabled={locationAccess}
+                // disabled={locationAccess}
                 type="text"
                 name="googleMapsLocation"
                 value={roomData.googleMapsLocation}
                 onChange={handleChange}
                 required
-                className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
-                  locationAccess && "bg-gray-200 cursor-not-allowed"
-                }`}
+                className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none `}
                 placeholder="Enter prime location"
               />
               <button
                 type="button"
                 onClick={getCurrentLocation}
-                className={` p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
-                  locationAccess && "bg-gray-200 cursor-not-allowed"
-                }`}
+                className={` p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none `}
               >
                 <MapPinIcon className="w-6 h-6" />
               </button>
@@ -668,15 +663,13 @@ const UpdateProperty: React.FC<{ params: Promise<{ id: string }> }> = ({
             Location On Display*
           </label>
           <input
-            disabled={locationAccess}
+            // disabled={locationAccess}
             type="text"
             name="displayName"
             value={roomData.displayName}
             onChange={handleChange}
             required
-            className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none ${
-              locationAccess && "bg-gray-200 cursor-not-allowed"
-            }`}
+            className={`w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none `}
             placeholder="E.g. 123, XYZ Street, ABC Nagar, Delhi - 110012"
           />
         </div>
