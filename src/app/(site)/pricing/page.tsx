@@ -104,6 +104,8 @@ const Page = ({
         { name: "Priority Support", available: true },
         { name: "Commission-Free Payments", available: true },
         { name: "Early Access to New Features", available: true },
+        { name: "Guaranteed Tenants Leads", available: true },
+        { name: "Run Meta Ad Of Your Property  ", available: true },
       ],
       popular: false,
       className: "bg-white text-black",
