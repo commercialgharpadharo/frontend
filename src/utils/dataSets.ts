@@ -1,3 +1,5 @@
+import { label } from "framer-motion/client";
+
 export const accomodations = [
     { label: "PG", value: "PG" },
     { label: "Hostel", value: "HOSTEL" },
@@ -13,11 +15,15 @@ export const isAvaliableFor = [
 ];
 
 export const propertyType = [
-    { label: "1 Room", value: "1R", numberOfPhotos: 2 },
-    { label: "1 Room with Kitchen", value: "1RK", numberOfPhotos: 3 },
+    { label: "1 Room", value: "1R", numberOfPhotos: 5 },
+    { label: "1 Room with Kitchen", value: "1RK", numberOfPhotos: 5 },
+    {label : "Single Sharing", value : "SINGLE_SHARING", numberOfPhotos : 5 },
+    {label : "Double Sharing", value : "DOUBLE_SHARING", numberOfPhotos : 5 },
+    {label : "PG", value : "PG", numberOfPhotos : 5},
+    {label : "Hostel", value : "PG", numberOfPhotos : 5},
     { label: "1 Bedroom, 1 Hall, 1 Kitchen", value: "1BHK", numberOfPhotos: 5 },
-    { label: "2 Bedrooms, 1 Hall, 1 Kitchen", value: "2BHK", numberOfPhotos: 6 },
-    { label: "3 Bedrooms, 1 Hall, 1 Kitchen", value: "3BHK", numberOfPhotos: 7 },
+    { label: "2 Bedrooms, 1 Hall, 1 Kitchen", value: "2BHK", numberOfPhotos: 5 },
+    { label: "3 Bedrooms, 1 Hall, 1 Kitchen", value: "3BHK", numberOfPhotos: 5 },
 ];
 
 
