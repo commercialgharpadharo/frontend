@@ -62,7 +62,7 @@ const AddProperty: React.FC = () => {
   const [owners, setOwners] = useState<Owner[] | []>([]);
   const [selectedOwner, setSelectedOwner] = useState<string>("");
   const [selectedImages, setSelectedImages] = useState<string[]>([]);
-  const [imageLimit, setImageLimit] = useState<number>(2);
+  const [imageLimit, setImageLimit] = useState<number>(5);
   const [freePlan, setFreePlan] = useState(false);
   const router = useRouter();
 

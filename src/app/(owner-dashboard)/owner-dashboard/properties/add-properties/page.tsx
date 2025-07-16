@@ -58,7 +58,7 @@ const AddProperty: React.FC = () => {
   });
 
   const [selectedImages, setSelectedImages] = useState<string[]>([]);
-  const [imageLimit, setImageLimit] = useState<number>(2);
+  const [imageLimit, setImageLimit] = useState<number>(5);
   const router = useRouter();
   const handleChange = (
     e: React.ChangeEvent<
