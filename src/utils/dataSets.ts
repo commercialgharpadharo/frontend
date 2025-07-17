@@ -20,7 +20,7 @@ export const propertyType = [
     {label : "Single Sharing", value : "SINGLE_SHARING", numberOfPhotos : 5 },
     {label : "Double Sharing", value : "DOUBLE_SHARING", numberOfPhotos : 5 },
     {label : "PG", value : "PG", numberOfPhotos : 5},
-    {label : "Hostel", value : "PG", numberOfPhotos : 5},
+    {label : "Hostel", value : "HOSTEL", numberOfPhotos : 5},
     { label: "1 Bedroom, 1 Hall, 1 Kitchen", value: "1BHK", numberOfPhotos: 5 },
     { label: "2 Bedrooms, 1 Hall, 1 Kitchen", value: "2BHK", numberOfPhotos: 5 },
     { label: "3 Bedrooms, 1 Hall, 1 Kitchen", value: "3BHK", numberOfPhotos: 5 },
