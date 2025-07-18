@@ -1,4 +1,5 @@
-"use client";
+"use client"
+
 
 import PropertyCard from "@/components/Property/PropertyCard";
 import PropertyCardSkeleton from "@/components/Property/PropertyCardSkeleton";

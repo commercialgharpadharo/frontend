@@ -6,6 +6,7 @@ import LoginCard from "@/components/LoginCard";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Script from "next/script"; // Import Next.js Script component
+import Image from "next/image";
 
 const manrope = Manrope({
   weight: ["200", "300", "400", "500", "600", "700", "800"],
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     "flat for rent",
     "room booking app",
     "tenants and landlords",
-    "rooms in dehradun"
+    "rooms in dehradun",
   ],
   metadataBase: new URL("https://www.gharpadharo.com"),
   openGraph: {
@@ -126,14 +127,15 @@ export default function RootLayout({
             rel="noopener noreferrer"
             className="fixed left-4 bottom-4 z-50 flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-full shadow-lg hover:bg-green-600 transition-all"
           >
-            <img
+            <Image
               src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
               alt="WhatsApp"
+              width={20}
+              height={20}
               className="w-5 h-5"
             />
-            
           </a>
-           {/* Floating WhatsApp Button */}
+          {/* Floating WhatsApp Button */}
         </LoginProvider>
       </body>
     </html>

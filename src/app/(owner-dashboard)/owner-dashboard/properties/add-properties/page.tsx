@@ -343,7 +343,7 @@ const AddProperty: React.FC = () => {
         <p className="text-sm text-gray-500 mt-2">or drop images here</p>
         <div className="flex flex-wrap mt-4 gap-2">
           {selectedImages.map((src, idx) => (
-            <img
+            <Image
               key={idx}
               src={src}
               alt="Uploaded"
