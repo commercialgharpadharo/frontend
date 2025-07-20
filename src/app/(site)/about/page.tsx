@@ -34,6 +34,36 @@ const Page = () => {
       linkedinUrl: "https://linkedin.com/in/rishab-profile", // Add actual LinkedIn URL
     },
     {
+      name: "Adarsh",
+      role: "Marketing executive",
+      imgSrc: "/assets/team/newteam/Adarsh.jpg",
+      alt: "Joseph Avatar",
+      linkedinUrl: "https://linkedin.com/in/vivek-profile", // Add actual LinkedIn URL
+    },
+    {
+      name: "Sandeep",
+      role: "Content creation",
+      imgSrc: "/assets/team/newteam/SANDEEP.jpg",
+      alt: "Sofia Avatar",
+      linkedinUrl:
+        "https://www.linkedin.com/in/siddharth-kumar-kothiyal-33257125a/", // Add actual LinkedIn URL
+    },
+    {
+      name: "Prabhat",
+      role: "Graphic designer",
+      imgSrc: "/assets/team/newteam/prabhat.jpg",
+      alt: "Sofia Avatar",
+      linkedinUrl: "https://linkedin.com/in/rishab-profile", // Add actual LinkedIn URL
+    },
+    {
+      name: "Shivam",
+      role: "City Manager – Noida",
+      imgSrc: "/assets/team/newteam/Shivam.jpg",
+      alt: "Sofia Avatar",
+      linkedinUrl: "https://linkedin.com/in/rishab-profile", // Add actual LinkedIn URL
+    },
+
+    {
       name: "Neha Negi",
       role: "SMM Intern",
       imgSrc: "/assets/team/neha.JPG",
