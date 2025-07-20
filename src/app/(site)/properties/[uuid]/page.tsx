@@ -808,17 +808,14 @@ const Page = ({ params }: { params: Promise<{ uuid: string }> }) => {
                       available
                     </motion.button>
                   ) : (
-                    <motion.div
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
+                    <div>
                       <SeekerPaymentRecepit
                         roomId={uuid}
                         seekerInfo={user}
                         propertyName={data?.name || ""}
                         ownerId={data?.owner?._id || ""}
                       />
-                    </motion.div>
+                    </div>
                   )}
 
                   <motion.div

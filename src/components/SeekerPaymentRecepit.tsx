@@ -31,8 +31,8 @@ const SeekerPaymentRecepit = ({
         Get Owner Info
       </button>
       {isOpen && (
-        <div className="fixed top-0 inset-0 z-50 flex items-center justify-center bg-black/90 bg-opacity-50">
-          <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-md text-black">
+        <div className="fixed top-0 inset-0 z-50 flex items-center justify-center bg-black/90 bg-opacity-50" onClick={() => setIsOpen(false)}>
+          <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-md text-black" onClick={e => e.stopPropagation()}>
             <h3 className="text-xl font-bold mb-4">Billing Summary</h3>
             <ul className="mb-4 text-sm">
               <li className="flex justify-between">
