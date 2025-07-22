@@ -18,6 +18,13 @@ const Page = () => {
       alt: "Joseph Avatar",
       linkedinUrl: "https://linkedin.com/in/vivek-profile", // Add actual LinkedIn URL
     },
+     {
+      name: "Shivam",
+      role: " Sr. Manager",
+      imgSrc: "/assets/team/newteam/Shivam.jpg",
+      alt: "Sofia Avatar",
+      linkedinUrl: "https://linkedin.com/in/rishab-profile", // Add actual LinkedIn URL
+    },
     {
       name: "Siddharth Kumar Kothiyal",
       role: "Tech Lead",
@@ -35,7 +42,7 @@ const Page = () => {
     },
     {
       name: "Adarsh",
-      role: "Marketing executive",
+      role: "Sr. Marketing executive",
       imgSrc: "/assets/team/newteam/Adarsh.jpg",
       alt: "Joseph Avatar",
       linkedinUrl: "https://linkedin.com/in/vivek-profile", // Add actual LinkedIn URL
@@ -55,13 +62,7 @@ const Page = () => {
       alt: "Sofia Avatar",
       linkedinUrl: "https://linkedin.com/in/rishab-profile", // Add actual LinkedIn URL
     },
-    {
-      name: "Shivam",
-      role: "City Manager – Noida",
-      imgSrc: "/assets/team/newteam/Shivam.jpg",
-      alt: "Sofia Avatar",
-      linkedinUrl: "https://linkedin.com/in/rishab-profile", // Add actual LinkedIn URL
-    },
+   
 
     {
       name: "Neha Negi",
@@ -338,6 +339,9 @@ const Page = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* intern our  */}
+      
 
       {/* Our USPs Section */}
       <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
