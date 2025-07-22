@@ -49,7 +49,7 @@ const Page = () => {
     },
     {
       name: "Sandeep",
-      role: "Content creation",
+      role: "Sr. Content creation",
       imgSrc: "/assets/team/newteam/SANDEEP.jpg",
       alt: "Sofia Avatar",
       linkedinUrl:
@@ -57,7 +57,7 @@ const Page = () => {
     },
     {
       name: "Prabhat",
-      role: "Graphic designer",
+      role: "Sr. Graphic designer",
       imgSrc: "/assets/team/newteam/prabhat.jpg",
       alt: "Sofia Avatar",
       linkedinUrl: "https://linkedin.com/in/rishab-profile", // Add actual LinkedIn URL
