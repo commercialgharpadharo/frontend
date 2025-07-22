@@ -85,16 +85,23 @@ const Page = () => {
   return (
     <Suspense
       fallback={
-        <div className="h-screen flex items-center justify-center">
-          Loading...
+        <div className="h-screen flex items-center justify-center bg-gray-50">
+          <span className="text-lg font-medium text-gray-500">Loading...</span>
         </div>
       }
     >
-      <div className="flex flex-col lg:flex-row w-screen pt-36 px-3 lg:px-36 pb-10 space-x-10 min-h-[250vh]">
+      {/* Overlay for sidebar on mobile/tablet */}
+      {isOpen && (
         <div
-          className={`fixed w-screen lg:w-[590px] max-h-screen lg:min-h-[113vh] z-[999] lg:z-40 top-0 lg:top-0 overflow-y-scroll lg:overflow-y-hidden ${
-            isOpen ? "-translate-x-2" : "-translate-x-[1000px]"
-          } lg:translate-x-0 lg:relative`}
+          className="fixed inset-0 bg-black bg-opacity-40 z-[998] lg:hidden"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+      <div className="flex flex-col lg:flex-row w-full max-w-[1600px] mx-auto pt-32 px-2 sm:px-6 lg:px-16 pb-10 gap-10 min-h-[100vh]">
+        <div
+          className={`fixed inset-0 h-screen w-screen lg:static lg:h-auto lg:w-[600px] lg:max-h-full max-h-screen lg:min-h-[90vh] z-[999] lg:z-40 top-0 overflow-hidden overflow-y-auto bg-white shadow-lg border-r border-gray-100 transition-transform duration-300 ${
+            isOpen ? "translate-x-0" : "-translate-x-full"
+          } lg:translate-x-0 lg:relative lg:shadow-none lg:border-0`}
         >
           <PropertySidebar
             getAllRooms={getAllRooms}
@@ -105,35 +112,37 @@ const Page = () => {
           />
         </div>
 
-        <div className="flex flex-col gap-5 w-full">
-          <div className="flex justify-between items-center">
-            <h2 className="text-3xl font-bold">Property Listing</h2>
+        <div className="flex flex-col gap-6 w-full">
+          <div className="flex justify-between items-center mb-2">
+            <h2 className="text-3xl font-bold text-gray-800 tracking-tight">
+              Property Listing
+            </h2>
             <AdjustmentsHorizontalIcon
               onClick={() => setIsOpen(!isOpen)}
-              className="w-5 cursor-pointer lg:hidden"
+              className="w-7 h-7 cursor-pointer text-blue-600 lg:hidden"
+              title="Show Filters"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm text-neutral">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm text-gray-600 font-medium">
               {allRooms?.length || 0} properties found
             </p>
-
             {/* Show active filters */}
             {(filters.search || filters.type || filters.primeLocation) && (
               <div className="flex flex-wrap gap-2 ml-2">
                 {filters.search && (
-                  <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                  <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full font-medium shadow-sm">
                     Search: {filters.search}
                   </span>
                 )}
                 {filters.type && (
-                  <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                  <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium shadow-sm">
                     Type: {filters.type}
                   </span>
                 )}
                 {filters.primeLocation && (
-                  <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                  <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium shadow-sm">
                     Location: {filters.primeLocation}
                   </span>
                 )}
@@ -142,22 +151,24 @@ const Page = () => {
           </div>
 
           {fetching ? (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
               {Array.from({ length: 6 }).map((_, index) => (
                 <PropertyCardSkeleton key={index} />
               ))}
             </div>
           ) : allRooms && allRooms.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
               {allRooms.map((property, index) => (
                 <PropertyCard key={property._id || index} property={property} />
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center py-20">
+            <div className="flex flex-col items-center justify-center py-24 bg-white rounded-lg shadow-inner mt-10">
               <div className="text-center">
-                <h3 className="text-xl font-semibold mb-2">No properties found</h3>
-                <p className="text-gray-600 mb-6">
+                <h3 className="text-2xl font-semibold mb-2 text-gray-800">
+                  No properties found
+                </h3>
+                <p className="text-gray-500 mb-6">
                   Try adjusting your filters to find more properties.
                 </p>
                 <button
@@ -174,7 +185,7 @@ const Page = () => {
                       facilities: [],
                     });
                   }}
-                  className="px-4 py-2 bg-buttons text-white rounded hover:bg-blue-600 transition-colors"
+                  className="px-5 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors shadow"
                 >
                   Clear Filters
                 </button>
