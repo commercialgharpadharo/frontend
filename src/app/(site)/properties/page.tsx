@@ -99,7 +99,7 @@ const Page = () => {
       )}
       <div className="flex flex-col lg:flex-row w-full max-w-[1600px] mx-auto pt-32 px-2 sm:px-6 lg:px-16 pb-10 gap-10 min-h-[100vh]">
         <div
-          className={`fixed inset-0 h-screen w-screen lg:static lg:h-auto lg:w-[600px] max-h-screen lg:min-h-[90vh] z-[999] lg:z-40 top-0 overflow-hidden overflow-y-auto bg-white shadow-lg border-r border-gray-100 transition-transform duration-300 ${
+          className={`fixed inset-0 h-screen w-screen lg:static lg:h-auto lg:w-[600px] lg:max-h-full max-h-screen lg:min-h-[90vh] z-[999] lg:z-40 top-0 overflow-hidden overflow-y-auto bg-white shadow-lg border-r border-gray-100 transition-transform duration-300 ${
             isOpen ? "translate-x-0" : "-translate-x-full"
           } lg:translate-x-0 lg:relative lg:shadow-none lg:border-0`}
         >
