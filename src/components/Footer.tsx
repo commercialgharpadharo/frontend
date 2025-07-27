@@ -164,7 +164,7 @@ const Footer = () => {
                 className="text-gray-300 flex items-center gap-2 hover:text-buttons text-sm"
               >
                 <PhoneIcon className="w-5 h-5" />
-                +91 79032669007
+                +91 7903266907
               </Link>
               <Link
                 href="mailto:gharpadharo@gmail.com"

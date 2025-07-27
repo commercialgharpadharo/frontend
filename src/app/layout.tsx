@@ -39,6 +39,14 @@ export const metadata: Metadata = {
     "room booking app",
     "tenants and landlords",
     "rooms in dehradun",
+    "rooms for rent in dehradun",
+"pg for dehradun for students",
+"hostels in dehradun near university",
+"owner listed PG in Dehradun",
+"best PG in Dehradun for boys/girls",
+"cheap flats in Dehradun without brokerage",
+"Hostel/Pg near Upes college",
+
   ],
   metadataBase: new URL("https://www.gharpadharo.com"),
   openGraph: {
