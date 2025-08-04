@@ -202,6 +202,17 @@ const Navbar = () => {
               <ArrowLeftEndOnRectangleIcon className="w-5" />
               <span>Logout</span>
             </li>
+            <li>
+              <Link
+                href="/owner-dashboard/properties/add-properties"
+                className="flex items-center gap-2 border border-gray-300 px-4 py-2 rounded-full text-sm font-semibold text-black bg-white hover:shadow-md"
+              >
+                <span>Post property</span>
+                <span className="bg-[#525599] text-white text-xs font-bold px-2 py-0.5 rounded">
+                  FREE
+                </span>
+              </Link>
+            </li>
           </ul>
 
           <hr className="text-gray-200 mx-5" />
@@ -232,6 +243,19 @@ const Navbar = () => {
             {link.label}
           </Link>
         ))}
+        <li className="ml-8">
+          {" "}
+          {/* Add left margin here */}
+          <Link
+            href="/owner-dashboard/properties/add-properties"
+            className="flex items-center gap-2 border border-gray-300 px-4 py-2 rounded-full text-sm font-semibold text-black bg-white hover:shadow-md"
+          >
+            <span>Post property</span>
+            <span className="bg-[#525599] text-white text-xs font-bold px-2 py-0.5 rounded">
+              FREE
+            </span>
+          </Link>
+        </li>
       </ul>
 
       {/* User Profile / Login Button */}
