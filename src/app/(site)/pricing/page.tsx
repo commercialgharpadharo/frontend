@@ -51,12 +51,12 @@ const Page = ({
     {
       name: "FREE",
       price: 0,
-      validity: 30,
+      validity: 10,
       numberOfRooms: 1,
       features: [
         { name: "Account creation", available: true },
         { name: "1 room free listing", available: true },
-        { name: "30 days validity", available: true },
+        { name: "10 days validity", available: true },
         { name: "Verified Owner Badge", available: false },
         { name: "Multiple address", available: false },
         { name: "Top position in search list", available: false }, // From Pro
@@ -70,7 +70,7 @@ const Page = ({
     },
     {
       name: "PRO",
-      price: 499,
+      price:999,
       validity: 180,
       numberOfRooms: 10,
 
@@ -80,18 +80,18 @@ const Page = ({
         { name: "180 days validity", available: true },
         { name: "Verified Owner Badge", available: true },
         { name: "Single address", available: true }, // From Premium
-        { name: "Top position in search list for 6 days", available: true },
+        { name: "Top position in search list for 2 days", available: true },
         { name: "Priority Support", available: true },
         { name: "Commission-Free Payments", available: true },
         { name: "Early Access to New Features", available: false },
       ],
-      popular: true,
+      popular: false,
       className: "bg-blue-400 text-white",
       buttonClass: "bg-white text-black",
     },
     {
       name: "PREMIUM",
-      price: 999,
+      price: 1499,
       validity: 180,
       numberOfRooms: "999",
       features: [
@@ -107,10 +107,35 @@ const Page = ({
         { name: "Guaranteed Tenants Leads", available: true },
         { name: "Run Meta Ad Of Your Property  ", available: true },
       ],
-      popular: false,
+      popular: true,
       className: "bg-white text-black",
       buttonClass: "bg-blue-400 text-white",
     },
+    {
+  name: "Business",
+  price: 0,
+  features: [
+    { name: "Account Creation", available: true },
+    { name: "Unlimited Listings", available: true },
+    { name: "365 Days Validity", available: true },
+    { name: "Verified Owner Badge", available: true },
+    { name: "Multiple Addresses", available: true },
+    { name: "Top Search Position (30 Days)", available: true },
+    { name: "Dedicated Support Manager", available: true },
+    { name: "Custom Integrations", available: true },
+    { name: "Bulk Listing Management", available: true },
+    { name: "Meta & Google Ads Campaigns", available: true },
+    { name: "Socail media support", available: true },
+    { name: "Professional photoshoot with a host", available: true },
+  ],
+  popular: false,
+  className: "border border-black",
+  buttonClass: "bg-green-600 text-white",
+  inUse: false,
+  expiryDays: 365,
+  canDowngrade: true,
+}
+
   ];
 
   const currentUserPlan = userDetails ? userDetails.planType : null;

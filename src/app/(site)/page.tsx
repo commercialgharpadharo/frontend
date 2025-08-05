@@ -24,9 +24,9 @@ const Page = () => {
       text: "All rooms and properties are thoroughly verified for safety.",
     },
     {
-      label: "24/7 Support",
+      label: "Zero Brokerage Fees",
       icon: <ArrowRightIcon className="w-5 h-5 text-primary" />,
-      text: "Our team is always here to assist you, anytime, anywhere.",
+      text: "No more middleman and excess brokerage on our platform.",
     },
   ];
   return (
@@ -92,9 +92,9 @@ const Page = () => {
 
       <div className=" flex flex-col lg:flex-row items-center justify-between w-full px-6 lg:px-36 py-10 lg:py-20 bg-white gap-10">
         <div className="lg:w-1/2 w-full flex items-center justify-center">
-          <div className="w-full lg:w-3/4 h-[400px] relative rounded-2xl shadow-lg overflow-hidden">
+          <div className="w-full lg:w-3/4 h-[400px] relative  overflow-hidden">
             <Image
-              src="/assets/newimages/why.jpg"
+              src="/assets/newimages/why2.jpg"
               alt="Why Choose Us"
               layout="fill"
               objectFit="cover"
