@@ -90,44 +90,40 @@ const Page = () => {
 
       {/* Why to choose US */}
 
-      <div className=" flex flex-col lg:flex-row items-center justify-center w-screen p-3 lg:p-20 lg:px-36 pt-0 space-y-5 lg:h-screen min-h-full mt-10 lg:mt-0">
-        <div className="lg:w-1/2 w-full h-full relative">
-          <div className=" hidden lg:block h-full  lg:w-3/4 rounded-t-full relative shadow">
+      <div className=" flex flex-col lg:flex-row items-center justify-between w-full px-6 lg:px-36 py-10 lg:py-20 bg-white gap-10">
+        <div className="lg:w-1/2 w-full flex items-center justify-center">
+          <div className="w-full lg:w-3/4 h-[400px] relative rounded-2xl shadow-lg overflow-hidden">
             <Image
-              className="rounded-t-full"
+              src="/assets/newimages/why.jpg"
+              alt="Why Choose Us"
               layout="fill"
               objectFit="cover"
-              src="/assets/illustraion/sky.png"
-              alt="Sky"
-            />
-            <Image
-              className="absolute left-0 max-w-[120%] !w-[120%] bottom-0 "
-              width={2000}
-              height={2000}
-              src="/assets/illustraion/building-cutout.png"
-              alt="building"
+              className="rounded-2xl"
             />
           </div>
         </div>
 
-        <div className="lg:w-1/2 flex flex-col gap-3">
-          <h2 className="text-3xl lg:text-5xl font-bold">Why Choose Us</h2>
-          <p className="text-netural text-sm lg:text-base">
+        <div className="lg:w-1/2 w-full flex flex-col gap-6">
+          <h2 className="text-3xl lg:text-5xl font-bold text-gray-900">Why Choose Us</h2>
+          <p className="text-neutral-600 text-sm lg:text-base">
             It&apos;s our job to make sure that you get the best possible deal
             on the property.
           </p>
-          <div className="grid grid-cols-1 gap-3">
+
+          <div className="grid grid-cols-1 gap-5">
             {chooseUs.map((item, index) => (
               <div
                 key={index}
-                className="flex items-center space-x-2 text-netural"
+                className="flex items-start gap-4 text-neutral-700"
               >
-                <span className="text-primary">{item.icon}</span>
-                <div className="flex flex-col">
-                  <h3 className="text-xl lg:text-2xl font-bold">
+                <span className="text-primary text-2xl">{item.icon}</span>
+                <div>
+                  <h3 className="text-lg lg:text-xl font-semibold">
                     {item.label}
                   </h3>
-                  <p className="text-sm lg:text-base">{item.text}</p>
+                  <p className="text-sm lg:text-base text-gray-600">
+                    {item.text}
+                  </p>
                 </div>
               </div>
             ))}
@@ -139,7 +135,7 @@ const Page = () => {
 
       <Testimonials />
 
-      {/* List Your Property */}
+       {/* List Your Property */}
 
       <div className="w-full p-3 lg:px-30">
         <div className="flex flex-col md:flex-row items-center justify-center lg:justify-between bg-[#f3f6fd] rounded-3xl shadow-2xl  w-full h-80 relative">
