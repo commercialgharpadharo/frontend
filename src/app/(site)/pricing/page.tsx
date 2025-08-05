@@ -106,36 +106,36 @@ const Page = ({
         { name: "Early Access to New Features", available: true },
         { name: "Guaranteed Tenants Leads", available: true },
         { name: "Run Meta Ad Of Your Property  ", available: true },
+       
       ],
       popular: true,
       className: "bg-white text-black",
       buttonClass: "bg-blue-400 text-white",
     },
     {
-  name: "Business",
-  price: 0,
-  features: [
-    { name: "Account Creation", available: true },
-    { name: "Unlimited Listings", available: true },
-    { name: "365 Days Validity", available: true },
-    { name: "Verified Owner Badge", available: true },
-    { name: "Multiple Addresses", available: true },
-    { name: "Top Search Position (30 Days)", available: true },
-    { name: "Dedicated Support Manager", available: true },
-    { name: "Custom Integrations", available: true },
-    { name: "Bulk Listing Management", available: true },
-    { name: "Meta & Google Ads Campaigns", available: true },
-    { name: "Socail media support", available: true },
-    { name: "Professional photoshoot with a host", available: true },
-  ],
-  popular: false,
-  className: "border border-black",
-  buttonClass: "bg-green-600 text-white",
-  inUse: false,
-  expiryDays: 365,
-  canDowngrade: true,
-}
-
+      name: "Business",
+      price: 5999,
+      validity: 365,
+      numberOfRooms: "999",
+      features: [
+        { name: "Account creation", available: true },
+        { name: "Unlimited listing", available: true },
+        { name: "180 days validity", available: true },
+        { name: "Verified Owner Badge", available: true },
+        { name: "Multiple address", available: true },
+        { name: "Top position in search list for 10 days", available: true },
+        { name: "Priority Support", available: true },
+        { name: "Commission-Free Payments", available: true },
+        { name: "Early Access to New Features", available: true },
+        { name: "Guaranteed Tenants Leads", available: true },
+        { name: "Run Meta Ad Of Your Property  ", available: true },
+      
+      ],
+      popular: true,
+      className: "bg-white text-black",
+      buttonClass: "bg-blue-400 text-white",
+    },
+  
   ];
 
   const currentUserPlan = userDetails ? userDetails.planType : null;

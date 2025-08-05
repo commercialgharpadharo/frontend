@@ -179,7 +179,6 @@ export const PricingCard = ({
   inUse,
   userDetails,
   expiryDays,
-  
   canDowngrade,
   onUpgradeClick,
 }: {
@@ -235,12 +234,16 @@ export const PricingCard = ({
         </div>
       )}
       <h2 className="text-xl font-bold">{name}</h2>
-      <div className="flex items-end">
-        <span className="text-4xl font-bold">
-          {price === 0 ? name === "Business" ? "Custom" : "Free" : `₹${price}`}
-        </span>
-        {price !== 0 && <span className="text-xl opacity-50">/6 month</span>}
-      </div>
+
+      {name !== "Business" && (
+        <div className="flex items-end">
+          <span className="text-4xl font-bold">
+            {price === 0 ? "Free" : `₹${price}`}
+          </span>
+          {price !== 0 && <span className="text-xl opacity-50">/6 month</span>}
+        </div>
+      )}
+
       <p className="text-sm">
         {name === "Business"
           ? "Tailored solutions for agencies and large portfolios."
@@ -300,3 +303,4 @@ export const PricingCard = ({
     </div>
   );
 };
+
