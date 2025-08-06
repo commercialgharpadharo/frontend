@@ -1,8 +1,8 @@
-// /* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 import { CheckIcon } from "@heroicons/react/20/solid";
 import { useState } from "react";
-//import PaymentPage from "./PaymentButton";
+import PaymentPage from "./PaymentButton";
 import api from "@/utils/axiosInstace";
 import { useRouter } from "next/navigation";
 
@@ -42,13 +42,14 @@ export const PricingCard = ({
 }) => {
   const [showBilling, setShowBilling] = useState(false);
   const router = useRouter();
+
   const handelBilling = async (amount: number) => {
     // Checkign if user is appling for free
     if (amount === 0) {
       try {
         const res = await api.put("/user/update-user-plan", {
           planType: name,
-          expiryDays: expiryDays,  
+          expiryDays: expiryDays,
         });
         if (res.status === 200) {
           router.push("/pricing?status=success");
@@ -104,11 +105,11 @@ export const PricingCard = ({
             onUpgradeClick({ name, price, expiryDays });
           }
         }}
-        className={`w-full  rounded-2xl font-bold mt-10 text-center py-5 ${
+        className={`w-full rounded-2xl font-bold mt-10 text-center py-5 ${
           inUse || !canDowngrade || userDetails?.userType === "seeker"
             ? "cursor-not-allowed"
             : "cursor-pointer"
-        } ${buttonClass} rounded-2xl`}
+        } ${buttonClass}`}
         disabled={inUse || !canDowngrade || userDetails?.userType === "seeker"}
       >
         {inUse
@@ -163,3 +164,4 @@ export const PricingCard = ({
     </div>
   );
 };
+
