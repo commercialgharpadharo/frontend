@@ -106,38 +106,12 @@ const Page = ({
         { name: "Early Access to New Features", available: true },
         { name: "Guaranteed Tenants Leads", available: true },
         { name: "Run Meta Ad Of Your Property  ", available: true },
-        { name: "Photoshoot with host", available: false},
-       
+        { name: "Photoshoot with host", available: false },
       ],
       popular: true,
       className: "bg-white text-black",
       buttonClass: "bg-blue-400 text-white",
     },
-    // {
-    //   name: "Business",
-    //   price: 5999,
-    //   validity: 365,
-    //   numberOfRooms: "999",
-    //   features: [
-    //     { name: "Account creation", available: true },
-    //     { name: "Unlimited listing", available: true },
-    //     { name: "8 month validity", available: true },
-    //     { name: "Verified Owner Badge", available: true },
-    //     { name: "Multiple address", available: true },
-    //     { name: "Top position in search list for 30 days", available: true },
-    //     { name: "Priority Support", available: true },
-    //     { name: "Commission-Free Payments", available: true },
-    //     { name: "Early Access to New Features", available: true },
-    //     { name: "Guaranteed Tenants Leads", available: true },
-    //     { name: "Run Meta Ad Of Your Property  ", available: true },
-    //     { name: "Photoshoot with host", available: true },
-      
-    //   ],
-    //   popular: true,
-    //   className: "bg-white text-black",
-    //   buttonClass: "bg-blue-400 text-white",
-    // },
-  
   ];
 
   const currentUserPlan = userDetails ? userDetails.planType : null;
